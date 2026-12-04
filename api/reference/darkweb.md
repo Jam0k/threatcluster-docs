@@ -147,6 +147,95 @@ curl -H "X-API-Key: $TC_KEY" \
 | group_heatmap.weeks | array | Week-start dates, column order |
 | group_heatmap.cells | object | group_name → weekly victim counts (aligned with weeks) |
 
+### Example response
+
+Real data as served on 4 December 2026, trimmed for length.
+
+```
+{
+  "victims_weekly": [
+    {
+      "week": "2025-12-01",
+      "count": 83
+    },
+    {
+      "week": "2025-12-08",
+      "count": 190
+    }
+  ],
+  "top_industries": [
+    {
+      "industry": "Manufacturing",
+      "count": 520
+    },
+    {
+      "industry": "Professional Services",
+      "count": 411
+    }
+  ],
+  "group_heatmap": {
+    "groups": [
+      "n0n",
+      "thegentlemen"
+    ],
+    "weeks": [
+      "2026-09-07",
+      "2026-09-14"
+    ],
+    "cells": {
+      "n0n": [
+        0,
+        11
+      ],
+      "thegentlemen": [
+        0,
+        30
+      ],
+      "qilin": [
+        3,
+        31
+      ],
+      "incransom": [
+        0,
+        5
+      ],
+      "akira": [
+        0,
+        10
+      ],
+      "silentransomgroup": [
+        0,
+        1
+      ],
+      "safepay": [
+        1,
+        9
+      ],
+      "booba project": [
+        0,
+        2
+      ],
+      "rhysida": [
+        1,
+        2
+      ],
+      "settra": [
+        0,
+        6
+      ],
+      "play": [
+        0,
+        3
+      ],
+      "vortex": [
+        0,
+        0
+      ]
+    }
+  }
+}
+```
+
 ## GET · /darkweb/ransomware/groups
 
 List ransomware groups
@@ -313,6 +402,118 @@ curl -H "X-API-Key: $TC_KEY" \
 | captcha_or_login_gate | boolean or null | True when our last scrape met a captcha or login gate. |
 | scraped_at | string or null | When we last scraped the group's leak site. |
 | entities | object or null | Names seen on the leak site at our last scrape, keyed by type (company, country, industry, product). Companies listed there are the group's claims. |
+
+### Example response
+
+Real data as served on 4 December 2026, trimmed for length.
+
+```
+{
+  "name": "rhysida",
+  "description": "Rhysida is a ransomware-as-a-service (RAAS) group that emerged in May 2023. The group utilizes a namesake ransomware through phishing attacks and Cobalt Strike to breach the targets' networks and deploy their payloads.<br> <br> The group threatens to publicly distribute exfilt...",
+  "active": true,
+  "has_captcha": false,
+  "first_seen": "2023-06-05 11:25:22.945172+00:00",
+  "last_seen": "2026-11-30 16:08:20.876312+00:00",
+  "victim_count": 266,
+  "tools": [
+    "PowerView",
+    "WinSCP"
+  ],
+  "urls": [
+    "http://rhysidafc6lm7qa2mkiukbezh7zuth3i4wof4mh2audkymscjm6yegad.onion",
+    "http://rhysidafohrhyy2aszi7bm32tnjat5xri65fopcxkdfxhi4tidsg7cad.onion"
+  ],
+  "profile_links": [],
+  "recent_victims": [
+    {
+      "id": "00000000000000",
+      "name": "Example Company 1",
+      "discovered": "2026-11-30 16:08:20.876312+00:00",
+      "country": "US",
+      "sector": "Professional Services",
+      "first_party": false,
+      "delisted": false
+    },
+    {
+      "id": "00000000000001",
+      "name": "Example Company 2",
+      "discovered": "2026-11-29 13:19:04.030289+00:00",
+      "country": "US",
+      "sector": "Professional Services",
+      "first_party": false,
+      "delisted": false
+    }
+  ],
+  "screenshot_url": "https://threatcluster.lon1.digitaloceanspaces.com/darkweb-groups/<group>/<timestamp>.png",
+  "page_title": "Rhysida",
+  "ai_description": "Ransomware leak site listing 'auctions' and published data catalogs for victims, with countdown timers, BTC price demands, a news section, and a contact form. It advertises stolen data sold for 10 BTC and publishes full file catalogs for three named victims.",
+  "ai_risk_tags": [
+    "double_extortion",
+    "countdown_timer"
+  ],
+  "ai_language": "en",
+  "captcha_or_login_gate": false,
+  "scraped_at": "2026-11-21T06:24:34.285755+00:00",
+  "entities": {
+    "company": [
+      "BK Law Group LLC",
+      "M.C.S. Steel Public Company Limited"
+    ],
+    "country": [
+      "Japan",
+      "Myanmar"
+    ],
+    "industry": [
+      "judicial services",
+      "Legal"
+    ]
+  },
+  "mirrors": [
+    {
+      "url": "http://rhysidafc6lm7qa2mkiukbezh7zuth3i4wof4mh2audkymscjm6yegad.onion",
+      "alive": true,
+      "last_alive_at": "2026-12-04T16:14:35.904813+00:00",
+      "last_checked_at": "2026-12-04T16:14:35.904813+00:00",
+      "consecutive_failures": 0,
+      "text_bytes": 1499
+    },
+    {
+      "url": "http://rhysidafohrhyy2aszi7bm32tnjat5xri65fopcxkdfxhi4tidsg7cad.onion",
+      "alive": true,
+      "last_alive_at": "2026-12-04T16:14:35.904813+00:00",
+      "last_checked_at": "2026-12-04T16:14:35.904813+00:00",
+      "consecutive_failures": 0,
+      "text_bytes": 1499
+    }
+  ],
+  "corpus_description": "Rhysida is a ransomware group that lists its victims on a dark web leak site and publishes claimed stolen records as pressure for payment, as in its threat to leak 2.6 terabytes of Anne Arundel County documents unless a $2 million ransom was paid. Across more than 250 claimed ...",
+  "corpus_description_at": "2026-11-25 06:00:02.139202+00:00",
+  "screenshot_is_victim_page": false,
+  "first_party_only": [],
+  "first_party_count": 0,
+  "crawl": {
+    "last_attempt_at": "2026-12-04 16:14:35.904813+00:00",
+    "last_attempt_ok": true,
+    "last_success_at": "2026-12-04 16:14:35.904813+00:00"
+  },
+  "total_victims": 266,
+  "recent_30d": 31,
+  "prev_30d": 20,
+  "first_listing_at": "2024-01-01 13:06:21.368593+00:00",
+  "last_listing_at": "2026-11-30 16:08:20.876312+00:00",
+  "monthly": [
+    {
+      "month": "2026-01",
+      "victims": 3
+    },
+    {
+      "month": "2026-02",
+      "victims": 6
+    }
+  ]
+}
+```
 
 ## GET · /darkweb/ransomware/victim/{victim_id}
 

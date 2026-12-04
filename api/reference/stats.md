@@ -4,7 +4,7 @@
 
 Corpus counts and status.
 
-Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 1 December 2026 · [Report an error](https://threatcluster.io/corrections)
+Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 4 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
 [OpenAPI reference](https://threatcluster.io/api/public/v1/docs) · [API reference index](https://threatcluster.io/about/api-reference)
 
@@ -43,6 +43,20 @@ curl -H "X-API-Key: $TC_KEY" \
 | total_entities | integer | All distinct entities in the corpus. |
 | clusters_24h | integer | Clusters formed in the last 24 hours. |
 | articles_24h | integer | Articles added in the last 24 hours. |
+
+### Example response
+
+Real data as served on 4 December 2026, trimmed for length.
+
+```
+{
+  "total_clusters": 40489,
+  "total_articles": 431577,
+  "total_entities": 212703,
+  "clusters_24h": 511,
+  "articles_24h": 5046
+}
+```
 
 ## GET · /stats/entities/timeline
 

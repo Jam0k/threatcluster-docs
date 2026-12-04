@@ -213,7 +213,7 @@ Real data as served on 1 December 2026, trimmed for length.
       "tags": [
         "Vendor Advisory"
       ],
-      "source": "mlhess@drupal.org"
+      "source": "Drupal Security Team"
     }
   ]
 }
@@ -265,6 +265,74 @@ curl -H "X-API-Key: $TC_KEY" \
 | total_cves | integer | Matching CVEs across every product. |
 | days | integer | Window applied, in days, after plan limits. |
 
+### Example response
+
+Real data as served on 4 December 2026, trimmed for length.
+
+```
+{
+  "groups": [
+    {
+      "product": "Palo Alto Networks PAN-OS",
+      "vendor_key": "palo alto networks",
+      "product_key": "pan-os",
+      "cve_count": 5,
+      "kev_count": 0,
+      "exploit_count": 0,
+      "newest": "2026-11-11T20:17:03.780000",
+      "cves": [
+        {
+          "cve_id": "CVE-2026-0330",
+          "title": "A remote code execution (RCE) vulnerability in Palo Alto Networks PAN-OS® software on Panorama enables an authenticated administrator with network access to execute arbitrary code with root privileges.\n\n\n\nThe security risk posed by this issue is significantly minimized by rest...",
+          "in_kev": false,
+          "has_exploit": false,
+          "epss_percentile": 0.5235,
+          "published_date": "2026-11-11T20:17:03.780000"
+        },
+        {
+          "cve_id": "CVE-2026-0329",
+          "title": "A buffer overflow vulnerability in Palo Alto Networks PAN-OS® software enables an unauthenticated attacker with network access to cause a denial of service (DoS) condition by sending specially crafted network traffic to or through a dataplane interface.\n\n\n\nCloud NGFW and Panor...",
+          "in_kev": false,
+          "has_exploit": false,
+          "epss_percentile": 0.4264,
+          "published_date": "2026-11-11T20:17:03.140000"
+        }
+      ]
+    },
+    {
+      "product": "Palo Alto Networks Cloud Ngfw",
+      "vendor_key": "palo alto networks",
+      "product_key": "cloud ngfw",
+      "cve_count": 2,
+      "kev_count": 0,
+      "exploit_count": 0,
+      "newest": "2026-11-11T20:17:04.380000",
+      "cves": [
+        {
+          "cve_id": "CVE-2026-0331",
+          "title": "An information disclosure vulnerability in Palo Alto Networks PAN-OS® software enables an unauthenticated remote attacker with network access  to obtain sensitive firewall and session information by sending traffic to or through a dataplane interface.\n\n\n\nPanorama is not affect...",
+          "in_kev": false,
+          "has_exploit": false,
+          "epss_percentile": 0.516,
+          "published_date": "2026-11-11T20:17:04.380000"
+        },
+        {
+          "cve_id": "CVE-2026-0326",
+          "title": "A buffer overflow vulnerability in Palo Alto Networks PAN-OS software enables an unauthenticated attacker to disrupt service processing by causing a service process crash or memory corruption.\n\n\n\nPanorama and Prisma® Access are not affected by this vulnerability.",
+          "in_kev": false,
+          "has_exploit": false,
+          "epss_percentile": 0.4263,
+          "published_date": "2026-11-11T20:17:01.890000"
+        }
+      ]
+    }
+  ],
+  "total_groups": 2,
+  "total_cves": 7,
+  "days": 30
+}
+```
+
 ## GET · /vulnerabilities/stats
 
 CVE counts + severity breakdown
@@ -296,6 +364,26 @@ curl -H "X-API-Key: $TC_KEY" \
 | severity_breakdown.MEDIUM | integer or null | CVEs rated MEDIUM published in the last 30 days. |
 | severity_breakdown.LOW | integer or null | CVEs rated LOW published in the last 30 days. |
 | severity_breakdown.NONE | integer or null | CVEs rated NONE published in the last 30 days. |
+
+### Example response
+
+Real data as served on 4 December 2026, trimmed for length.
+
+```
+{
+  "total_cves": 114050,
+  "kev_count": 1814,
+  "with_exploits": 885,
+  "last_7_days": 5198,
+  "severity_breakdown": {
+    "CRITICAL": 1129,
+    "HIGH": 5996,
+    "MEDIUM": 6614,
+    "LOW": 894,
+    "NONE": 3
+  }
+}
+```
 
 ## GET · /vulnerabilities/{cve_id}/attack-flow
 
@@ -379,6 +467,51 @@ Rows come from our store (`source` db) or, failing that, a live PoC-in-GitHub lo
 | source | string | db or live |
 | updated_at | string or null | ISO-8601, when our store last refreshed the list; db rows only |
 | upstream_error | boolean | Present and true when the live lookup failed |
+
+### Example response
+
+Real data as served on 4 December 2026, trimmed for length.
+
+```
+{
+  "cve_id": "CVE-2024-3400",
+  "exploits": [
+    {
+      "id": "1425330168",
+      "cve_id": "CVE-2024-3400",
+      "name": "CVE-2024-3400-Vulnerability-Analysis",
+      "owner": "Onosetalease",
+      "full_name": "Onosetalease/CVE-2024-3400-Vulnerability-Analysis",
+      "html_url": "https://github.com/Onosetalease/CVE-2024-3400-Vulnerability-Analysis",
+      "description": "Cybersecurity assignment analysing CVE-2024-3400, its severity, patch, Cyber Kill Chain, and incident response.",
+      "stargazers_count": "0",
+      "vuln_description": "A command injection vulnerability in the GlobalProtect feature of Palo Alto Networks PAN-OS software for specific PAN-OS versions and distinct feature configurations may enable an unauthenticated attacker to execute arbitrary code with root privileges on the firewall.\n\nFixes f...",
+      "created_at": "2026-10-19 17:34:09",
+      "updated_at": "2026-10-19 17:50:12",
+      "pushed_at": "2026-10-19 17:50:08",
+      "inserted_at": "2026-10-20 04:37:39"
+    },
+    {
+      "id": "1310714942",
+      "cve_id": "CVE-2024-3400",
+      "name": "cve-2024-3400-panos_rce_reproduction",
+      "owner": "razureink",
+      "full_name": "razureink/cve-2024-3400-panos_rce_reproduction",
+      "html_url": "https://github.com/razureink/cve-2024-3400-panos_rce_reproduction",
+      "description": "Reproduction of cve-2024-3400-panos_rce_reproduction",
+      "stargazers_count": "0",
+      "vuln_description": "A command injection vulnerability in the GlobalProtect feature of Palo Alto Networks PAN-OS software for specific PAN-OS versions and distinct feature configurations may enable an unauthenticated attacker to execute arbitrary code with root privileges on the firewall.\n\nFixes f...",
+      "created_at": "2026-07-24 15:36:40",
+      "updated_at": "2026-07-24 15:36:41",
+      "pushed_at": "2026-07-24 15:36:41",
+      "inserted_at": "2026-07-24 16:36:59"
+    }
+  ],
+  "exploit_count": 42,
+  "cached": true,
+  "source": "live"
+}
+```
 
 ## Errors
 

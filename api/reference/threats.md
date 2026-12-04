@@ -423,6 +423,176 @@ curl -H "X-API-Key: $TC_KEY" \
 | articles | array or null | Articles in the cluster, each {title, source, pub_date, url, is_primary, kind}. |
 | entities | object or null | Entities named in the cluster, keyed by type (cve, malware, apt_group, company, country, industry and so on), each a list of values. |
 
+### Example response
+
+Real data as served on 4 December 2026, trimmed for length.
+
+```
+{
+  "cluster_id": "4a0ddf13-152b-4c5e-82f7-0b604cb63a79",
+  "title": "GreedyRat Botnet Turns Hijacked Android TV Boxes Into Cash via Legitimate Bandwidth ...",
+  "ai_title": "GreedyRat botnet hijacks Android TV boxes to resell their bandwidth",
+  "ai_summary": "XLab, the threat research team of QiAnXin, reports that the GreedyRat botnet has run for at least four years, infecting cheap Android TV boxes and selling their owners' internet bandwidth through legitimate bandwidth-sharing platforms such as Pawns.app, Honeygain, and Repocket...",
+  "timeline": [
+    {
+      "date": "2022-11-01",
+      "event": "C2 domain iot.pansy[.]pw begins resolving",
+      "detail": "XLab's passive DNS data shows the control domain resolving from November 2022, the basis for its estimate of at least four years of activity.",
+      "source": "blog.xlab.qianxin.com",
+      "source_url": "https://blog.xlab.qianxin.com/greedyrat-large-scale-malicious-resource-monetization-through-the-abuse-of-legitimate-commercial-ecosystems/"
+    },
+    {
+      "date": "2023-08-01",
+      "event": "Earliest known GreedyRat samples",
+      "detail": "The earliest in-the-wild samples XLab has found date to August 2023.",
+      "source": "Cyberinsider",
+      "source_url": "https://cyberinsider.com/greedyrat-android-tv-box-botnet/"
+    }
+  ],
+  "article_count": 7,
+  "threat_score": 62.784965,
+  "recency_score": 0,
+  "coverage_score": 63.11,
+  "severity_score": 69.366,
+  "sentiment_score": 65.27250000000001,
+  "geopolitical_score": 9.726500000000001,
+  "actionability_score": 69.3456,
+  "severity_reason": "A large residential-proxy botnet with DDoS and app-control capability, but the main operator control was temporarily disrupted and no direct data theft or destructive activity is reported.",
+  "early_signal": false,
+  "keywords": [
+    "greedyrat",
+    "botnet"
+  ],
+  "sources": [
+    "Thehackernews",
+    "Cyberinsider"
+  ],
+  "severity_indicators": [
+    "ot",
+    "botnet"
+  ],
+  "date_range_earliest": "2026-11-30T15:39:17+00:00",
+  "date_range_latest": "2026-11-30T16:47:14+00:00",
+  "created_at": "2026-11-30T18:24:00.752833+00:00",
+  "updated_at": "2026-12-02T08:50:52.576314+00:00",
+  "articles": [
+    {
+      "uuid": "d5dee80b-d2cb-011d-4ed1-0f747be47239",
+      "title": "GreedyRat botnet hijacks Android TV boxes to sell home internet bandwidth",
+      "content": "<p>A botnet called GreedyRat hijacks Android TV boxes and sells access to their owners’ internet connections without consent.</p>\n<p>Researchers counted more than 450,000 active nodes in a single bandwidth-sharing account on September 28, with 97.9% using residential IP addres...",
+      "source": "Cyberinsider",
+      "pub_date": "2026-11-30T15:39:17+00:00",
+      "url": "https://cyberinsider.com/greedyrat-android-tv-box-botnet/",
+      "author": "",
+      "og_image_url": "https://cyberinsider.com/wp-content/uploads/2026/11/GreedyRat-botnet-hijacks-Android-TV-boxes-to-sell-home-internet-bandwidth.jpg",
+      "is_reference_only": false,
+      "link_source_article_uuid": null,
+      "link_source_title": null,
+      "link_source_name": null,
+      "similarity_score": 0.8830812573432922,
+      "is_primary": false,
+      "kind": "article"
+    },
+    {
+      "uuid": "24ad1203-c1ce-41b2-3d0b-ec77918474df",
+      "title": "GreedyRat Botnet Turns Hijacked Android TV Boxes Into Cash via Legitimate Bandwidth ...",
+      "content": "<p>A botnet called GreedyRat has spent years hijacking cheap Android TV boxes and selling their owners' internet bandwidth, XLab , the threat research team of Chinese cybersecurity company QiAnXin, said today.</p>\n<p>A typical infected box quietly runs 6 to 8 bandwidth-sharing...",
+      "source": "Thehackernews",
+      "pub_date": "2026-11-30T16:47:14+00:00",
+      "url": "https://thehackernews.com/2026/11/greedyrat-botnet-turns-hijacked-android.html",
+      "author": "",
+      "og_image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuA97ApO38qgDS4eWumWTXoYFsY00GsioSdgwVmSmO9FIFfkbp1ttRVeUq18cogESoje8nK7WwlsRUS2aSNXxq8joaDOpeFObaN3YlZBm86aafqN5gPrylT_11tx08mjpVSaOLNzfv2qCItsqXQ9Ri_V2S6hFU2jxkvSezS1dLIsjxQUMcHm6fQnUR2_A/s1700-nu-rw-lo-l85-e365/andr...",
+      "is_reference_only": false,
+      "link_source_article_uuid": null,
+      "link_source_title": null,
+      "link_source_name": null,
+      "similarity_score": 0.8830812573432922,
+      "is_primary": true,
+      "kind": "article"
+    }
+  ],
+  "entities": {
+    "attack_type": [
+      "Botnet",
+      "DDoS"
+    ],
+    "company": [
+      "Honeygain",
+      "QiAnXin"
+    ],
+    "tool": [
+      "Repocket",
+      "Android Debug Bridge"
+    ],
+    "country": [
+      "Brazil"
+    ],
+    "domain": [
+      "aibigdatausa.com",
+      "nas-lh.com"
+    ],
+    "malware": [
+      "GreedyRat",
+      "Kimwolf"
+    ],
+    "md5": [
+      "1db2b8ba7460b55ebea8920d2814b7bf",
+      "45ee3caf8a79f326e2f5f76c0f5281bb"
+    ],
+    "mitre_attack": [
+      "T1071 - Application Layer Protocol"
+    ],
+    "platform": [
+      "Android"
+    ]
+  },
+  "enhanced_summary": "**Impact**\nGreedyRat has compromised a large population of cheap Android TV boxes, with XLab reporting more than 100,000 daily active nodes and one account showing over 450,000 active nodes worldwide on September 28, 97.9% on residential IP addresses. The operator reportedly e...",
+  "slug": "greedyrat-botnet-hijacks-android-tv-boxes-to-resell-home-ban-4cb63a79",
+  "credibility_score": 0,
+  "exploitation": "active_exploitation",
+  "source_confidence": "medium",
+  "source_confidence_reason": "Multiple outlets report the same XLab research, but all trace back to a single original report by one firm, with no independent confirmation.",
+  "faq": [
+    {
+      "a": "Models named by XLab include T95MAX, T95N, MXQ PRO, A95X F3, and HK1 RBOX, plus HY320 projectors running TXCZ firmware. A model match alone does not confirm infection; XLab also cites matching MAC prefixes and unexplained freezing as warning signs.",
+      "q": "Am I affected if I own a cheap Android TV box?"
+    },
+    {
+      "a": "No. The takeover temporarily disrupted operator control, but XLab warns the operators could regain access by pushing new malware through the firmware update channel.",
+      "q": "Did the domain takeover remove the malware?"
+    }
+  ],
+  "ai_prompts": [
+    "Extract the IOCs",
+    "Check my Android TV box"
+  ],
+  "summary_generated_at": "2026-12-01T13:52:36.999349Z",
+  "entity_metadata": {
+    "domain:aibigdatausa.com": {
+      "confidence": "high",
+      "reason": "Core GreedyRat infrastructure domain (s.aibigdatausa.com serves C2/config manifests), registered by the botnet operators and later taken over by researchers"
+    },
+    "domain:nas-lh.com": {
+      "confidence": "medium",
+      "reason": "Operator-run Android box sales/product site used to pre-install GreedyRat; attacker-operated storefront"
+    },
+    "domain:oss.aibigdatausa.com": {
+      "confidence": "medium",
+      "reason": "Listed in GreedyRat botnet IOC list as attacker domain used for C2 infrastructure"
+    },
+    "md5:1db2b8ba7460b55ebea8920d2814b7bf": {
+      "confidence": "high",
+      "reason": "GreedyRat malware sample hash listed in the IOC list for the botnet"
+    },
+    "md5:45ee3caf8a79f326e2f5f76c0f5281bb": {
+      "confidence": "high",
+      "reason": "Downloader malware MD5 listed in the defender IOC list for GreedyRat"
+    }
+  },
+  "insights": []
+}
+```
+
 ## GET · /threats/{identifier}/attack-flow
 
 Stored attack flow (CTID Attack Flow) for a cluster
@@ -495,6 +665,31 @@ curl -H "X-API-Key: $TC_KEY" \
 | iocs | array | Each entry: {type, value, confidence, reason, ...} |
 | count | integer | IOCs in this response. |
 | cluster_id | string | Cluster UUID the IOCs belong to. |
+
+### Example response
+
+Real data as served on 4 December 2026, trimmed for length.
+
+```
+{
+  "iocs": [
+    {
+      "type": "domain",
+      "value": "aibigdatausa.com",
+      "confidence": "high",
+      "reason": "Core GreedyRat infrastructure domain (s.aibigdatausa.com serves C2/config manifests), registered by the botnet operators and later taken over by researchers"
+    },
+    {
+      "type": "domain",
+      "value": "nas-lh.com",
+      "confidence": "medium",
+      "reason": "Operator-run Android box sales/product site used to pre-install GreedyRat; attacker-operated storefront"
+    }
+  ],
+  "count": 5,
+  "cluster_id": "4cb63a79"
+}
+```
 
 ## GET · /threats/{identifier}/stix
 

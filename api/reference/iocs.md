@@ -4,7 +4,7 @@
 
 Validated indicators as a feed, export or lookup, in JSON, text and CSV. Feed and export are Starter and up.
 
-Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 1 December 2026 · [Report an error](https://threatcluster.io/corrections)
+Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 4 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
 [OpenAPI reference](https://threatcluster.io/api/public/v1/docs) · [API reference index](https://threatcluster.io/about/api-reference)
 
@@ -50,6 +50,65 @@ Costs no credits. Counts cover the public indicator set over the last 30 days.
 | categories[].counts | object | Counts by kind: domains, ips, hashes, crypto |
 | categories[].page | string or null | Path of the category's web page, or null when it has none |
 | categories[].feeds | object | Public file URLs: json, rss, txt, csv, domains, ips, hashes, crypto |
+
+### Example response
+
+Real data as served on 4 December 2026, trimmed for length.
+
+```
+{
+  "window_days": 30,
+  "uncategorised": 0,
+  "categories": [
+    {
+      "slug": "c2",
+      "label": "Command and control",
+      "description": "Servers that malware and operators use to send instructions and receive results.",
+      "count": 236,
+      "counts": {
+        "domains": 141,
+        "ips": 71,
+        "hashes": 24,
+        "crypto": 0
+      },
+      "page": "/iocs/c2",
+      "feeds": {
+        "json": "https://threatcluster.io/api/iocs/public/category/c2/feed.json",
+        "rss": "https://threatcluster.io/api/iocs/public/category/c2/feed.xml",
+        "txt": "https://threatcluster.io/api/iocs/public/category/c2/feed.txt",
+        "csv": "https://threatcluster.io/api/iocs/public/category/c2/feed.csv",
+        "domains": "https://threatcluster.io/api/iocs/public/category/c2/domains.txt",
+        "ips": "https://threatcluster.io/api/iocs/public/category/c2/ips.txt",
+        "hashes": "https://threatcluster.io/api/iocs/public/category/c2/hashes.txt",
+        "crypto": "https://threatcluster.io/api/iocs/public/category/c2/crypto.txt"
+      }
+    },
+    {
+      "slug": "malware",
+      "label": "Malware",
+      "description": "Malware samples, and the hosts that serve malicious payloads, loaders and staged configuration.",
+      "count": 990,
+      "counts": {
+        "domains": 158,
+        "ips": 38,
+        "hashes": 794,
+        "crypto": 0
+      },
+      "page": "/iocs/malware",
+      "feeds": {
+        "json": "https://threatcluster.io/api/iocs/public/category/malware/feed.json",
+        "rss": "https://threatcluster.io/api/iocs/public/category/malware/feed.xml",
+        "txt": "https://threatcluster.io/api/iocs/public/category/malware/feed.txt",
+        "csv": "https://threatcluster.io/api/iocs/public/category/malware/feed.csv",
+        "domains": "https://threatcluster.io/api/iocs/public/category/malware/domains.txt",
+        "ips": "https://threatcluster.io/api/iocs/public/category/malware/ips.txt",
+        "hashes": "https://threatcluster.io/api/iocs/public/category/malware/hashes.txt",
+        "crypto": "https://threatcluster.io/api/iocs/public/category/malware/crypto.txt"
+      }
+    }
+  ]
+}
+```
 
 ## GET · /iocs/export
 
@@ -153,6 +212,44 @@ format=txt (the default) returns text/plain, one value per line; format=csv retu
 | enriched | boolean | Present and true when enrich=true was applied |
 | notice | object | Present when the request asked for more than 90 days: says the window was cut |
 
+### Example response
+
+Real data as served on 4 December 2026, trimmed for length.
+
+```
+{
+  "iocs": [
+    {
+      "type": "domain",
+      "value": "asfpk.org",
+      "confidence": "high",
+      "reason": "Staging domain in the attacker's campaign infrastructure.",
+      "categories": [
+        "malware"
+      ],
+      "basis": null,
+      "first_seen": "2026-12-04T11:00:47.232847+00:00",
+      "last_seen": "2026-12-04T11:00:47.232847+00:00"
+    },
+    {
+      "type": "domain",
+      "value": "asiannetmark.org",
+      "confidence": "high",
+      "reason": "C2 server configured in an encrypted BADNEWS payload.",
+      "categories": [
+        "c2"
+      ],
+      "basis": null,
+      "first_seen": "2026-12-04T11:00:47.232847+00:00",
+      "last_seen": "2026-12-04T11:00:47.232847+00:00"
+    }
+  ],
+  "count": 86,
+  "confidence_filter": "confirmed",
+  "hours": 24
+}
+```
+
 ## GET · /iocs/lookup
 
 Reverse-lookup one indicator: the clusters that mention it
@@ -198,6 +295,35 @@ Rows and window follow the plan (Free 10 clusters over 7 days, Starter 50 over 9
 | clusters[].confidence | string or null | Confidence of that extraction |
 | lookback_days | integer | Archive depth applied; left out on plans with the full history |
 | older_matches | boolean | Whether clusters older than the window also mention the value; left out with lookback_days |
+
+### Example response
+
+Real data as served on 4 December 2026, trimmed for length.
+
+```
+{
+  "value": "aibigdatausa.com",
+  "entity_type": null,
+  "count": 1,
+  "categories": [
+    "botnet",
+    "c2"
+  ],
+  "clusters": [
+    {
+      "cluster_id": "4a0ddf13-152b-4c5e-82f7-0b604cb63a79",
+      "short_id": "4cb63a79",
+      "title": "GreedyRat botnet hijacks Android TV boxes to resell their bandwidth",
+      "threat_score": 62.784965,
+      "article_count": 7,
+      "created_at": "2026-11-30T18:24:00.752833+00:00",
+      "matched_entity_type": "domain",
+      "matched_entity_value": "aibigdatausa.com",
+      "confidence": "high"
+    }
+  ]
+}
+```
 
 ## Errors
 

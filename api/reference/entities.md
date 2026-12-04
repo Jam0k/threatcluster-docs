@@ -71,6 +71,34 @@ curl -H "X-API-Key: $TC_KEY" \
 | entity_type_relaxed | boolean or null | True when nothing matched the requested type and the hits are of other types. |
 | note | string or null | Says when a fallback produced the results, e.g. matches of every type or leak-site groups. |
 
+### Example response
+
+Real data as served on 4 December 2026, trimmed for length.
+
+```
+{
+  "entities": [
+    {
+      "entity_type": "apt_group",
+      "entity_value": "Lazarus Group",
+      "article_count": 606,
+      "cluster_count": 227
+    },
+    {
+      "entity_type": "apt_group",
+      "entity_value": "Lazarus Teams",
+      "article_count": 2,
+      "cluster_count": 2
+    }
+  ],
+  "count": 2,
+  "total": 5,
+  "limit": 2,
+  "offset": 0,
+  "query": "lazarus"
+}
+```
+
 ## GET · /entities/trending
 
 Trending entities by type
@@ -102,6 +130,314 @@ curl -H "X-API-Key: $TC_KEY" \
 | trending | object | Keyed by entity type (apt_group, malware, ...) |
 | time_filter | string or null | Window applied, after plan limits. |
 | limit_per_type | integer or null | Entities returned per type, after plan limits. |
+
+### Example response
+
+Real data as served on 4 December 2026, trimmed for length.
+
+```
+{
+  "trending": {
+    "apt_group": [
+      {
+        "value": "Lazarus Group",
+        "frequency": 11,
+        "change": 1000,
+        "is_new": false
+      },
+      {
+        "value": "CyberAv3ngers",
+        "frequency": 9,
+        "change": 200,
+        "is_new": false
+      }
+    ],
+    "attack_type": [
+      {
+        "value": "Trojan",
+        "frequency": 58,
+        "change": 132,
+        "is_new": false
+      },
+      {
+        "value": "Malware",
+        "frequency": 390,
+        "change": 6.3,
+        "is_new": false
+      }
+    ],
+    "btc": [
+      {
+        "value": "bc1qkge6zr45tzqfwfmvma2ylumt6mg7wlwmhr05yv",
+        "frequency": 2,
+        "is_new": true
+      },
+      {
+        "value": "bc1qsq4mdtf0dlfvppllqwdaknxrq6xkjgsrx6ctgm",
+        "frequency": 2,
+        "is_new": true
+      }
+    ],
+    "campaign": [
+      {
+        "value": "Operation Economic Outcast",
+        "frequency": 12,
+        "change": 100,
+        "is_new": false
+      },
+      {
+        "value": "Operation Epic Fury",
+        "frequency": 8,
+        "change": 33.3,
+        "is_new": false
+      }
+    ],
+    "company": [
+      {
+        "value": "Anthropic",
+        "frequency": 212,
+        "change": 120.8,
+        "is_new": false
+      },
+      {
+        "value": "Google",
+        "frequency": 280,
+        "change": 62.8,
+        "is_new": false
+      }
+    ],
+    "country": [
+      {
+        "value": "China",
+        "frequency": 620,
+        "change": 33.3,
+        "is_new": false
+      },
+      {
+        "value": "Canada",
+        "frequency": 244,
+        "change": 130.2,
+        "is_new": false
+      }
+    ],
+    "cve": [
+      {
+        "value": "CVE-2026-61500",
+        "frequency": 19,
+        "change": 137.5,
+        "is_new": false
+      },
+      {
+        "value": "CVE-2026-99288",
+        "frequency": 12,
+        "change": 1100,
+        "is_new": false
+      }
+    ],
+    "cwe": [
+      {
+        "value": "CWE-918 - Server-Side Request Forgery (ssrf)",
+        "frequency": 56,
+        "change": 107.4,
+        "is_new": false
+      },
+      {
+        "value": "CWE-269 - Improper Privilege Management",
+        "frequency": 80,
+        "change": 50.9,
+        "is_new": false
+      }
+    ],
+    "domain": [
+      {
+        "value": "mlq.ai",
+        "frequency": 53,
+        "change": 89.3,
+        "is_new": false
+      },
+      {
+        "value": "mail.mil",
+        "frequency": 28,
+        "change": 250,
+        "is_new": false
+      }
+    ],
+    "eth": [
+      {
+        "value": "0xa4dEc84Fe6F13c8A3b8707446D6892a6E272285c",
+        "frequency": 2,
+        "is_new": true
+      },
+      {
+        "value": "0x09278b36863bE4cCd3d0c22d643E8062D7a11377",
+        "frequency": 1,
+        "is_new": true
+      }
+    ],
+    "industry": [
+      {
+        "value": "Government",
+        "frequency": 485,
+        "change": 14.4,
+        "is_new": false
+      },
+      {
+        "value": "Healthcare",
+        "frequency": 153,
+        "change": 41.7,
+        "is_new": false
+      }
+    ],
+    "ipv4": [
+      {
+        "value": "169.254.169.254",
+        "frequency": 7,
+        "change": 75,
+        "is_new": false
+      },
+      {
+        "value": "46.101.93.122",
+        "frequency": 8,
+        "is_new": true
+      }
+    ],
+    "ipv6": [
+      {
+        "value": "fc00::",
+        "frequency": 3,
+        "is_new": true
+      },
+      {
+        "value": "2a11:3b80::3eec:efff:fe1e:5738",
+        "frequency": 1,
+        "is_new": true
+      }
+    ],
+    "malware": [
+      {
+        "value": "React2Shell",
+        "frequency": 17,
+        "change": 466.7,
+        "is_new": false
+      },
+      {
+        "value": "Pegasus",
+        "frequency": 20,
+        "change": 150,
+        "is_new": false
+      }
+    ],
+    "md5": [
+      {
+        "value": "c7a401fd2ce4afdc4c9898caee92a999",
+        "frequency": 2,
+        "is_new": true
+      },
+      {
+        "value": "317d4e96c02745d9a69ecde3a1772bd2",
+        "frequency": 2,
+        "is_new": true
+      }
+    ],
+    "mitre_attack": [
+      {
+        "value": "T1071 - Application Layer Protocol",
+        "frequency": 153,
+        "change": 66.3,
+        "is_new": false
+      },
+      {
+        "value": "T1056 - Input Capture",
+        "frequency": 53,
+        "change": 140.9,
+        "is_new": false
+      }
+    ],
+    "platform": [
+      {
+        "value": "Linux",
+        "frequency": 350,
+        "change": 38.3,
+        "is_new": false
+      },
+      {
+        "value": "Android",
+        "frequency": 175,
+        "change": 98.9,
+        "is_new": false
+      }
+    ],
+    "ransomware_group": [
+      {
+        "value": "Rhysida",
+        "frequency": 18,
+        "change": 200,
+        "is_new": false
+      },
+      {
+        "value": "Incransom",
+        "frequency": 12,
+        "change": 1100,
+        "is_new": false
+      }
+    ],
+    "sha1": [
+      {
+        "value": "0825cb7d1e4ba408f1899b91961832f93cd51ad9",
+        "frequency": 2,
+        "is_new": true
+      },
+      {
+        "value": "2139895d79fff1a2ad175fa9bd924a7bedc186e5",
+        "frequency": 2,
+        "is_new": true
+      }
+    ],
+    "sha256": [
+      {
+        "value": "9e7e25ec9d1f280b12f6006726cfc9efdaf5a0dc24585b08eb513e140ff3ae46",
+        "frequency": 3,
+        "is_new": true
+      },
+      {
+        "value": "7beefe82b81faa4baba0aae735fe5e5a4ceb7190975d2776be710e84c55367ae",
+        "frequency": 2,
+        "is_new": true
+      }
+    ],
+    "tool": [
+      {
+        "value": "Python",
+        "frequency": 145,
+        "change": 62.9,
+        "is_new": false
+      },
+      {
+        "value": "Chrome",
+        "frequency": 67,
+        "change": 123.3,
+        "is_new": false
+      }
+    ],
+    "vulnerability": [
+      {
+        "value": "XSS",
+        "frequency": 15,
+        "change": 87.5,
+        "is_new": false
+      },
+      {
+        "value": "EchoLeak",
+        "frequency": 4,
+        "change": 300,
+        "is_new": false
+      }
+    ]
+  },
+  "time_filter": "7d",
+  "limit_per_type": 2
+}
+```
 
 ## GET · /entities/{category}/{entity_value}
 
@@ -148,6 +484,271 @@ curl -H "X-API-Key: $TC_KEY" \
 | aliases | array or null | Other names it is known by. |
 | leak_site | object or null | Ransomware groups only: what our leak-site collection holds (victim count, first and last listing, active, newest listings). |
 
+### Example response
+
+Real data as served on 4 December 2026, trimmed for length.
+
+```
+{
+  "entity": {
+    "entity_type": "apt_group",
+    "entity_value": "Lazarus Group",
+    "frequency": 575,
+    "first_seen": "2025-10-24T13:00:00+00:00",
+    "last_seen": "2026-11-30T05:44:58+00:00"
+  },
+  "overview": "Lazarus Group is a North Korea-linked advanced persistent threat (APT) actor known for conducting cyber-espionage, cybercrime, and disruptive attacks worldwide. Characterized by sophisticated tactics, including custom malware, social engineering, and exploitation of zero-day v...",
+  "clusters": [
+    {
+      "cluster_id": "6c863065-8af4-4e9b-a717-6f14f15d3d54",
+      "title": "Windows AFD.sys Zero",
+      "ai_title": "Lazarus Group Exploits Windows Zero-Day to Target Defense Sector",
+      "ai_summary": "The North Korean hacking group Lazarus exploited a zero-day vulnerability (CVE-2026-68820) in the Windows Ancillary Function Driver for WinSock (afd.sys) to gain SYSTEM-level access to defense sector systems. This vulnerability was actively exploited for weeks before a patch w...",
+      "article_count": 21,
+      "threat_score": 81,
+      "recency_score": 0,
+      "coverage_score": 63.11,
+      "severity_score": 81,
+      "sentiment_score": 81,
+      "geopolitical_score": 81,
+      "actionability_score": 81,
+      "severity_reason": "The active exploitation of a zero-day vulnerability by a state-sponsored group poses a critical threat.",
+      "date_range_latest": "2026-08-12T07:38:58+00:00",
+      "slug": "windows-afdsys-zero-f15d3d54",
+      "og_image_url": "https://img.helpnetsecurity.com/wp-content/uploads/2023/11/03133051/north_korea-flag1.jpg"
+    },
+    {
+      "cluster_id": "b3ef5e56-175b-45da-b302-97d3e4e2245c",
+      "title": "It was found that the North Korean-linked hacking organization \"Lazarus\" attempted ...",
+      "ai_title": "Lazarus Group Targets 30 South Korean Servers Using PHP Vulnerabilities",
+      "ai_summary": "North Korea-linked Lazarus Group has targeted 30 servers in South Korea as part of a larger cyber operation involving 581 servers across 10 countries. The attacks exploit two critical remote code execution vulnerabilities in PHP (CVE-2026-109618 and CVE-2026-109619), allowing ...",
+      "article_count": 12,
+      "threat_score": 80.7,
+      "recency_score": 0,
+      "coverage_score": 63.11,
+      "severity_score": 81,
+      "sentiment_score": 80,
+      "geopolitical_score": 81,
+      "actionability_score": 80,
+      "severity_reason": "The threat is critical due to active exploitation of vulnerabilities by a state-sponsored group.",
+      "date_range_latest": "2026-11-14T23:37:33+00:00",
+      "slug": "lazarus-group-targets-south-korean-industries-with-php-vulne-e4e2245c",
+      "og_image_url": "https://pimg.mk.co.kr/news/cms/202611/15/news-p.v1.20260918.aff18cdda234477b9c93836d7bfb8692_R.jpeg"
+    }
+  ],
+  "articles": [
+    {
+      "uuid": "370519b7-1dcb-46ae-85f0-dbb3b953f0d7",
+      "title": "How North Korea built the world's best army of hackers",
+      "source": "Rnz.Co.Nz",
+      "pub_date": "2026-11-30T05:44:58+00:00",
+      "url": "https://www.rnz.co.nz/news/science-and-technology/2877102/how-north-korea-built-the-world-s-best-army-of-hackers",
+      "author": "",
+      "og_image_url": "https://media.rnztools.nz/rnz/image/upload/s--Zwe61uTO--/t_tohu-badge-facebook/f_auto/q_auto/4KBP4NB_78600356_l_jpg"
+    },
+    {
+      "uuid": "b92361d2-fc43-a9a0-e817-18d467ab6c6b",
+      "title": "How North Korea built the world's best army of hackers",
+      "source": "Egyptindependent",
+      "pub_date": "2026-11-30T01:52:08+00:00",
+      "url": "https://www.egyptindependent.com/how-north-korea-built-the-worlds-best-army-of-hackers/",
+      "author": "",
+      "og_image_url": "https://amayei.nyc3.digitaloceanspaces.com/2026/11/gettyimages-1134247089-1_jpg.jpg"
+    }
+  ],
+  "co_entities": {
+    "country": [
+      "North Korea",
+      "South Korea"
+    ],
+    "attack_type": [
+      "Data Breach",
+      "Malware"
+    ],
+    "company": [
+      "Binance",
+      "Bybit"
+    ],
+    "malware": [
+      "TraderTraitor",
+      "Cobalt Strike"
+    ],
+    "industry": [
+      "Financial",
+      "Government"
+    ],
+    "platform": [
+      "Windows",
+      "LayerZero"
+    ],
+    "mitre_attack": [
+      "T1566 - Phishing",
+      "T1071 - Application Layer Protocol"
+    ],
+    "apt_group": [
+      "APT38",
+      "Kimsuky"
+    ],
+    "ransomware_group": [
+      "Medusa",
+      "WannaCry"
+    ],
+    "tool": [
+      "PHP2Shell",
+      "Tornado Cash"
+    ],
+    "cwe": [
+      "CWE-200 - Exposure of Sensitive Information",
+      "CWE-287 - Improper Authentication"
+    ],
+    "cve": [
+      "CVE-2026-109619",
+      "CVE-2026-109618"
+    ],
+    "campaign": [
+      "Contagious Interview",
+      "Drift"
+    ]
+  },
+  "co_entities_with_counts": {
+    "country": [
+      {
+        "value": "North Korea",
+        "count": 374
+      },
+      {
+        "value": "South Korea",
+        "count": 76
+      }
+    ],
+    "attack_type": [
+      {
+        "value": "Data Breach",
+        "count": 218
+      },
+      {
+        "value": "Malware",
+        "count": 146
+      }
+    ],
+    "company": [
+      {
+        "value": "Binance",
+        "count": 112
+      },
+      {
+        "value": "Bybit",
+        "count": 98
+      }
+    ],
+    "malware": [
+      {
+        "value": "TraderTraitor",
+        "count": 104
+      },
+      {
+        "value": "Cobalt Strike",
+        "count": 9
+      }
+    ],
+    "industry": [
+      {
+        "value": "Financial",
+        "count": 100
+      },
+      {
+        "value": "Government",
+        "count": 49
+      }
+    ],
+    "platform": [
+      {
+        "value": "Windows",
+        "count": 82
+      },
+      {
+        "value": "LayerZero",
+        "count": 47
+      }
+    ],
+    "mitre_attack": [
+      {
+        "value": "T1566 - Phishing",
+        "count": 76
+      },
+      {
+        "value": "T1071 - Application Layer Protocol",
+        "count": 30
+      }
+    ],
+    "apt_group": [
+      {
+        "value": "APT38",
+        "count": 47
+      },
+      {
+        "value": "Kimsuky",
+        "count": 34
+      }
+    ],
+    "ransomware_group": [
+      {
+        "value": "Medusa",
+        "count": 21
+      },
+      {
+        "value": "WannaCry",
+        "count": 14
+      }
+    ],
+    "tool": [
+      {
+        "value": "PHP2Shell",
+        "count": 17
+      },
+      {
+        "value": "Tornado Cash",
+        "count": 15
+      }
+    ],
+    "cwe": [
+      {
+        "value": "CWE-200 - Exposure of Sensitive Information",
+        "count": 17
+      },
+      {
+        "value": "CWE-287 - Improper Authentication",
+        "count": 14
+      }
+    ],
+    "cve": [
+      {
+        "value": "CVE-2026-109619",
+        "count": 17
+      },
+      {
+        "value": "CVE-2026-109618",
+        "count": 17
+      }
+    ],
+    "campaign": [
+      {
+        "value": "Contagious Interview",
+        "count": 11
+      },
+      {
+        "value": "Drift",
+        "count": 8
+      }
+    ]
+  },
+  "aliases": [
+    "Lazarus",
+    "Hidden Cobra"
+  ]
+}
+```
+
 ## GET · /entities/{category}/{entity_value}/summary
 
 AI overview of an entity (stored)
@@ -182,6 +783,21 @@ Read-only: returns a stored summary. 404 with error `not_generated` when none ex
 | summary.overview | string or null | What the entity is |
 | summary.recent_events | string or null | Recent activity, one point per line. Paid keys only |
 | tier | string | "free" on a free key; left out otherwise |
+
+### Example response
+
+Real data as served on 4 December 2026, trimmed for length.
+
+```
+{
+  "entity_type": "apt_group",
+  "entity_value": "Lazarus Group",
+  "summary": {
+    "overview": "Lazarus Group is a North Korea-linked advanced persistent threat (APT) actor known for conducting cyber-espionage, cybercrime, and disruptive attacks worldwide. Characterized by sophisticated tactics, including custom malware, social engineering, and exploitation of zero-day v...",
+    "recent_events": null
+  }
+}
+```
 
 ## GET · /entities/{entity_type}/{entity_value}/cooccurring-cves
 
@@ -275,6 +891,19 @@ curl -H "X-API-Key: $TC_KEY" \
 | related[].shared_clusters | integer or null | Clusters both entities appear in. |
 | related[].co_occurrences | integer or null | Times both were named together. |
 | sub_relationships | any or null | Pairs among the related entities that share 2 or more clusters: [{source, target, shared_clusters}]. Empty for free keys and when sub=false. |
+
+### Example response
+
+Real data as served on 4 December 2026, trimmed for length.
+
+```
+{
+  "entity_type": "malware",
+  "entity_value": "lumma-stealer",
+  "related": [],
+  "sub_relationships": []
+}
+```
 
 ## Errors
 
