@@ -25,4 +25,4 @@ A free key is in [Settings, API](https://threatcluster.io/settings#api) after si
 
 ## How this repo is kept current
 
-`scripts/sync.py` fetches each page's Markdown version from the site (every docs page answers at its own URL plus `.md`) and the OpenAPI document, then records what changed in [CHANGELOG.md](CHANGELOG.md). The site is the source of truth: report errors at [threatcluster.io/corrections](https://threatcluster.io/corrections), not as pull requests to these files.
+A daily sync fetches each page's Markdown version from the site (every docs page answers at its own URL plus `.md`) and the OpenAPI document, then records what changed in [CHANGELOG.md](CHANGELOG.md). The site is the source of truth: report errors at [threatcluster.io/corrections](https://threatcluster.io/corrections), not as pull requests to these files.
