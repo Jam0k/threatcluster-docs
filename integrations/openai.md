@@ -18,7 +18,7 @@ By [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCl
 
 ## Setup: a connector in ChatGPT
 
-Add the server URL once and sign in. ChatGPT gets ten read-only tools and no key is typed anywhere.
+Add the server URL once and sign in. ChatGPT gets 27 tools and no key is typed anywhere.
 
 ### 1. Turn on Developer mode
 

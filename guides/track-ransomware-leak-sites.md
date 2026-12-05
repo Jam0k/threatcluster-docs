@@ -89,7 +89,7 @@ About 0.5% of rows are post headlines, not organisation names. Filter on `is_hea
 
 ## For AI agents
 
-The same data is the MCP tool `leak_site_victims`. Run `npx -y threatcluster-mcp`, or add it in one click from the [Claude directory](https://threatcluster.io/integrations/claude).
+The same data is in the MCP tools `leak_site_victims`, `ransomware_group`, `ransomware_trends` and `watch_hits`, which checks your suppliers' names against every listing. Run `npx -y threatcluster-mcp`, or add it in one click from the [Claude directory](https://threatcluster.io/integrations/claude).
 
 ## Ethics
 

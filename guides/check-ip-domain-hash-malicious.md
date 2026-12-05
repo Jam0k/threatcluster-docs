@@ -90,7 +90,7 @@ For a DNS filter, see the [domain blocklist guide](https://threatcluster.io/guid
 
 ## For AI agents
 
-The same check is the MCP tool search_everything, so an agent can cite the incidents.
+The same check is the MCP tool lookup_ioc, which takes up to 25 indicators at once, so an agent can cite the incidents.
 
 ```
 npx -y threatcluster-mcp

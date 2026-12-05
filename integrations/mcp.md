@@ -1,8 +1,8 @@
 # Threat intelligence MCP server for AI agents
 
-> Add ThreatCluster to Claude, Cursor, VS Code, Windsurf or Zed as an MCP server: ten read-only tools for incidents, CVEs and IOCs, with a free API key.
+> Add ThreatCluster to Claude, Cursor, VS Code, Windsurf or Zed as an MCP server: 27 tools for incidents, IOCs, CVEs, ransomware and your own feed and alerts, with a free API key.
 
-Ten read-only tools for any MCP client, served from https://threatcluster.io/mcp with a free key.
+27 tools for any MCP client, served from https://threatcluster.io/mcp with a free key.
 
 By [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Last reviewed 1 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
@@ -13,7 +13,7 @@ Install in one click · [Source on GitHub](https://github.com/Jam0k/Threat-Intel
 | Key needed | A free key, sent in the X-API-Key header |
 | --- | --- |
 | Endpoint | https://threatcluster.io/mcp, streamable HTTP; npx threatcluster-mcp for stdio |
-| Tools | Ten read-only tools; most cost 1 or 2 credits, a search 5 |
+| Tools | 27 tools; most cost 1 or 2 credits, a search 5 |
 | Clients | Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Zed |
 
 - A ThreatCluster account (Free works) and an API key from **Settings → API**
@@ -132,19 +132,38 @@ Costs are API credits. An empty result or an error is refunded.
 | search_threats | keyword search over incident clusters; tries the phrase, then all words, then any word | GET /threats?keyword= | 1 per term searched, max 8 calls |
 | search_everything | clusters, entity profiles and dark-web hits in one call | GET /search | 5 a search (a miss retries word by word) |
 | newest_threats | what is new in 1h / 24h / 7d / 30d, by first report or by momentum | GET /threats | 1 |
+| daily_brief | a morning or weekly brief in one call: top stories, early warnings, KEV adds, ransomware activity, your watch feed | six reads | about 6 |
+| early_signals | single-source early warnings before wider coverage, or stories that broke across several sources within hours | GET /early-warning, GET /breaking | 1 |
 | get_threat | one cluster in full: summary, timeline, articles, entities; include_iocs adds validated indicators | GET /threats/{identifier}, GET /threats/{identifier}/iocs | 1 (+1 with include_iocs) |
+| lookup_ioc | up to 25 IPs, domains, URLs or hashes: the reports that name each one, its categories and confidence | GET /iocs/lookup | 1 each |
+| recent_iocs | newly reported validated indicators with the reason each was judged malicious | GET /iocs/feed | up to 3 |
 | leak_site_victims | leak-site listings by sector / group / country / victim, plus a tally of the whole window | GET /darkweb/ransomware/victims, GET /darkweb/ransomware/victims/facets | 2 |
+| ransomware_group | one group: activity, victim count, tools, leak-site status, recent victims | GET /darkweb/ransomware/group/{name} | 1 |
+| ransomware_trends | victims per week, most-hit industries, most active groups week by week | GET /darkweb/trends | 3 |
+| watch_hits | whether company names, brands or domains appear on a leak site | GET /darkweb/keyword-hits | 3 |
 | lookup_entity | profile of an actor, malware family, tool, vendor, product, country, industry or CVE | GET /entities/search, GET /entities/{type}/{value} | 2 |
-| get_vulnerability | one CVE: CVSS, EPSS, KEV with due date, exploits, vendors, products | GET /vulnerabilities/{cve_id} | 1 |
+| related_entities | the malware, ATT&CK techniques, CVEs, actors or products that co-occur with an entity | GET /entities/{type}/{value}/related | 2 |
+| get_vulnerability | one CVE, or up to 20: CVSS, EPSS, KEV with due date, exploits, affected products and versions | GET /vulnerabilities/{cve_id} | 1 each |
 | exploited_vulnerabilities | CVEs in a window filtered to KEV / public exploit / severity / vendor / product | GET /vulnerabilities | 1 |
 | trending_entities | actors, malware, tools, vendors, CVEs, countries rising over a window | GET /entities/trending | 1 |
-| api_budget | credits and rate state from the last responses; no API call | — | 0 |
+| my_feed | incidents matching the topics your account watches, or one saved feed by name | GET /feeds, GET /feed | 1-2 |
+| my_alerts | alerts your rules fired, their state, and the incident or CVE each points to | GET /alerts | 1 + 1 per incident resolved |
+| list_customers | managed customers on an MSSP account; their id scopes my_feed and my_alerts | GET /mssp/customers | 1 |
+| api_budget | plan, credits used today and the key's scopes | GET /me | 0 |
+| manage_watches | watch or unwatch topics; with no arguments, lists them | GET, POST, DELETE /keywords | 1 + 1 per change |
+| create_alert_rule | alert on new incidents naming the companies, products, actors, groups, countries or keywords you give; previews the last 7 days | POST /alert-rules | 2 |
+| create_cve_alert | alert on CVEs by vendor, product, severity, CVSS, EPSS, KEV, exploit or ransomware use; previews the last 30 days | POST /cve-alerts | 2 |
+| my_rules | the account's alert rules and their ids | GET /alert-rules, GET /cve-alerts | 2 |
+| delete_rule | delete one rule by id | DELETE /alert-rules/{id} | 1 |
+| create_feed | a saved feed from a keyword list | POST /feeds | 1 |
+
+The last six change your account. They are marked as such, so Claude, ChatGPT, Cursor and other clients ask you before each one runs. Alert rules and saved feeds need a plan that includes them; watched topics work on every plan.
 
 Every result carries `cost`, `budget` and a `url` on every cluster, entity, victim and CVE, so the model can cite what it used.
 
-### The analyst prompt
+### Prompts
 
-`threatcluster_analyst` tells the model to call tools first, state the period searched, cite every fact with its URL and treat leak-site listings as claims.
+`threatcluster_analyst` tells the model to call tools first, state the period searched, cite every fact with its URL and treat leak-site listings as claims. Five more run a whole workflow: `daily_brief`, `investigate_indicator`, `exposure_check`, `actor_brief` and `cve_triage`.
 
 ### Errors
 
@@ -202,7 +221,7 @@ Errors come back as tool errors with the API's message. A 401 says to set `THREA
 
 `search_everything` retries word by word, up to four words, when the phrase finds nothing. `search_threats` stops once three clusters match.
 
-`api_budget` costs nothing and reports the day's remaining credits, so an agent can pace itself. A spent budget returns 429 with `Retry-After` and refills at 00:00 UTC.
+`api_budget` costs nothing and reports the plan, the credits used today and what the key can reach, so an agent can pace itself. A spent budget returns 429 with `Retry-After` and refills at 00:00 UTC.
 
 For unattended agents, mint a scoped `tc_agent_` key with scope downgrade and per-session request caps; see [/cli](https://threatcluster.io/cli).
 

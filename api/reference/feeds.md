@@ -2,9 +2,9 @@
 
 > Create, list, update and delete saved feeds built from entities or keywords. Starter and up. 11 endpoints with parameters and credit costs.
 
-Saved feeds built from typed entities or keywords, and the keywords behind feed_type=my_feed. Starter and up.
+Saved feeds built from typed entities or keywords (Starter and up), and the watched keywords behind feed_type=my_feed (every plan).
 
-Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 4 December 2026 · [Report an error](https://threatcluster.io/corrections)
+Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 5 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
 [OpenAPI reference](https://threatcluster.io/api/public/v1/docs) · [API reference index](https://threatcluster.io/about/api-reference)
 
@@ -17,11 +17,11 @@ Paths are under https://threatcluster.io/api/public/v1. Cost is credits per call
 | GET | /feed | 1 | threats:read |
 | POST | /feeds | 1 | feeds:write |
 | GET | /feeds | 1 | feeds:read |
-| POST | /keywords | 1 | feeds:write |
-| GET | /keywords | 1 | feeds:read |
+| POST | /keywords | 1 | feeds:write or watches:write |
+| GET | /keywords | 1 | feeds:read or watches:write |
 | PATCH | /feeds/{feed_id} | 1 | feeds:write |
 | DELETE | /feeds/{feed_id} | 1 | feeds:write |
-| DELETE | /keywords/{keyword} | 1 | feeds:write |
+| DELETE | /keywords/{keyword} | 1 | feeds:write or watches:write |
 | POST | /feeds/{feed_id}/entities | 1 | feeds:write |
 | GET | /feeds/{feed_id}/entities | 1 | feeds:read |
 | DELETE | /feeds/{feed_id}/entities/{keyword} | 1 | feeds:write |
@@ -183,7 +183,7 @@ curl -H "X-API-Key: $TC_KEY" \
 
 Track a keyword or entity on your personal feed
 
-1 credit per call · scope `feeds:write`
+1 credit per call · scope `feeds:write or watches:write`
 
 Track a keyword or entity on your personal feed. New incidents that mention it appear there.
 
@@ -222,7 +222,7 @@ Returns 201. If the plan's keyword limit is reached the keyword is still saved, 
 
 List the keywords behind your personal feed
 
-1 credit per call · scope `feeds:read`
+1 credit per call · scope `feeds:read or watches:write`
 
 The keywords and entities your personal feed tracks.
 
@@ -334,7 +334,7 @@ curl -H "X-API-Key: $TC_KEY" -X DELETE \
 
 Stop tracking a keyword
 
-1 credit per call · scope `feeds:write`
+1 credit per call · scope `feeds:write or watches:write`
 
 Stop tracking a keyword or entity on your personal feed.
 

@@ -4,6 +4,10 @@ What changed in these docs on each sync from threatcluster.io.
 
 ## 2026-12-05
 
+Changed: `api/reference/feeds.md`, `api/reference/index.md`, `guides/check-ip-domain-hash-malicious.md`, `guides/give-your-ai-agent-threat-intelligence.md`, `guides/is-this-cve-exploited.md`, `guides/track-ransomware-leak-sites.md`, `integrations/claude.md`, `integrations/mcp.md`, `integrations/openai.md`, `overview/cli.md`, `scripts-and-examples/agent-tool.md`
+
+## 2026-12-05
+
 Changed: `scripts-and-examples/exploited-this-week.md`
 
 ## 2026-12-04

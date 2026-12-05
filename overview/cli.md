@@ -32,7 +32,7 @@ All three share the same keys, scopes and audit trail.
 | REST API | 90+ endpoints under /api/public/v1/* | API reference |
 | CLI | JSON to stdout, NDJSON with --watch, stdin chaining with -. Use it in cron, CI and shell pipelines. | CLI reference |
 | Agent tool | Claude Code, Cursor, Aider and any agent with a shell call tc. For typed tool calls (Claude API, OpenAI, LangChain), wrap a command in a Python adapter. | Agent keys and scopes |
-| MCP server | The same ten tools in Claude Desktop, Claude Code, Cursor and VS Code, with the credit cost of each call. | MCP server |
+| MCP server | The same 27 tools in Claude Desktop, Claude Code, Cursor and VS Code, with the credit cost of each call. | MCP server |
 
 ## Credentials
 

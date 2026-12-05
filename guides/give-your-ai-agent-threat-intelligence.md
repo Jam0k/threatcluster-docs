@@ -16,7 +16,7 @@ Given one ThreatCluster record, they were right 158 times out of 158 ([benchmark
 
 ## Three routes
 
-All free to start, and all read-only: the tools cannot change anything in your account.
+All free to start. Most tools only read; the few that add watches, alert rules or saved feeds ask you first.
 
 | Route | Set-up | Sign-in | Best for |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ All free to start, and all read-only: the tools cannot change anything in your a
 
 ## Connectors
 
-Install from the [Claude directory](https://threatcluster.io/integrations/claude) and sign in. Claude gets ten read-only tools over incidents, entity profiles, CVEs with [KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) and [EPSS](https://www.first.org/epss/), and leak-site victims.
+Install from the [Claude directory](https://threatcluster.io/integrations/claude) and sign in. Claude gets 27 tools over incidents, entity profiles, CVEs with [KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) and [EPSS](https://www.first.org/epss/), and leak-site victims.
 
 ChatGPT, Cursor, VS Code, Windsurf and Zed set-ups are on the [integrations pages](https://threatcluster.io/integrations).
 
@@ -94,7 +94,7 @@ A free key sees the last 7 days, so an agent on Free says nothing about older ev
 ## FAQ
 
 How do I connect Claude to live threat intelligence?
-Install ThreatCluster from the Claude directory and sign in; Claude gets ten read-only tools. Or run the MCP server locally with npx -y threatcluster-mcp.
+Install ThreatCluster from the Claude directory and sign in; Claude gets 27 tools. Or run the MCP server locally with npx -y threatcluster-mcp.
 
 Why does an AI agent need a threat intelligence API?
 LLM training data is months old. Without data, 8 leading models were wrong 150 times out of 150 on new ransomware groups; with one ThreatCluster record they were right 158 times out of 158.

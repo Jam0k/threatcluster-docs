@@ -1,8 +1,8 @@
 # Give Claude live threat intelligence
 
-> Add ThreatCluster to Claude in one click from the Claude directory. Claude gets ten read-only tools for incidents, IOCs, CVEs and leak-site victims.
+> Add ThreatCluster to Claude in one click from the Claude directory. Claude gets 27 tools for incidents, IOCs, CVEs and leak-site victims.
 
-Connect ThreatCluster from the Claude directory in one click and Claude gets ten read-only tools.
+Connect ThreatCluster from the Claude directory in one click and Claude gets 27 tools.
 
 By [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Last reviewed 1 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
@@ -12,7 +12,7 @@ By [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCl
 
 | Key needed | None for the directory connector (OAuth); a free key for Claude Code |
 | --- | --- |
-| Tools | Ten read-only tools |
+| Tools | 27 tools |
 | Budget | Your own credits: 100 a day and 7 days on Free |
 | Connector URL | https://threatcluster.io/mcp |
 
@@ -50,18 +50,16 @@ Claude answers from the record, with a URL for every claim.
 
 215 listings in the window, Cl0p first with 23. Listings are the groups' own claims.
 
-### The ten tools
+### The 27 tools
 
-- Search incident clusters
-- Search everything
-- Newest threats
+- Search incident clusters, search everything, newest threats, a daily brief, early warnings and breaking stories
 - Get a threat with its sources and validated indicators
-- Leak-site victims, with a tally by group, sector and country
-- Look up an entity
-- Get a vulnerability with KEV, EPSS and exploit status
-- Exploited vulnerabilities in a window
-- Trending entities
-- Your API budget
+- Look up up to 25 IPs, domains, URLs or hashes; recent validated indicators
+- Look up an entity, pivot to related entities, trending entities
+- Get one or up to 20 vulnerabilities with KEV, EPSS and exploit status; exploited vulnerabilities in a window
+- Leak-site victims with a tally, a ransomware group profile, ransomware trends, names checked against leak sites
+- Your watch feed, your alerts, your managed customers, your API budget
+- With your approval each time: watch or unwatch topics, create alert rules for incidents or CVEs, create a saved feed, delete a rule
 
 ## What Claude Code needs
 
@@ -163,7 +161,7 @@ Endpoints: [API reference](https://threatcluster.io/about/api-reference) and [Op
 | --- | --- | --- |
 | Key | None: you sign in with OAuth | A free API key |
 | Where | claude.ai and Claude Desktop | Your terminal |
-| Tools | Ten read-only tools | The same ten tools |
+| Tools | 27 tools | The same 27 tools |
 
 ## Vendor documentation
 
@@ -179,7 +177,7 @@ Do I need an API key for the Claude connector?
 No. The directory connector signs you in with OAuth, so Claude calls the API as you against your own credits.
 
 Can Claude change anything in my account?
-No. All ten tools are read-only.
+Only what you let it. 21 of the 27 tools only read. Six can add watched topics, alert rules and saved feeds, or remove a rule or topic you name, and your client asks you before each of those runs.
 
 What does a free account give Claude?
 100 credits a day and a 7-day lookback.

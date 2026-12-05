@@ -302,7 +302,7 @@ Tool calling lets a language model ask your code to run a named function and rea
 |  | This function | MCP server |
 | --- | --- | --- |
 | What you run | Your own agent code calls a Python function | Your MCP client (Claude, Cursor, VS Code) connects to the server |
-| Tools | One: threatcluster_lookup | Ten read-only tools: search, threats, CVEs, entities and leak-site victims |
+| Tools | One: threatcluster_lookup | 27 tools: search, threats, CVEs, entities and leak-site victims |
 | Setup | Copy one file, register TOOL_SCHEMA | Add the server to the client config |
 
 ## Problems you may hit

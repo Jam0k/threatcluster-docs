@@ -4,7 +4,7 @@
 
 93 endpoints under /api/public/v1, grouped by what they return.
 
-Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 4 December 2026 · [Report an error](https://threatcluster.io/corrections)
+Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 5 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
 [Quick start](https://threatcluster.io/api#quick-start) · [Interactive view](https://threatcluster.io/api/public/v1/docs) · [openapi.json](https://threatcluster.io/api/public/v1/openapi.json)
 
@@ -20,7 +20,7 @@ Base URL https://threatcluster.io/api/public/v1. Every group page is generated f
 | Dark web | 10 | Every plan | darkweb:read | Ransomware leak-site listings, groups and victim records from our own collection. A listing is a claim by the group, not a confirmed breach. |
 | Vulnerabilities | 6 | Every plan | vulns:read | CVEs joined with CISA KEV, FIRST EPSS and exploitation reporting. |
 | Ask AI | 2 | Starter and up | ai:read | Cited answers about one incident or across the corpus. |
-| Feeds | 11 | Starter and up | feeds:read, feeds:write | Saved feeds built from typed entities or keywords, and the personal keywords behind feed_type=my_feed. |
+| Feeds | 11 | Starter and up; watched keywords on every plan | feeds:read, feeds:write, watches:write | Saved feeds built from typed entities or keywords, and the personal keywords behind feed_type=my_feed. |
 | Alerts | 27 | Starter and up | alerts:read, alerts:write | Alert rules for stories, CVEs and leak-site listings, and the webhooks they deliver to. |
 | Compliance log | 1 | Starter and up | alerts:read | What your alert rules fired and how each alert was handled. |
 | Assets | 3 | Starter and up | feeds:read, feeds:write | Send an asset list; each import keeps two alert rules for the products on it. |
