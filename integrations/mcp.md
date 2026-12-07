@@ -22,6 +22,8 @@ Install in one click · [Source on GitHub](https://github.com/Jam0k/Threat-Intel
 
 A free key gets 100 credits a day, 30 requests a minute, a 7-day lookback and the five read scopes. On claude.ai you need no key: see the [Claude guide](https://threatcluster.io/integrations/claude).
 
+Listed in the official MCP Registry as [io.github.Jam0k/threatcluster](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Jam0k/threatcluster) and [on Glama](https://glama.ai/mcp/connectors/io.github.Jam0k/threatcluster).
+
 ## One-click install: Cursor and VS Code
 
 Signed in, each button creates an API key named for the editor and opens its install prompt.

@@ -4,7 +4,7 @@
 
 Threat actors, malware, tools, companies, products, CVEs, countries and industries, with the incidents they appear in.
 
-Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 4 December 2026 · [Report an error](https://threatcluster.io/corrections)
+Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 6 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
 [OpenAPI reference](https://threatcluster.io/api/public/v1/docs) · [API reference index](https://threatcluster.io/about/api-reference)
 
@@ -73,7 +73,7 @@ curl -H "X-API-Key: $TC_KEY" \
 
 ### Example response
 
-Real data as served on 4 December 2026, trimmed for length.
+Real data as served on 6 December 2026, trimmed for length.
 
 ```
 {
@@ -133,36 +133,36 @@ curl -H "X-API-Key: $TC_KEY" \
 
 ### Example response
 
-Real data as served on 4 December 2026, trimmed for length.
+Real data as served on 6 December 2026, trimmed for length.
 
 ```
 {
   "trending": {
     "apt_group": [
       {
-        "value": "Lazarus Group",
-        "frequency": 11,
-        "change": 1000,
+        "value": "Wagner Group",
+        "frequency": 7,
+        "change": 250,
         "is_new": false
       },
       {
-        "value": "CyberAv3ngers",
-        "frequency": 9,
-        "change": 200,
+        "value": "Vapor Panda",
+        "frequency": 6,
+        "change": 100,
         "is_new": false
       }
     ],
     "attack_type": [
       {
-        "value": "Trojan",
-        "frequency": 58,
-        "change": 132,
+        "value": "Cyberattack",
+        "frequency": 194,
+        "change": 42.6,
         "is_new": false
       },
       {
-        "value": "Malware",
-        "frequency": 390,
-        "change": 6.3,
+        "value": "Trojan",
+        "frequency": 57,
+        "change": 90,
         "is_new": false
       }
     ],
@@ -173,50 +173,50 @@ Real data as served on 4 December 2026, trimmed for length.
         "is_new": true
       },
       {
-        "value": "bc1qsq4mdtf0dlfvppllqwdaknxrq6xkjgsrx6ctgm",
-        "frequency": 2,
+        "value": "16pLdM4yWFkW4XSGJv5RT9HzL7J8bUapjM",
+        "frequency": 1,
         "is_new": true
       }
     ],
     "campaign": [
       {
-        "value": "Operation Economic Outcast",
-        "frequency": 12,
-        "change": 100,
+        "value": "Operation Winter Shield",
+        "frequency": 9,
+        "change": 350,
         "is_new": false
       },
       {
-        "value": "Operation Epic Fury",
-        "frequency": 8,
-        "change": 33.3,
+        "value": "Operation Economic Outcast",
+        "frequency": 12,
+        "change": 100,
         "is_new": false
       }
     ],
     "company": [
       {
         "value": "Anthropic",
-        "frequency": 212,
-        "change": 120.8,
+        "frequency": 227,
+        "change": 164,
         "is_new": false
       },
       {
-        "value": "Google",
-        "frequency": 280,
-        "change": 62.8,
+        "value": "Nvidia",
+        "frequency": 203,
+        "change": 130.7,
         "is_new": false
       }
     ],
     "country": [
       {
         "value": "China",
-        "frequency": 620,
-        "change": 33.3,
+        "frequency": 634,
+        "change": 38.7,
         "is_new": false
       },
       {
-        "value": "Canada",
-        "frequency": 244,
-        "change": 130.2,
+        "value": "Russia",
+        "frequency": 905,
+        "change": 20.3,
         "is_new": false
       }
     ],
@@ -236,40 +236,40 @@ Real data as served on 4 December 2026, trimmed for length.
     ],
     "cwe": [
       {
-        "value": "CWE-918 - Server-Side Request Forgery (ssrf)",
-        "frequency": 56,
-        "change": 107.4,
+        "value": "CWE-120 - Classic Buffer Overflow",
+        "frequency": 29,
+        "change": 314.3,
         "is_new": false
       },
       {
-        "value": "CWE-269 - Improper Privilege Management",
-        "frequency": 80,
-        "change": 50.9,
+        "value": "CWE-863 - Incorrect Authorization",
+        "frequency": 26,
+        "change": 271.4,
         "is_new": false
       }
     ],
     "domain": [
       {
         "value": "mlq.ai",
-        "frequency": 53,
-        "change": 89.3,
+        "frequency": 56,
+        "change": 93.1,
         "is_new": false
       },
       {
         "value": "mail.mil",
-        "frequency": 28,
-        "change": 250,
+        "frequency": 31,
+        "change": 287.5,
         "is_new": false
       }
     ],
     "eth": [
       {
-        "value": "0xa4dEc84Fe6F13c8A3b8707446D6892a6E272285c",
-        "frequency": 2,
+        "value": "0x9eF42873Ae015AA3da0c4354AeF94a18D2B3407b",
+        "frequency": 1,
         "is_new": true
       },
       {
-        "value": "0x09278b36863bE4cCd3d0c22d643E8062D7a11377",
+        "value": "0x959c4CA19c4532C97A657D82d97acCBAb70e6fb4",
         "frequency": 1,
         "is_new": true
       }
@@ -277,28 +277,29 @@ Real data as served on 4 December 2026, trimmed for length.
     "industry": [
       {
         "value": "Government",
-        "frequency": 485,
-        "change": 14.4,
+        "frequency": 494,
+        "change": 29,
         "is_new": false
       },
       {
         "value": "Healthcare",
-        "frequency": 153,
-        "change": 41.7,
+        "frequency": 154,
+        "change": 37.5,
         "is_new": false
       }
     ],
     "ipv4": [
       {
         "value": "169.254.169.254",
-        "frequency": 7,
-        "change": 75,
+        "frequency": 11,
+        "change": 175,
         "is_new": false
       },
       {
-        "value": "46.101.93.122",
-        "frequency": 8,
-        "is_new": true
+        "value": "192.0.2.0",
+        "frequency": 2,
+        "change": 100,
+        "is_new": false
       }
     ],
     "ipv6": [
@@ -308,33 +309,33 @@ Real data as served on 4 December 2026, trimmed for length.
         "is_new": true
       },
       {
-        "value": "2a11:3b80::3eec:efff:fe1e:5738",
-        "frequency": 1,
+        "value": "fd20:ce::254",
+        "frequency": 2,
         "is_new": true
       }
     ],
     "malware": [
       {
-        "value": "React2Shell",
-        "frequency": 17,
-        "change": 466.7,
+        "value": "Pegasus",
+        "frequency": 21,
+        "change": 250,
         "is_new": false
       },
       {
-        "value": "Pegasus",
-        "frequency": 20,
-        "change": 150,
+        "value": "React2Shell",
+        "frequency": 17,
+        "change": 466.7,
         "is_new": false
       }
     ],
     "md5": [
       {
-        "value": "c7a401fd2ce4afdc4c9898caee92a999",
+        "value": "002ef26edc67c8bf6cdbc8076e5b62ef",
         "frequency": 2,
         "is_new": true
       },
       {
-        "value": "317d4e96c02745d9a69ecde3a1772bd2",
+        "value": "469C282C8BCD6288D929EB0F053FADED",
         "frequency": 2,
         "is_new": true
       }
@@ -342,88 +343,88 @@ Real data as served on 4 December 2026, trimmed for length.
     "mitre_attack": [
       {
         "value": "T1071 - Application Layer Protocol",
-        "frequency": 153,
-        "change": 66.3,
+        "frequency": 155,
+        "change": 58.2,
         "is_new": false
       },
       {
-        "value": "T1056 - Input Capture",
-        "frequency": 53,
-        "change": 140.9,
+        "value": "T1547 - Boot Or Logon Autostart Execution",
+        "frequency": 30,
+        "change": 328.6,
         "is_new": false
       }
     ],
     "platform": [
       {
-        "value": "Linux",
-        "frequency": 350,
-        "change": 38.3,
+        "value": "Android",
+        "frequency": 177,
+        "change": 82.5,
         "is_new": false
       },
       {
-        "value": "Android",
-        "frequency": 175,
-        "change": 98.9,
+        "value": "IOS",
+        "frequency": 100,
+        "change": 58.7,
         "is_new": false
       }
     ],
     "ransomware_group": [
       {
-        "value": "Rhysida",
-        "frequency": 18,
-        "change": 200,
-        "is_new": false
-      },
-      {
         "value": "Incransom",
         "frequency": 12,
         "change": 1100,
+        "is_new": false
+      },
+      {
+        "value": "INC",
+        "frequency": 13,
+        "change": 225,
         "is_new": false
       }
     ],
     "sha1": [
       {
-        "value": "0825cb7d1e4ba408f1899b91961832f93cd51ad9",
+        "value": "2139895d79fff1a2ad175fa9bd924a7bedc186e5",
         "frequency": 2,
         "is_new": true
       },
       {
-        "value": "2139895d79fff1a2ad175fa9bd924a7bedc186e5",
+        "value": "0825cb7d1e4ba408f1899b91961832f93cd51ad9",
         "frequency": 2,
         "is_new": true
       }
     ],
     "sha256": [
       {
-        "value": "9e7e25ec9d1f280b12f6006726cfc9efdaf5a0dc24585b08eb513e140ff3ae46",
-        "frequency": 3,
+        "value": "a7da9863573f91c816a716417495fee418a9c3c701efd84a95191d98aa4072d5",
+        "frequency": 2,
         "is_new": true
       },
       {
-        "value": "7beefe82b81faa4baba0aae735fe5e5a4ceb7190975d2776be710e84c55367ae",
+        "value": "6ccc01957469c36c64f0cf4d2b4667399fb6d85be95ed9ae04c694fcb1a4bae5",
         "frequency": 2,
         "is_new": true
       }
     ],
     "tool": [
       {
-        "value": "Python",
-        "frequency": 145,
-        "change": 62.9,
+        "value": "Chrome",
+        "frequency": 79,
+        "change": 203.8,
         "is_new": false
       },
       {
-        "value": "Chrome",
-        "frequency": 67,
-        "change": 123.3,
+        "value": "CyberStrikeAI",
+        "frequency": 60,
+        "change": 200,
         "is_new": false
       }
     ],
     "vulnerability": [
       {
-        "value": "XSS",
-        "frequency": 15,
-        "change": 87.5,
+        "value": "Log4j",
+        "frequency": 5,
+        "change": 150,
         "is_new": false
       },
       {
@@ -486,7 +487,7 @@ curl -H "X-API-Key: $TC_KEY" \
 
 ### Example response
 
-Real data as served on 4 December 2026, trimmed for length.
+Real data as served on 6 December 2026, trimmed for length.
 
 ```
 {
@@ -786,7 +787,7 @@ Read-only: returns a stored summary. 404 with error `not_generated` when none ex
 
 ### Example response
 
-Real data as served on 4 December 2026, trimmed for length.
+Real data as served on 6 December 2026, trimmed for length.
 
 ```
 {
@@ -853,6 +854,22 @@ curl -H "X-API-Key: $TC_KEY" \
 | limit | integer | Page size applied, after plan limits. |
 | pages | integer | Total pages at this limit (at least 1). |
 
+### Example response
+
+Real data as served on 6 December 2026, trimmed for length.
+
+```
+{
+  "entity_type": "malware",
+  "entity_value": "lumma-stealer",
+  "cves": [],
+  "total": 0,
+  "page": 1,
+  "limit": 2,
+  "pages": 1
+}
+```
+
 ## GET · /entities/{entity_type}/{entity_value}/related
 
 Related entities
@@ -894,7 +911,7 @@ curl -H "X-API-Key: $TC_KEY" \
 
 ### Example response
 
-Real data as served on 4 December 2026, trimmed for length.
+Real data as served on 6 December 2026, trimmed for length.
 
 ```
 {

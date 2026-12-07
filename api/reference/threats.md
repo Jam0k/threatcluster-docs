@@ -4,7 +4,7 @@
 
 Incident clusters: one deduplicated, scored record per story, with its articles, entities, IOCs and STIX export.
 
-Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 4 December 2026 · [Report an error](https://threatcluster.io/corrections)
+Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 6 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
 [OpenAPI reference](https://threatcluster.io/api/public/v1/docs) · [API reference index](https://threatcluster.io/about/api-reference)
 
@@ -53,6 +53,289 @@ curl -H "X-API-Key: $TC_KEY" \
 
 Same fields as GET /threats.
 
+### Example response
+
+Real data as served on 6 December 2026, trimmed for length.
+
+```
+{
+  "threats": [
+    {
+      "cluster_id": "0146c3e6-8c5f-4949-97dd-b0bb6827ee04",
+      "title": "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure",
+      "ai_title": "FBI and CISA warn of AI agentic offensive frameworks like ARTEX automating attacks on government and critical infrastructure",
+      "ai_summary": "On 5 December 2026 the FBI issued PSA I-120526-PSA warning that threat actors use autonomous AI frameworks, which it calls Super Intelligence (SI)-enabled tools, to automate intrusion phases from reconnaissance to data exfiltration against government, law enforcement and criti...",
+      "timeline": [
+        {
+          "date": "2026-07",
+          "event": "ARTEX open-source framework released",
+          "detail": "Developer Autumn-27 published ARTEX on GitHub for authorised security testing; attackers adopted it within weeks.",
+          "source": "cybersecuritynews.com",
+          "source_url": "https://cybersecuritynews.com/fbi-warns-artex-automated-cyberattacks/"
+        },
+        {
+          "date": "2026-10-08",
+          "event": "ARTEX repository removed from GitHub",
+          "detail": "The original repository was pulled after reports of abuse; copies and forks kept spreading.",
+          "source": "The Hacker News",
+          "source_url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html"
+        }
+      ],
+      "article_count": 10,
+      "threat_score": 80.592065,
+      "recency_score": 0,
+      "coverage_score": 69.6,
+      "severity_score": 82.7872,
+      "sentiment_score": 81.52950000000001,
+      "geopolitical_score": 73.5152,
+      "actionability_score": 75.59200000000001,
+      "severity_reason": "Agencies report numerous real incidents against government and critical infrastructure, with state-linked actors, but no new techniques or confirmed CVEs are involved.",
+      "early_signal": false,
+      "breaking_at": "2026-12-05T20:15:04.895288Z",
+      "breaking_reason": "VELOCITY: 5 independent sources inside 0.0 hours (a typical story takes a day). Early; be exact about what is confirmed.",
+      "keywords": [
+        "government",
+        "using"
+      ],
+      "sources": [
+        "Superpowerdaily",
+        "Thehackernews"
+      ],
+      "severity_indicators": [
+        "critical",
+        "critical infrastructure"
+      ],
+      "date_range_earliest": "2026-12-05T17:09:05+00:00",
+      "date_range_latest": "2026-12-05T19:36:55.407409+00:00",
+      "created_at": "2026-12-05T19:59:18.053838+00:00",
+      "updated_at": "2026-12-06T16:17:11.009246+00:00",
+      "recent_article_count_12h": 7,
+      "recent_article_count_6h": 5,
+      "insights_count": 0,
+      "articles": [
+        {
+          "uuid": "b84738ca-ea88-5718-97f2-a76419deb625",
+          "title": "What is ARTEX and why is the AI-powered hacking tool such a threat?",
+          "content": "<p>For most people, artificial intelligence is part of their daily lives. Some use it directly, while others see it when they or use a device. But some AI tools are more than the AI model that powers them. They use something called a harness that enhances the AI's ability to a...",
+          "source": "Abcnews",
+          "pub_date": "2026-12-04T10:12:31+00:00",
+          "url": "https://abcnews.com/US/artex-ai-powered-hacking-tool-threat/story?id=138653403",
+          "author": "",
+          "og_image_url": "https://i.abcnewsfe.com/a/0dd0d910-ed4b-4042-a250-3e3f865ef105/hands-on-keyboard-rf-gty-jc-200324_hpMain_13_16x9.jpg?w=1600",
+          "is_reference_only": false,
+          "link_source_article_uuid": null,
+          "link_source_title": null,
+          "link_source_name": null,
+          "similarity_score": 0.711530327796936,
+          "is_primary": false
+        },
+        {
+          "uuid": "9b0f88d7-079d-2eaa-a870-9fc0df00a654",
+          "title": "AI Agent Attacks Are Now Open Source",
+          "content": "<p>Open source is changing the economics of cybercrime. Telcos are facing an adversary that can scale its operations much faster than traditional security organizations can respond.</p>\n<p>On November 13, 2026, the FBI issued a security warning ARTEX , an open-source platform ...",
+          "source": "Sebastianbarros.Substack",
+          "pub_date": "2026-12-04T18:14:24+00:00",
+          "url": "https://sebastianbarros.substack.com/p/ai-agent-attacks-are-now-open-source",
+          "author": "",
+          "og_image_url": "https://substackcdn.com/image/fetch/$s_!y-nB!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F949b90a7-cbe3-44d3-9a81-7d75fc7c4ed1_736x613.jpeg",
+          "is_reference_only": false,
+          "link_source_article_uuid": null,
+          "link_source_title": null,
+          "link_source_name": null,
+          "similarity_score": 0.7120068669319153,
+          "is_primary": false
+        }
+      ],
+      "entities": {
+        "apt_group": [
+          "Storm-0940",
+          "Vapor Panda"
+        ],
+        "attack_type": [
+          "Brute Force",
+          "Data Breach"
+        ],
+        "company": [
+          "CISA",
+          "ConnectWise"
+        ],
+        "country": [
+          "China",
+          "South Korea"
+        ],
+        "domain": [
+          "webhook.site"
+        ],
+        "industry": [
+          "Critical Infrastructure",
+          "Financial"
+        ],
+        "mitre_attack": [
+          "T1110.003 - Password Spraying"
+        ],
+        "platform": [
+          "Cloud",
+          "GitHub"
+        ],
+        "tool": [
+          "Artex",
+          "Cairn"
+        ]
+      },
+      "slug": "fbi-warns-hackers-using-autonomous-ai-frameworks-against-gov-6827ee04",
+      "credibility_score": 0,
+      "ioc_count": 0,
+      "entity_metadata": {
+        "domain:webhook.site": {
+          "confidence": "false_positive",
+          "reason": "MISP warninglist: List of disposable email domains"
+        }
+      }
+    },
+    {
+      "cluster_id": "f1d56ff1-da47-4e38-a40f-c2eb579d5417",
+      "title": "Hackers appear to have stolen sensitive data from Roche and are threatening to release it",
+      "ai_title": "Roche investigates alleged data theft claimed by hacking group Inception",
+      "ai_summary": "Swiss pharmaceutical group Roche has activated its cybersecurity incident response procedures after reports that hacking group Inception claims to have stolen data relating to patients, employees, medical staff and business partners. Per the attackers' claims on the dark web (...",
+      "timeline": [
+        {
+          "date": "2026-12-02",
+          "event": "Inception posts Roche breach claim on dark web",
+          "detail": "ThreatForesight recorded the claim against F. Hoffmann-La Roche AG; the group claims over 3.5 million records. Figures are unverified.",
+          "source": "Beinsure",
+          "source_url": "https://beinsure.com/news/roche-investigates-cyberattack-as-hackers-threaten-data-leak/"
+        },
+        {
+          "date": "2026-12-03",
+          "event": "CH Media reports alleged Roche hack",
+          "detail": "Swiss outlet CH Media reported hackers claimed data theft affecting patients, employees and healthcare workers, with a release threatened for Friday.",
+          "source": "Bluewin.Ch",
+          "source_url": "https://www.bluewin.ch/en/news/hackers-appear-to-have-stolen-sensitive-data-from-roche-and-are-threatening-to-release-it-li.3697802"
+        }
+      ],
+      "article_count": 14,
+      "threat_score": 69.834645,
+      "recency_score": 0,
+      "coverage_score": 63.11,
+      "severity_score": 82.7872,
+      "sentiment_score": 76.1105,
+      "geopolitical_score": 20.9175,
+      "actionability_score": 44.36,
+      "severity_reason": "A claimed theft of millions of sensitive health records from a major pharma company is a high-impact breach, though the claims remain unverified and no exploitation method is reported.",
+      "early_signal": false,
+      "breaking_at": "2026-12-04T23:30:05.629760Z",
+      "breaking_reason": "VELOCITY: 10 independent sources picked this up within six hours of the first report (a typical story gets 2). This is breaking; say what is known and what is not.",
+      "keywords": [
+        "data",
+        "roche"
+      ],
+      "sources": [
+        "Mlq.Ai",
+        "Bluewin.Ch"
+      ],
+      "severity_indicators": [
+        "sensitive data",
+        "rat"
+      ],
+      "date_range_earliest": "2026-12-03T21:10:43+00:00",
+      "date_range_latest": "2026-12-04T10:47:01.199481+00:00",
+      "created_at": "2026-12-04T10:51:10.742318+00:00",
+      "updated_at": "2026-12-06T16:48:21.036262+00:00",
+      "recent_article_count_12h": 3,
+      "recent_article_count_6h": 1,
+      "insights_count": 0,
+      "articles": [
+        {
+          "uuid": "8ffede5d-e6f4-1b92-4e13-ea51a12500d8",
+          "title": "Hackers appear to have stolen sensitive data from Roche and are threatening to release it",
+          "content": "<p>Highly Sensitive Patient Data Targeted by Hackers: Pharmaceutical giant Roche appears to have fallen victim to a cyberattack. The perpetrators are threatening to publish the stolen data on the dark web as early as Friday. Roche has launched an investigation.</p>\n<p>Here's w...",
+          "source": "Bluewin.Ch",
+          "pub_date": "2026-12-03T21:10:43+00:00",
+          "url": "https://www.bluewin.ch/en/news/hackers-appear-to-have-stolen-sensitive-data-from-roche-and-are-threatening-to-release-it-li.3697802",
+          "author": "",
+          "og_image_url": "https://bluewin-prod-sc-images.imgix.net/2026/12/03/7afe3717-d11e-4b1d-a0ec-5af342cb0479.jpg?w=1024&auto=format&s=e019a5cd83cac05ac04f71182ba1758a",
+          "is_reference_only": false,
+          "link_source_article_uuid": null,
+          "link_source_title": null,
+          "link_source_name": null,
+          "similarity_score": 0.8913194537162781,
+          "is_primary": true
+        },
+        {
+          "uuid": "6603d67b-1dd4-b17f-ff4f-ca34c518f552",
+          "title": "Roche activates cyber incident response after hack claims",
+          "content": "<p>Investing.com -- Roche (SIX:ROPC) said on Friday that it has activated its incident response procedures following reports of a possible cyberattack on the Swiss pharmaceutical company.</p>\n<p>\"Roche is aware of reports concerning a potential cybersecurity incident,\" the com...",
+          "source": "Finance.Yahoo",
+          "pub_date": "2026-12-04T07:46:35+00:00",
+          "url": "https://finance.yahoo.com/healthcare/articles/roche-activates-cyber-incident-response-072331362.html",
+          "author": "",
+          "og_image_url": "https://s.yimg.com/lo/mysterio/api/150afeec82b96c8edfb05d7e98a23e7e5f1e6917dc328e2c1a7c8ecc4d4736fe/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fs.yimg.com%2Fcv%2Fapiv2%2Fsocial%2Fimages%2Fyahoo_default_logo-1200x1200.png",
+          "is_reference_only": false,
+          "link_source_article_uuid": null,
+          "link_source_title": null,
+          "link_source_name": null,
+          "similarity_score": 0.8912983647095709,
+          "is_primary": false
+        }
+      ],
+      "entities": {
+        "attack_type": [
+          "Data Breach"
+        ],
+        "company": [
+          "Amgen",
+          "AstraZeneca"
+        ],
+        "country": [
+          "Switzerland"
+        ],
+        "domain": [
+          "ecrime.ch",
+          "investing.com"
+        ],
+        "industry": [
+          "Financial",
+          "Healthcare"
+        ],
+        "ransomware_group": [
+          "inception"
+        ]
+      },
+      "slug": "hacker-group-inception-claims-169-gb-of-roche-data-incl-3-mi-579d5417",
+      "credibility_score": 0,
+      "ioc_count": 0,
+      "entity_metadata": {
+        "domain:ecrime.ch": {
+          "confidence": "false_positive",
+          "reason": "Swiss cybersecurity firm that collected the data; a reference source, not attacker infrastructure"
+        },
+        "domain:investing.com": {
+          "confidence": "false_positive",
+          "reason": "Financial news site cited as a source; not attacker-controlled"
+        },
+        "domain:mlq.ai": {
+          "confidence": "false_positive",
+          "reason": "Not found in article text; no evidence of attacker control"
+        },
+        "domain:roche.com": {
+          "confidence": "false_positive",
+          "reason": "Breached company domain named as the cyberattack target"
+        },
+        "domain:swissinfo.ch": {
+          "confidence": "false_positive",
+          "reason": "News outlet not found in article text; not attacker-controlled"
+        }
+      }
+    }
+  ],
+  "count": 2,
+  "limit": 2,
+  "offset": 0,
+  "time_filter": "7d",
+  "sort_by": "new"
+}
+```
+
 ## GET · /early-warning
 
 Early warning: single-source disclosures before the press covers them
@@ -83,6 +366,192 @@ curl -H "X-API-Key: $TC_KEY" \
 ### Response fields
 
 Same fields as GET /threats.
+
+### Example response
+
+Real data as served on 6 December 2026, trimmed for length.
+
+```
+{
+  "threats": [
+    {
+      "cluster_id": "6cc27c3d-bda9-44f6-9b27-4019129fb342",
+      "title": "CVE-2026-136535 - LiteLLM MCP Command Injection Remote Code Execution Vulnerability",
+      "ai_title": "CVE-2026-136535: LiteLLM MCP Command Injection Allows Authenticated Remote Code Execution",
+      "ai_summary": "Broadcom published a protection bulletin for CVE-2026-136535, a command injection flaw in the LiteLLM MCP component rated CVSS 7.2 (high). The flaw stems from missing validation of a user-supplied string used in a system call when handling Model Context Protocol (MCP) stdio co...",
+      "timeline": [
+        {
+          "date": "2026-11-24",
+          "event": "CVE-2026-136535 published",
+          "detail": "The LiteLLM MCP command injection vulnerability was published with a CVSS score of 7.2.",
+          "source": "Broadcom",
+          "source_url": "https://www.broadcom.com/support/security-center/protection-bulletin/cve-2026-136535-litellm-mcp-command-injection-remote-code-execution-vulnerability"
+        },
+        {
+          "date": "2026-12-04",
+          "event": "Broadcom protection bulletin issued",
+          "detail": "Broadcom published guidance on Symantec Data Center Security behavioural protection against the flaw.",
+          "source": "Broadcom",
+          "source_url": "https://www.broadcom.com/support/security-center/protection-bulletin/cve-2026-136535-litellm-mcp-command-injection-remote-code-execution-vulnerability"
+        }
+      ],
+      "article_count": 1,
+      "threat_score": 55,
+      "recency_score": 0,
+      "coverage_score": 52,
+      "severity_score": 69.366,
+      "sentiment_score": 65.27250000000001,
+      "geopolitical_score": 0,
+      "actionability_score": 63.88,
+      "severity_reason": "A high-severity (CVSS 7.2) authenticated RCE in LiteLLM with vendor mitigation guidance but no reported exploitation.",
+      "early_signal": true,
+      "keywords": [
+        "cve-2026-136535",
+        "litellm"
+      ],
+      "sources": [
+        "Broadcom"
+      ],
+      "severity_indicators": [
+        "vulnerability",
+        "remote code execution"
+      ],
+      "date_range_earliest": "2026-12-04T05:13:56+00:00",
+      "date_range_latest": "2026-12-04T05:13:56+00:00",
+      "created_at": "2026-12-04T07:21:18.138629+00:00",
+      "updated_at": "2026-12-04T07:22:40.902436+00:00",
+      "recent_article_count_12h": 0,
+      "recent_article_count_6h": 0,
+      "insights_count": 0,
+      "articles": [
+        {
+          "uuid": "dbc2d8e7-b2b4-3a72-0cdd-0356cd7c0d67",
+          "title": "CVE-2026-136535 - LiteLLM MCP Command Injection Remote Code Execution Vulnerability",
+          "content": "<p>CVE-2026-136535 is a high-severity Remote Code Execution vulnerability in the LiteLLM MCP (CVSS score of 7.2). The flaw comes from missing validation on a user-supplied string used in a system call when handling Model Context Protocol (MCP) stdio configurations. If successf...",
+          "source": "Broadcom",
+          "pub_date": "2026-12-04T05:13:56+00:00",
+          "url": "https://www.broadcom.com/support/security-center/protection-bulletin/cve-2026-136535-litellm-mcp-command-injection-remote-code-execution-vulnerability",
+          "author": "",
+          "og_image_url": "https://www.broadcom.com/media/blt4ac44e0e6c6d8341/bltc5b68e1455ec0786/6954499867fae30d2f04a43e/redacted@example.com",
+          "is_reference_only": false,
+          "link_source_article_uuid": null,
+          "link_source_title": null,
+          "link_source_name": null,
+          "similarity_score": 0,
+          "is_primary": true
+        }
+      ],
+      "entities": {
+        "attack_type": [
+          "Command Injection",
+          "Remote Code Execution"
+        ],
+        "cve": [
+          "CVE-2026-136535"
+        ],
+        "cwe": [
+          "CWE-20 - Improper Input Validation",
+          "CWE-78 - OS Command Injection"
+        ],
+        "mitre_attack": [
+          "T1059 - Command And Scripting Interpreter"
+        ],
+        "platform": [
+          "Linux",
+          "LiteLLM"
+        ]
+      },
+      "slug": "cve-2026-136535-litellm-mcp-command-injection-allows-authent-129fb342",
+      "credibility_score": 0,
+      "ioc_count": 0,
+      "entity_metadata": {}
+    },
+    {
+      "cluster_id": "295bb202-ce01-469d-8c60-db817a240aea",
+      "title": "InvoiceShelf through 2.4.8 contains a remote code execution vulnerability that allows ...",
+      "ai_title": "InvoiceShelf up to 2.4.8 update flaw allows malicious update install via disabled TLS verification",
+      "ai_summary": "Rapid7 reports that InvoiceShelf through version 2.4.8 contains a remote code execution vulnerability. The SiteApi::getRemote() function disables TLS certificate verification, so a network-positioned attacker can intercept update traffic, present any certificate, and serve a c...",
+      "timeline": [
+        {
+          "date": "2026-12-02",
+          "event": "Rapid7 publishes advisory on InvoiceShelf update RCE flaw",
+          "detail": "Rapid7 describes RCE via disabled TLS verification in SiteApi::getRemote() in InvoiceShelf through 2.4.8, rated CVSS 4.0 7.7.",
+          "source": "Rapid7",
+          "source_url": "https://www.rapid7.com/db/vulnerabilities/cve-2026-142253/"
+        }
+      ],
+      "article_count": 1,
+      "threat_score": 55,
+      "recency_score": 0,
+      "coverage_score": 52,
+      "severity_score": 69.366,
+      "sentiment_score": 62.563,
+      "geopolitical_score": 0,
+      "actionability_score": 63.88,
+      "severity_reason": "A high-severity network-positioned RCE via unverified updates in a niche self-hosted application, with no reported exploitation.",
+      "early_signal": true,
+      "keywords": [
+        "invoiceshelf",
+        "through"
+      ],
+      "sources": [
+        "Rapid7"
+      ],
+      "severity_indicators": [
+        "vulnerability",
+        "remote code execution"
+      ],
+      "date_range_earliest": "2026-12-02T19:36:11+00:00",
+      "date_range_latest": "2026-12-02T19:36:11+00:00",
+      "created_at": "2026-12-02T20:23:29.166044+00:00",
+      "updated_at": "2026-12-02T20:24:52.174077+00:00",
+      "recent_article_count_12h": 0,
+      "recent_article_count_6h": 0,
+      "insights_count": 0,
+      "articles": [
+        {
+          "uuid": "f701f5fe-10de-bd10-a9ad-091a94345e99",
+          "title": "InvoiceShelf through 2.4.8 contains a remote code execution vulnerability that allows ...",
+          "content": "<p>InvoiceShelf through 2.4.8 contains a remote code execution vulnerability that allows network-positioned attackers to install malicious updates because SiteApi::getRemote() disables TLS certificate verification. Attackers can intercept update traffic, present any certificat...",
+          "source": "Rapid7",
+          "pub_date": "2026-12-02T19:36:11+00:00",
+          "url": "https://www.rapid7.com/db/vulnerabilities/cve-2026-142253/",
+          "author": "",
+          "og_image_url": "https://www.rapid7.com/rapid7-social-card.jpg",
+          "is_reference_only": false,
+          "link_source_article_uuid": null,
+          "link_source_title": null,
+          "link_source_name": null,
+          "similarity_score": 0,
+          "is_primary": true
+        }
+      ],
+      "entities": {
+        "attack_type": [
+          "Man-in-the-Middle",
+          "Remote Code Execution"
+        ],
+        "cwe": [
+          "CWE-295 - Improper Certificate Validation",
+          "CWE-494 - Download of Code Without Integrity Check"
+        ],
+        "platform": [
+          "InvoiceShelf"
+        ]
+      },
+      "slug": "invoiceshelf-up-to-248-update-flaw-allows-malicious-update-i-7a240aea",
+      "credibility_score": 0,
+      "ioc_count": 0,
+      "entity_metadata": {}
+    }
+  ],
+  "count": 2,
+  "limit": 2,
+  "offset": 0,
+  "time_filter": "7d",
+  "sort_by": "new"
+}
+```
 
 ## GET · /search
 
@@ -148,6 +617,40 @@ curl -H "X-API-Key: $TC_KEY" \
 | did_you_mean | array or null | Near names (up to 5) offered when nothing matched the query. |
 | corrected_to | string or null | Set when nothing matched the query and the results are for this near name instead |
 | matched_stage | string or null | 'words' when the phrase matched nothing and the results come from its significant words |
+
+### Example response
+
+Real data as served on 6 December 2026, trimmed for length.
+
+```
+{
+  "query": "lazarus",
+  "clusters": [],
+  "entities": [
+    {
+      "entity_type": "apt_group",
+      "entity_value": "Lazarus Group",
+      "cluster_count": 227,
+      "article_count": 575
+    },
+    {
+      "entity_type": "apt_group",
+      "entity_value": "Lazarus Teams",
+      "cluster_count": 2,
+      "article_count": 1
+    }
+  ],
+  "darkweb": [],
+  "include_articles": false,
+  "limit": 2,
+  "days": 3650,
+  "total": 2,
+  "terms_searched": [
+    "lazarus",
+    "Lazarus Group"
+  ]
+}
+```
 
 ## GET · /threats
 
@@ -367,6 +870,29 @@ curl -H "X-API-Key: $TC_KEY" \
 | weakness_count | integer | Weaknesses MITRE links to the technique |
 | cached | boolean | Whether the answer came from our cache |
 
+### Example response
+
+Real data as served on 6 December 2026, trimmed for length.
+
+```
+{
+  "d3fend_id": "D3-NTA",
+  "label": "Network Traffic Analysis",
+  "tactic": "Detect",
+  "definition": null,
+  "parent_id": null,
+  "parent_label": null,
+  "url": "https://d3fend.mitre.org/technique/d3f:NetworkTrafficAnalysis/",
+  "artifacts": [],
+  "synonyms": [],
+  "kb_article": "",
+  "implementations": [],
+  "references": [],
+  "weakness_count": 0,
+  "cached": true
+}
+```
+
 ## GET · /threats/{identifier}
 
 Threat cluster detail
@@ -425,7 +951,7 @@ curl -H "X-API-Key: $TC_KEY" \
 
 ### Example response
 
-Real data as served on 4 December 2026, trimmed for length.
+Real data as served on 6 December 2026, trimmed for length.
 
 ```
 {
@@ -529,7 +1055,10 @@ Real data as served on 4 December 2026, trimmed for length.
     ],
     "domain": [
       "aibigdatausa.com",
-      "nas-lh.com"
+      "daem12138.com"
+    ],
+    "ipv4": [
+      "38.46.222.130"
     ],
     "malware": [
       "GreedyRat",
@@ -537,7 +1066,7 @@ Real data as served on 4 December 2026, trimmed for length.
     ],
     "md5": [
       "1db2b8ba7460b55ebea8920d2814b7bf",
-      "45ee3caf8a79f326e2f5f76c0f5281bb"
+      "2069d6ebaf6a251e11051c567a419e04"
     ],
     "mitre_attack": [
       "T1071 - Application Layer Protocol"
@@ -572,6 +1101,18 @@ Real data as served on 4 December 2026, trimmed for length.
       "confidence": "high",
       "reason": "Core GreedyRat infrastructure domain (s.aibigdatausa.com serves C2/config manifests), registered by the botnet operators and later taken over by researchers"
     },
+    "domain:daem12138.com": {
+      "confidence": "medium",
+      "reason": "Domain attributed to GreedyRat infrastructure based on naming and DNS co-occurrence, though unconfirmed by samples"
+    },
+    "domain:dfa.tg56789.com": {
+      "confidence": "high",
+      "reason": "Duplicate of earlier C2 domain entry for backdoor xmws.apk"
+    },
+    "domain:iot.pansy.pw": {
+      "confidence": "high",
+      "reason": "Described as the C2 domain used by GreedyRat with passive DNS history since 2022"
+    },
     "domain:nas-lh.com": {
       "confidence": "medium",
       "reason": "Operator-run Android box sales/product site used to pre-install GreedyRat; attacker-operated storefront"
@@ -580,13 +1121,37 @@ Real data as served on 4 December 2026, trimmed for length.
       "confidence": "medium",
       "reason": "Listed in GreedyRat botnet IOC list as attacker domain used for C2 infrastructure"
     },
+    "domain:pansy.pw": {
+      "confidence": "medium",
+      "reason": "C2 domain iot.pansy.pw used by GreedyRat botnet; base domain attacker-registered"
+    },
+    "domain:s.aibigdatausa.com": {
+      "confidence": "high",
+      "reason": "Subdomain used for proxy service site and config manifest hosting, attacker-created"
+    },
+    "ipv4:38.46.222.130": {
+      "confidence": "high",
+      "reason": "Named as the C2 endpoint (38.46.222.130:1884 MQTT) for GreedyRat clients"
+    },
     "md5:1db2b8ba7460b55ebea8920d2814b7bf": {
       "confidence": "high",
       "reason": "GreedyRat malware sample hash listed in the IOC list for the botnet"
     },
+    "md5:2069d6ebaf6a251e11051c567a419e04": {
+      "confidence": "high",
+      "reason": "MD5 of the malicious Telegram APK sample that drops xmws.apk"
+    },
+    "md5:3efc4ac4029f4f97a8ba17ce4f76973f": {
+      "confidence": "high",
+      "reason": "MD5 of app.apk, a GreedyRat Docker/Redroid component sample"
+    },
     "md5:45ee3caf8a79f326e2f5f76c0f5281bb": {
       "confidence": "high",
       "reason": "Downloader malware MD5 listed in the defender IOC list for GreedyRat"
+    },
+    "md5:b7b548e1abec0784f6b2d480a7db26b4": {
+      "confidence": "high",
+      "reason": "MD5 of backdoor xmws.apk"
     }
   },
   "insights": []
@@ -635,6 +1200,94 @@ Starter and up. Read-only: returns a stored flow, or 404 with error `not_generat
 | model | string | Model that generated the flow, when stored |
 | generated_at | string | When the flow was generated, when stored |
 
+### Example response
+
+Real data as served on 6 December 2026, trimmed for length.
+
+```
+{
+  "cluster_id": "b46a1dd7-82a0-4db7-9e73-bf62f7ce0e17",
+  "flow": {
+    "nodes": [
+      {
+        "id": "n1",
+        "type": "infrastructure",
+        "label": "Bronze Sandcastle operators",
+        "tactic": null,
+        "evidence": "The group is tracked by Sophos as Bronze Sandcastle; Apiiro assesses operators as China-based.",
+        "technique": null,
+        "entity_ref": "Bronze Sandcastle"
+      },
+      {
+        "id": "n2",
+        "type": "malware",
+        "label": "GitDoor and GraphDoor implants",
+        "tactic": null,
+        "evidence": "Infected victims with the GraphDoor and GitDoor backdoors; GitDoor used two GitHub repositories for C&C.",
+        "technique": null,
+        "entity_ref": "GitDoor"
+      }
+    ],
+    "edges": [
+      {
+        "to": "n2",
+        "from": "n1",
+        "label": "deploys"
+      },
+      {
+        "to": "n3",
+        "from": "n2",
+        "label": "executes via"
+      }
+    ],
+    "notes": "Two separate clusters merged; Russia/Belarus EAGERBEE link to ShadowCloud not established. Logs show requests, not confirmed execution or exfiltration.",
+    "confidence": 0.6
+  },
+  "stix": {
+    "id": "bundle--d8233704-b673-49a6-8a10-c7d86e97f4fb",
+    "type": "bundle",
+    "objects": [
+      {
+        "id": "identity--a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+        "name": "ThreatCluster",
+        "type": "identity",
+        "created": "2026-12-04T12:41:31.000Z",
+        "modified": "2026-12-04T12:41:31.000Z",
+        "spec_version": "2.1",
+        "identity_class": "organization"
+      },
+      {
+        "id": "attack-flow--9b80aa56-c56e-5eba-b89c-8e04296a103c",
+        "name": "Chinese-speaking espionage operation ShadowCloud targeted Taiwan parties and 23 countries via GitHub",
+        "type": "attack-flow",
+        "scope": "incident",
+        "created": "2026-12-04T12:41:31.000Z",
+        "modified": "2026-12-04T12:41:31.000Z",
+        "extensions": {
+          "extension-definition--fb9c968a-a3ea-42f5-b3bf-fc9a9ebad18f": {
+            "extension_type": "new-sdo"
+          }
+        },
+        "start_refs": [
+          "attack-action--45566fad-f626-511a-9ed3-2a62789bebf3",
+          "attack-action--941c7789-76ec-5012-a8d0-a46d2f488b8e"
+        ],
+        "description": "Two separate clusters merged; Russia/Belarus EAGERBEE link to ShadowCloud not established. Logs show requests, not confirmed execution or exfiltration.",
+        "spec_version": "2.1",
+        "created_by_ref": "identity--a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d"
+      }
+    ]
+  },
+  "source_article_uuid": "92a8fa28-8049-ca49-87ca-63aebf6a7791",
+  "source_title": "Hackers targeted all major political parties: report",
+  "source_url": "https://www.taipeitimes.com/News/front/archives/2026/12/04/2003868848",
+  "source_name": "Taipeitimes",
+  "confidence": 0.6,
+  "model": "claude-haiku-5-5",
+  "generated_at": "2026-12-04T12:41:32.004052+00:00"
+}
+```
+
 ## GET · /threats/{identifier}/iocs
 
 Threat cluster IOCs
@@ -668,25 +1321,25 @@ curl -H "X-API-Key: $TC_KEY" \
 
 ### Example response
 
-Real data as served on 4 December 2026, trimmed for length.
+Real data as served on 6 December 2026, trimmed for length.
 
 ```
 {
   "iocs": [
     {
+      "type": "ipv4",
+      "value": "38.46.222.130",
+      "confidence": "high",
+      "reason": "Named as the C2 endpoint (38.46.222.130:1884 MQTT) for GreedyRat clients"
+    },
+    {
       "type": "domain",
       "value": "aibigdatausa.com",
       "confidence": "high",
       "reason": "Core GreedyRat infrastructure domain (s.aibigdatausa.com serves C2/config manifests), registered by the botnet operators and later taken over by researchers"
-    },
-    {
-      "type": "domain",
-      "value": "nas-lh.com",
-      "confidence": "medium",
-      "reason": "Operator-run Android box sales/product site used to pre-install GreedyRat; attacker-operated storefront"
     }
   ],
-  "count": 5,
+  "count": 14,
   "cluster_id": "4cb63a79"
 }
 ```
@@ -724,6 +1377,49 @@ Returns a STIX 2.1 bundle as a file (application/json, Content-Disposition attac
 | type | string | Always "bundle" |
 | id | string | Bundle id (bundle--<uuid>) |
 | objects | array | STIX objects: identity (ThreatCluster), threat-actor, malware, attack-pattern, vulnerability, tool, campaign, indicator, report (the cluster) and relationship |
+
+### Example response
+
+Real data as served on 6 December 2026, trimmed for length.
+
+```
+{
+  "type": "bundle",
+  "id": "bundle--67de0144-b213-49e2-9954-0a5e084bfdee",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+      "created": "2026-12-06T18:20:52.78562Z",
+      "modified": "2026-12-06T18:20:52.78562Z",
+      "name": "ThreatCluster",
+      "description": "Automated threat intelligence aggregation and clustering platform",
+      "identity_class": "organization",
+      "sectors": [
+        "technology"
+      ],
+      "contact_information": "https://threatcluster.io"
+    },
+    {
+      "type": "malware",
+      "spec_version": "2.1",
+      "id": "malware--88078459-be09-5e30-8780-c40b119e663f",
+      "created_by_ref": "identity--a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+      "created": "2026-12-06T18:20:52.785934Z",
+      "modified": "2026-12-06T18:20:52.785934Z",
+      "name": "GreedyRat",
+      "malware_types": [
+        "trojan"
+      ],
+      "is_family": true,
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ]
+    }
+  ]
+}
+```
 
 ## Errors
 

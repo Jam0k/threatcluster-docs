@@ -4,7 +4,7 @@
 
 Validated indicators as a feed, export or lookup, in JSON, text and CSV. Feed and export are Starter and up.
 
-Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 4 December 2026 · [Report an error](https://threatcluster.io/corrections)
+Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 6 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
 [OpenAPI reference](https://threatcluster.io/api/public/v1/docs) · [API reference index](https://threatcluster.io/about/api-reference)
 
@@ -53,7 +53,7 @@ Costs no credits. Counts cover the public indicator set over the last 30 days.
 
 ### Example response
 
-Real data as served on 4 December 2026, trimmed for length.
+Real data as served on 6 December 2026, trimmed for length.
 
 ```
 {
@@ -66,9 +66,9 @@ Real data as served on 4 December 2026, trimmed for length.
       "description": "Servers that malware and operators use to send instructions and receive results.",
       "count": 236,
       "counts": {
-        "domains": 141,
-        "ips": 71,
-        "hashes": 24,
+        "domains": 146,
+        "ips": 68,
+        "hashes": 22,
         "crypto": 0
       },
       "page": "/iocs/c2",
@@ -87,11 +87,11 @@ Real data as served on 4 December 2026, trimmed for length.
       "slug": "malware",
       "label": "Malware",
       "description": "Malware samples, and the hosts that serve malicious payloads, loaders and staged configuration.",
-      "count": 990,
+      "count": 951,
       "counts": {
-        "domains": 158,
-        "ips": 38,
-        "hashes": 794,
+        "domains": 156,
+        "ips": 32,
+        "hashes": 763,
         "crypto": 0
       },
       "page": "/iocs/malware",
@@ -157,6 +157,40 @@ format=txt (the default) returns text/plain, one value per line; format=csv retu
 | hours | integer | Window in hours after the plan's archive depth was applied |
 | pending_count | integer | Indicators in the window still waiting for validation, not exported |
 
+### Example response
+
+Real data as served on 6 December 2026, trimmed for length.
+
+```
+{
+  "iocs": [
+    {
+      "type": "domain",
+      "value": "adsanalypro.com",
+      "categories": [
+        "c2",
+        "malware"
+      ],
+      "basis": null,
+      "confidence": "high",
+      "reason": "Registered backdoor server name in the operator's six-domain malware infrastructure"
+    },
+    {
+      "type": "domain",
+      "value": "bendesin.com",
+      "categories": [],
+      "basis": null,
+      "confidence": "medium",
+      "reason": "Described as a shared C2 domain of the Turkish-speaking operator in the Slatewell write-up"
+    }
+  ],
+  "count": 8,
+  "confidence_filter": "confirmed",
+  "hours": 24,
+  "pending_count": 1
+}
+```
+
 ## GET · /iocs/feed
 
 Live IOC feed for SIEM polling
@@ -214,37 +248,36 @@ format=txt (the default) returns text/plain, one value per line; format=csv retu
 
 ### Example response
 
-Real data as served on 4 December 2026, trimmed for length.
+Real data as served on 6 December 2026, trimmed for length.
 
 ```
 {
   "iocs": [
     {
       "type": "domain",
-      "value": "asfpk.org",
+      "value": "adsanalypro.com",
       "confidence": "high",
-      "reason": "Staging domain in the attacker's campaign infrastructure.",
+      "reason": "Registered backdoor server name in the operator's six-domain malware infrastructure",
       "categories": [
+        "c2",
         "malware"
       ],
       "basis": null,
-      "first_seen": "2026-12-04T11:00:47.232847+00:00",
-      "last_seen": "2026-12-04T11:00:47.232847+00:00"
+      "first_seen": "2026-12-05T19:36:59.375188+00:00",
+      "last_seen": "2026-12-05T19:36:59.375188+00:00"
     },
     {
       "type": "domain",
-      "value": "asiannetmark.org",
-      "confidence": "high",
-      "reason": "C2 server configured in an encrypted BADNEWS payload.",
-      "categories": [
-        "c2"
-      ],
+      "value": "bendesin.com",
+      "confidence": "medium",
+      "reason": "Described as a shared C2 domain of the Turkish-speaking operator in the Slatewell write-up",
+      "categories": [],
       "basis": null,
-      "first_seen": "2026-12-04T11:00:47.232847+00:00",
-      "last_seen": "2026-12-04T11:00:47.232847+00:00"
+      "first_seen": "2026-12-06T01:08:50.326474+00:00",
+      "last_seen": "2026-12-06T01:08:50.326474+00:00"
     }
   ],
-  "count": 86,
+  "count": 6,
   "confidence_filter": "confirmed",
   "hours": 24
 }
@@ -298,7 +331,7 @@ Rows and window follow the plan (Free 10 clusters over 7 days, Starter 50 over 9
 
 ### Example response
 
-Real data as served on 4 December 2026, trimmed for length.
+Real data as served on 6 December 2026, trimmed for length.
 
 ```
 {

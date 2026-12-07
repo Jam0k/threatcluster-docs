@@ -101,7 +101,7 @@ A plain JSON webhook gets the full match, shown here with example values. Slack,
 | Plan | Watches | Company monitoring over the API |
 | --- | --- | --- |
 | Free | None | No |
-| Starter, $19 a month | 10 domains or company names | No |
+| Starter, $19 a month | None | No |
 | Growth, $59 a month | 100 | Yes |
 | Business, from $199 a month | 250 for your own account, plus 250 for each managed customer | Yes |
 
@@ -110,7 +110,7 @@ On Business, switch to a customer first (see [Customer feeds](https://threatclus
 ## FAQ
 
 How many companies can I watch?
-Starter watches 10 domains or company names, Growth 100 and Business 250, plus 250 for each managed customer.
+Growth watches 100 domains or company names and Business 250, plus 250 for each managed customer.
 
 How quickly will I hear about a listing?
 ThreatCluster collects leak-site listings around the clock and checks new ones against your watches every 15 minutes. Each listing alerts once, however many of your watches it matches.

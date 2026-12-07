@@ -4,7 +4,7 @@
 
 What your alert rules fired and how each alert was handled. Starter and up.
 
-Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 1 December 2026 · [Report an error](https://threatcluster.io/corrections)
+Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 6 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
 [OpenAPI reference](https://threatcluster.io/api/public/v1/docs) · [API reference index](https://threatcluster.io/about/api-reference)
 
@@ -67,6 +67,46 @@ Newest first. `alert_source` is rule for rule-builder rules; cluster and cve are
 | alerts[].disposition_note | string or null | Note left with the disposition |
 | alerts[].disposed_by | string or null | Who set the disposition |
 | alerts[].disposed_at | string or null | ISO-8601, when the disposition was set |
+
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "count": 2,
+  "limit": 100,
+  "offset": 0,
+  "alerts": [
+    {
+      "alert_source": "rule",
+      "trigger_id": 1,
+      "mssp_customer_id": null,
+      "rule_name": "Example Vendor: KEV or Qilin",
+      "entity_ref": "00000000-0000-4000-8000-000000000001",
+      "rule_source": "stories",
+      "triggered_at": "2026-12-04T22:30:00+00:00",
+      "disposition": "open",
+      "disposition_note": null,
+      "disposed_by": null,
+      "disposed_at": null
+    },
+    {
+      "alert_source": "rule",
+      "trigger_id": 2,
+      "mssp_customer_id": null,
+      "rule_name": "Example Vendor KEV",
+      "entity_ref": "CVE-2024-3400",
+      "rule_source": "cves",
+      "triggered_at": "2026-12-03T08:00:00+00:00",
+      "disposition": "acknowledged",
+      "disposition_note": "Patched on all gateways",
+      "disposed_by": "00000000-0000-4000-8000-000000000900",
+      "disposed_at": "2026-12-03T11:20:00+00:00"
+    }
+  ]
+}
+```
 
 ## Errors
 

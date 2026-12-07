@@ -2,6 +2,10 @@
 
 What changed in these docs on each sync from threatcluster.io.
 
+## 2026-12-07
+
+Changed: `api/openapi.json`, `api/reference/account.md`, `api/reference/ai.md`, `api/reference/alerts.md`, `api/reference/assets.md`, `api/reference/compliance.md`, `api/reference/darkweb.md`, `api/reference/entities.md`, `api/reference/feeds.md`, `api/reference/index.md`, `api/reference/iocs.md`, `api/reference/monitoring.md`, `api/reference/mssp.md`, `api/reference/stats.md`, `api/reference/threats.md`, `api/reference/vulnerabilities.md`, `guides/check-supplier-ransomware-leak-site.md`, `guides/ransomware-monitoring.md`, `integrations/mcp.md`, `overview/pricing.md`, `scripts-and-examples/exploited-this-week.md`
+
 ## 2026-12-06
 
 Changed: `scripts-and-examples/exploited-this-week.md`

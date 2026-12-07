@@ -4,7 +4,7 @@
 
 Saved feeds built from typed entities or keywords (Starter and up), and the watched keywords behind feed_type=my_feed (every plan).
 
-Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 5 December 2026 · [Report an error](https://threatcluster.io/corrections)
+Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 6 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
 [OpenAPI reference](https://threatcluster.io/api/public/v1/docs) · [API reference index](https://threatcluster.io/about/api-reference)
 
@@ -105,6 +105,54 @@ curl -H "X-API-Key: $TC_KEY" \
 | content_type | string or null | Echo of the content_type parameter. |
 | feed_type | string or null | Echo of the feed_type parameter. |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "items": [
+    {
+      "cluster_id": "00000000-0000-4000-8000-000000000001",
+      "title": "Example Vendor patches actively exploited VPN flaw",
+      "ai_title": "Example Vendor patches actively exploited VPN flaw",
+      "ai_summary": "Example Vendor released fixes for CVE-2024-3400 after reports of exploitation against internet-facing VPN gateways.",
+      "image_url": "https://example.com/images/vpn-advisory.jpg",
+      "article_count": 3,
+      "threat_score": 81.5,
+      "coverage_score": 52.4,
+      "severity_score": 86,
+      "sources": [
+        "Example Source",
+        "Example Wire"
+      ],
+      "date_range_earliest": "2026-12-03T08:40:00+00:00",
+      "date_range_latest": "2026-12-04T10:00:00+00:00",
+      "created_at": "2026-12-03T09:00:00+00:00",
+      "updated_at": "2026-12-04T10:05:00+00:00",
+      "entities": {
+        "company": [
+          "Example Vendor"
+        ],
+        "cve": [
+          "CVE-2024-3400"
+        ]
+      },
+      "slug": "example-vendor-patches-actively-exploited-vpn-flaw-00000001",
+      "content_type": "cluster"
+    }
+  ],
+  "count": 1,
+  "total": 1,
+  "limit": 50,
+  "offset": 0,
+  "time_filter": "7d",
+  "sort_by": "latest",
+  "content_type": "all",
+  "feed_type": "my_feed"
+}
+```
+
 ## POST · /feeds
 
 Create a custom feed on your account
@@ -142,6 +190,19 @@ Returns 200 (not 201). 409 if a feed with that name already exists.
 | mssp_customer_id | integer or null | Managed customer the feed belongs to; null for your own workspace |
 | keywords_added | integer | Keywords and entities added (from keywords and entities) |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "feed_id": "00000000-0000-4000-8000-000000000011",
+  "name": "Example Supplier Watch",
+  "mssp_customer_id": null,
+  "keywords_added": 3
+}
+```
+
 ## GET · /feeds
 
 List your custom feeds
@@ -178,6 +239,36 @@ curl -H "X-API-Key: $TC_KEY" \
 | feeds[].is_owner | boolean or null | True for your own feed; false for one a colleague shared. |
 | feeds[].created_at | string or null | When the feed was created, ISO 8601. |
 | count | integer | Feeds in this response. |
+
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "feeds": [
+    {
+      "id": "00000000-0000-4000-8000-000000000011",
+      "name": "Example Supplier Watch",
+      "description": "Suppliers and their products",
+      "entity_count": 12,
+      "is_shared": false,
+      "is_owner": true,
+      "created_at": "2026-11-20T09:00:00+00:00"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000012",
+      "name": "Example Vendor Stack",
+      "description": "",
+      "entity_count": 8,
+      "is_shared": true,
+      "is_owner": true,
+      "created_at": "2026-11-21T09:00:00+00:00"
+    }
+  ],
+  "count": 2
+}
+```
 
 ## POST · /keywords
 
@@ -218,6 +309,20 @@ Returns 201. If the plan's keyword limit is reached the keyword is still saved, 
 | message | string | Why it was paused; only when paused is true |
 | upgrade_url | string | Pricing page; only when paused is true |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "keyword": "Example Vendor",
+  "entity_type": "company",
+  "is_custom": false,
+  "paused": false,
+  "mssp_customer_id": null
+}
+```
+
 ## GET · /keywords
 
 List the keywords behind your personal feed
@@ -257,6 +362,44 @@ curl -H "X-API-Key: $TC_KEY" \
 | count | integer | Number of keywords |
 | active | integer | Number not paused |
 | mssp_customer_id | integer or null | Managed customer the call acted for; null for your own workspace |
+
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "keywords": [
+    {
+      "id": 501,
+      "keyword": "Example Vendor",
+      "entity_type": "company",
+      "is_custom": false,
+      "is_active": true,
+      "mssp_customer_id": null,
+      "created_at": "2026-12-05T10:00:00+00:00",
+      "source": "manual",
+      "confidence": null,
+      "raw_string": null
+    },
+    {
+      "id": 502,
+      "keyword": "Qilin",
+      "entity_type": "ransomware_group",
+      "is_custom": false,
+      "is_active": true,
+      "mssp_customer_id": null,
+      "created_at": "2026-12-01T09:00:00+00:00",
+      "source": "manual",
+      "confidence": null,
+      "raw_string": null
+    }
+  ],
+  "count": 2,
+  "active": 2,
+  "mssp_customer_id": null
+}
+```
 
 ## PATCH · /feeds/{feed_id}
 
@@ -299,6 +442,22 @@ curl -H "X-API-Key: $TC_KEY" -X PATCH \
 | updated | boolean | Always true |
 | fields | array | Names of the fields that were sent, sorted |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "feed_id": "00000000-0000-4000-8000-000000000011",
+  "mssp_customer_id": null,
+  "updated": true,
+  "fields": [
+    "description",
+    "name"
+  ]
+}
+```
+
 ## DELETE · /feeds/{feed_id}
 
 Delete a feed
@@ -330,6 +489,17 @@ curl -H "X-API-Key: $TC_KEY" -X DELETE \
 | feed_id | string | Feed UUID |
 | deleted | boolean | Always true |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "feed_id": "00000000-0000-4000-8000-000000000011",
+  "deleted": true
+}
+```
+
 ## DELETE · /keywords/{keyword}
 
 Stop tracking a keyword
@@ -360,6 +530,17 @@ Matching is case-insensitive. 404 if the keyword is not tracked.
 | --- | --- | --- |
 | keyword | string | The keyword removed, as it was stored |
 | removed | boolean | Always true |
+
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "keyword": "Qilin",
+  "removed": true
+}
+```
 
 ## POST · /feeds/{feed_id}/entities
 
@@ -408,6 +589,33 @@ curl -H "X-API-Key: $TC_KEY" -X POST \
 | count | integer | Entries on the feed now |
 | limit | integer | Most entries this feed can hold on your plan |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "feed_id": "00000000-0000-4000-8000-000000000011",
+  "added": [
+    {
+      "keyword": "qilin",
+      "entity_type": "ransomware_group",
+      "is_custom": false
+    },
+    {
+      "keyword": "cve-2024-3400",
+      "entity_type": "cve",
+      "is_custom": false
+    }
+  ],
+  "skipped": [
+    "Example Vendor"
+  ],
+  "count": 14,
+  "limit": 100
+}
+```
+
 ## GET · /feeds/{feed_id}/entities
 
 Entities tracked by a feed
@@ -443,6 +651,29 @@ curl -H "X-API-Key: $TC_KEY" \
 | entities[].is_custom | boolean or null | True for a free-text keyword, which matches any mention of the phrase rather than only the entity. |
 | count | integer | Entries in entities. |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "feed_id": "00000000-0000-4000-8000-000000000011",
+  "entities": [
+    {
+      "keyword": "example vendor",
+      "entity_type": "company",
+      "is_custom": false
+    },
+    {
+      "keyword": "supplier portal outage",
+      "entity_type": "",
+      "is_custom": true
+    }
+  ],
+  "count": 2
+}
+```
+
 ## DELETE · /feeds/{feed_id}/entities/{keyword}
 
 Remove an entity or keyword from a feed
@@ -475,6 +706,18 @@ curl -H "X-API-Key: $TC_KEY" -X DELETE \
 | feed_id | string | Feed UUID |
 | keyword | string | The keyword removed, lower-cased |
 | removed | boolean | Always true |
+
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "feed_id": "00000000-0000-4000-8000-000000000011",
+  "keyword": "qilin",
+  "removed": true
+}
+```
 
 ## Errors
 

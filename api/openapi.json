@@ -1979,6 +1979,60 @@
        "title": "Days"
       },
       "description": "Lookback in days, up to 3650 (10 years)."
+     },
+     {
+      "name": "group",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Only listings from groups whose name contains this (as on GET /darkweb/ransomware/victims).",
+       "title": "Group"
+      },
+      "description": "Only listings from groups whose name contains this (as on GET /darkweb/ransomware/victims)."
+     },
+     {
+      "name": "country",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Only listings with this country code, e.g. US (as on GET /darkweb/ransomware/victims).",
+       "title": "Country"
+      },
+      "description": "Only listings with this country code, e.g. US (as on GET /darkweb/ransomware/victims)."
+     },
+     {
+      "name": "sector",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Only listings whose sector contains this (as on GET /darkweb/ransomware/victims).",
+       "title": "Sector"
+      },
+      "description": "Only listings whose sector contains this (as on GET /darkweb/ransomware/victims)."
      }
     ],
     "responses": {
@@ -4557,6 +4611,26 @@
     "description": "Leak-site victim postings that name your monitored company or one of its domains, newest first."
    }
   },
+  "/api/public/v1/rules/schema": {
+   "get": {
+    "tags": [
+     "alerts"
+    ],
+    "summary": "Alert rule JSON Schema",
+    "description": "The rule format as JSON Schema (draft 2020-12), for validating rules before you send them\nand for tools that generate rules. No key needed. Registered before /rules/{rule_uuid}.",
+    "operationId": "public_rules_schema_api_public_v1_rules_schema_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/public/v1/rules/fields": {
    "get": {
     "tags": [
@@ -4899,7 +4973,7 @@
      "alerts"
     ],
     "summary": "Update a rule",
-    "description": "Change a rule: send only what changes (`name`, `rule`, `is_active`, `notify_*`, `webhook_id`).\nA `rule` you send replaces the old one. `{\"is_active\": false}` pauses it.",
+    "description": "Change a rule: send only what changes (`name`, `rule`, `is_active`, `notify_*`, `webhook_id`).\nA `rule` you send replaces the old one. `{\"is_active\": false}` pauses it.\nA feed's alert (`source_feed_id` set) follows its feed: send `match.mode` \"all\" with the feed\ngroup first and your extra conditions after it; the first group is rebuilt from the feed.",
     "operationId": "public_rules_update_api_public_v1_rules__rule_uuid__patch",
     "parameters": [
      {
@@ -12211,6 +12285,25 @@
        }
       ],
       "title": "Triggered At"
+     },
+     "matched": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Matched",
+      "default": []
+     },
+     "feed": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Feed"
      }
     },
     "type": "object",

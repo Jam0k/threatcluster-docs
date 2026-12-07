@@ -4,7 +4,7 @@
 
 Per-customer scoping for teams that manage several client estates. Business plan.
 
-Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 1 December 2026 · [Report an error](https://threatcluster.io/corrections)
+Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 6 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
 [OpenAPI reference](https://threatcluster.io/api/public/v1/docs) · [API reference index](https://threatcluster.io/about/api-reference)
 
@@ -64,6 +64,23 @@ Returns 200. 403 with error `managed_customers_not_enabled` or `managed_customer
 | is_active | boolean | Whether the customer is active |
 | created_at | string or null | ISO-8601, when the customer was created |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "id": 7,
+  "uuid": "00000000-0000-4000-8000-000000000701",
+  "name": "Example MSSP customer",
+  "domain": "example.com",
+  "sector": "Manufacturing",
+  "country": "GB",
+  "is_active": true,
+  "created_at": "2026-11-15T09:00:00+00:00"
+}
+```
+
 ## GET · /mssp/customers
 
 List your managed customers (to discover mssp_customer_id)
@@ -105,6 +122,30 @@ An account with no managed-customer organisation gets an empty list rather than 
 | total | integer | All customers in the organisation |
 | limit | integer | Page size applied (100 at most) |
 | offset | integer | Rows skipped |
+
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "customers": [
+    {
+      "id": 7,
+      "uuid": "00000000-0000-4000-8000-000000000701",
+      "name": "Example MSSP customer",
+      "domain": "example.com",
+      "sector": "Manufacturing",
+      "country": "GB",
+      "is_active": true,
+      "created_at": "2026-11-15T09:00:00+00:00"
+    }
+  ],
+  "total": 1,
+  "limit": 50,
+  "offset": 0
+}
+```
 
 ## PATCH · /mssp/customers/{customer_id}
 
@@ -155,6 +196,23 @@ Sending `"is_active": false` deactivates the customer and returns its record wit
 | is_active | boolean | Whether the customer is active |
 | created_at | string or null | ISO-8601, when the customer was created |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "id": 7,
+  "uuid": "00000000-0000-4000-8000-000000000701",
+  "name": "Example MSSP customer",
+  "domain": "example.com",
+  "sector": "Logistics",
+  "country": "GB",
+  "is_active": true,
+  "created_at": "2026-11-15T09:00:00+00:00"
+}
+```
+
 ## POST · /mssp/customers/{customer_id}/feed
 
 Create a monitoring feed for a customer (with keywords)
@@ -198,6 +256,19 @@ Returns 200. 409 if the feed could not be created (the name may already exist fo
 | mssp_customer_id | integer | The customer the feed belongs to |
 | keywords_added | integer | Keywords added |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "feed_id": "00000000-0000-4000-8000-000000000711",
+  "name": "Example MSSP customer watch",
+  "mssp_customer_id": 7,
+  "keywords_added": 2
+}
+```
+
 ## PATCH · /mssp/customers/{customer_id}/feed/{feed_uuid}
 
 Rename / update a customer's monitoring feed
@@ -236,6 +307,18 @@ curl -H "X-API-Key: $TC_KEY" -X PATCH \
 | mssp_customer_id | integer | The customer the feed belongs to |
 | updated | boolean | Always true |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "feed_id": "00000000-0000-4000-8000-000000000711",
+  "mssp_customer_id": 7,
+  "updated": true
+}
+```
+
 ## GET · /mssp/customers/{customer_id}/feed/{feed_uuid}/keywords
 
 List a customer feed's keywords
@@ -266,6 +349,22 @@ curl -H "X-API-Key: $TC_KEY" \
 | mssp_customer_id | integer | The customer the feed belongs to |
 | keywords | array | Keywords on the feed (strings, stored lower-cased) |
 | count | integer | Entries on the feed |
+
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "feed_id": "00000000-0000-4000-8000-000000000711",
+  "mssp_customer_id": 7,
+  "keywords": [
+    "example.com",
+    "example customer"
+  ],
+  "count": 2
+}
+```
 
 ## PUT · /mssp/customers/{customer_id}/feed/{feed_uuid}/keywords
 
@@ -307,6 +406,20 @@ Sets the feed to exactly the list sent: adds the new keywords and removes any no
 | keywords_added | integer | Keywords added |
 | keywords_removed | integer | Keywords removed |
 | total | integer | Distinct keywords in the list sent |
+
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "feed_id": "00000000-0000-4000-8000-000000000711",
+  "mssp_customer_id": 7,
+  "keywords_added": 1,
+  "keywords_removed": 1,
+  "total": 2
+}
+```
 
 ## Errors
 

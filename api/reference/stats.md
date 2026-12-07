@@ -4,7 +4,7 @@
 
 Corpus counts and status.
 
-Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 4 December 2026 · [Report an error](https://threatcluster.io/corrections)
+Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 6 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
 [OpenAPI reference](https://threatcluster.io/api/public/v1/docs) · [API reference index](https://threatcluster.io/about/api-reference)
 
@@ -46,15 +46,15 @@ curl -H "X-API-Key: $TC_KEY" \
 
 ### Example response
 
-Real data as served on 4 December 2026, trimmed for length.
+Real data as served on 6 December 2026, trimmed for length.
 
 ```
 {
-  "total_clusters": 40489,
-  "total_articles": 431577,
-  "total_entities": 212703,
-  "clusters_24h": 511,
-  "articles_24h": 5046
+  "total_clusters": 41083,
+  "total_articles": 438577,
+  "total_entities": 215366,
+  "clusters_24h": 358,
+  "articles_24h": 4284
 }
 ```
 
@@ -90,6 +90,39 @@ curl -H "X-API-Key: $TC_KEY" \
 | entity_type | string | Echo of the entity_type parameter. |
 | days | integer | Days covered, 1 to 30, after plan limits. |
 | timeline | any | Shape TBD: dict of entity_value → daily counts |
+
+### Example response
+
+Real data as served on 6 December 2026, trimmed for length.
+
+```
+{
+  "entity_type": "malware",
+  "days": 7,
+  "timeline": {
+    "dates": [
+      "2026-11-30",
+      "2026-12-01"
+    ],
+    "entities": [
+      {
+        "name": "UltraMob",
+        "counts": [
+          11,
+          13
+        ]
+      },
+      {
+        "name": "Backdoor",
+        "counts": [
+          2,
+          3
+        ]
+      }
+    ]
+  }
+}
+```
 
 ## Errors
 

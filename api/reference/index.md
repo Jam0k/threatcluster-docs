@@ -4,7 +4,7 @@
 
 93 endpoints under /api/public/v1, grouped by what they return.
 
-Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 5 December 2026 · [Report an error](https://threatcluster.io/corrections)
+Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 6 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
 [Quick start](https://threatcluster.io/api#quick-start) · [Interactive view](https://threatcluster.io/api/public/v1/docs) · [openapi.json](https://threatcluster.io/api/public/v1/openapi.json)
 

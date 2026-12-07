@@ -4,7 +4,7 @@
 
 CVEs joined with EPSS, KEV and exploitation reporting.
 
-Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 4 December 2026 · [Report an error](https://threatcluster.io/corrections)
+Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 6 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
 [OpenAPI reference](https://threatcluster.io/api/public/v1/docs) · [API reference index](https://threatcluster.io/about/api-reference)
 
@@ -267,7 +267,7 @@ curl -H "X-API-Key: $TC_KEY" \
 
 ### Example response
 
-Real data as served on 4 December 2026, trimmed for length.
+Real data as served on 6 December 2026, trimmed for length.
 
 ```
 {
@@ -286,7 +286,7 @@ Real data as served on 4 December 2026, trimmed for length.
           "title": "A remote code execution (RCE) vulnerability in Palo Alto Networks PAN-OS® software on Panorama enables an authenticated administrator with network access to execute arbitrary code with root privileges.\n\n\n\nThe security risk posed by this issue is significantly minimized by rest...",
           "in_kev": false,
           "has_exploit": false,
-          "epss_percentile": 0.5235,
+          "epss_percentile": 0.5236,
           "published_date": "2026-11-11T20:17:03.780000"
         },
         {
@@ -294,7 +294,7 @@ Real data as served on 4 December 2026, trimmed for length.
           "title": "A buffer overflow vulnerability in Palo Alto Networks PAN-OS® software enables an unauthenticated attacker with network access to cause a denial of service (DoS) condition by sending specially crafted network traffic to or through a dataplane interface.\n\n\n\nCloud NGFW and Panor...",
           "in_kev": false,
           "has_exploit": false,
-          "epss_percentile": 0.4264,
+          "epss_percentile": 0.426,
           "published_date": "2026-11-11T20:17:03.140000"
         }
       ]
@@ -321,7 +321,7 @@ Real data as served on 4 December 2026, trimmed for length.
           "title": "A buffer overflow vulnerability in Palo Alto Networks PAN-OS software enables an unauthenticated attacker to disrupt service processing by causing a service process crash or memory corruption.\n\n\n\nPanorama and Prisma® Access are not affected by this vulnerability.",
           "in_kev": false,
           "has_exploit": false,
-          "epss_percentile": 0.4263,
+          "epss_percentile": 0.426,
           "published_date": "2026-11-11T20:17:01.890000"
         }
       ]
@@ -367,19 +367,19 @@ curl -H "X-API-Key: $TC_KEY" \
 
 ### Example response
 
-Real data as served on 4 December 2026, trimmed for length.
+Real data as served on 6 December 2026, trimmed for length.
 
 ```
 {
-  "total_cves": 114050,
+  "total_cves": 115089,
   "kev_count": 1814,
-  "with_exploits": 885,
-  "last_7_days": 5198,
+  "with_exploits": 1134,
+  "last_7_days": 5903,
   "severity_breakdown": {
-    "CRITICAL": 1129,
-    "HIGH": 5996,
-    "MEDIUM": 6614,
-    "LOW": 894,
+    "CRITICAL": 1087,
+    "HIGH": 5922,
+    "MEDIUM": 6683,
+    "LOW": 868,
     "NONE": 3
   }
 }
@@ -423,6 +423,90 @@ Starter and up. Read-only: returns a stored flow, or 404 with error `not_generat
 | confidence | string | Confidence of the generation, when stored |
 | model | string | Model that generated the flow, when stored |
 | generated_at | string | When the flow was generated, when stored |
+
+### Example response
+
+Real data as served on 6 December 2026, trimmed for length.
+
+```
+{
+  "cve_id": "CVE-2026-20127",
+  "flow": {
+    "nodes": [
+      {
+        "id": "n1",
+        "type": "initial_access",
+        "label": "Vulnerability in Cisco SD-WAN Controller",
+        "tactic": "TA0001",
+        "evidence": "Exploitable via crafted requests to the SD-WAN Controller, allowing unauthenticated remote access.",
+        "technique": "T1190",
+        "entity_ref": "cve: CVE-2026-20127"
+      },
+      {
+        "id": "n2",
+        "type": "initial_access",
+        "label": "Unauthenticated remote access to vManage",
+        "tactic": "TA0001",
+        "evidence": "Attackers send crafted requests to bypass authentication and log in as high-privileged user.",
+        "technique": "T1190",
+        "entity_ref": "cve: CVE-2026-20127"
+      }
+    ],
+    "edges": [
+      {
+        "to": "n2",
+        "from": "n1",
+        "label": "exploits"
+      },
+      {
+        "to": "n3",
+        "from": "n2",
+        "label": "accesses"
+      }
+    ],
+    "notes": "Attack chain based on technical details and indicators; assumes active exploitation and successful privilege escalation.",
+    "confidence": 0.9
+  },
+  "stix": {
+    "id": "bundle--5308c2f3-fdea-4ac4-80b1-7f488b903196",
+    "type": "bundle",
+    "objects": [
+      {
+        "id": "identity--a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+        "name": "ThreatCluster",
+        "type": "identity",
+        "created": "2026-09-28T06:33:29.000Z",
+        "modified": "2026-09-28T06:33:29.000Z",
+        "spec_version": "2.1",
+        "identity_class": "organization"
+      },
+      {
+        "id": "attack-flow--94c4f860-7cec-55fd-b4ba-285ca81fa334",
+        "name": "CVE-2026-20127",
+        "type": "attack-flow",
+        "scope": "incident",
+        "created": "2026-09-28T06:33:29.000Z",
+        "modified": "2026-09-28T06:33:29.000Z",
+        "extensions": {
+          "extension-definition--fb9c968a-a3ea-42f5-b3bf-fc9a9ebad18f": {
+            "extension_type": "new-sdo"
+          }
+        },
+        "start_refs": [
+          "attack-action--5147ccae-42bc-5cbd-ad9d-0494831a8643"
+        ],
+        "description": "Attack chain based on technical details and indicators; assumes active exploitation and successful privilege escalation.",
+        "spec_version": "2.1",
+        "created_by_ref": "identity--a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d"
+      }
+    ]
+  },
+  "source_cluster_id": "8ee7ff8d-a138-43ea-a409-44d67c1b3696",
+  "confidence": 0.9,
+  "model": "gpt-5-nano",
+  "generated_at": "2026-09-28T06:33:29.627467+00:00"
+}
+```
 
 ## GET · /vulnerabilities/{cve_id}/exploits
 
@@ -470,46 +554,45 @@ Rows come from our store (`source` db) or, failing that, a live PoC-in-GitHub lo
 
 ### Example response
 
-Real data as served on 4 December 2026, trimmed for length.
+Real data as served on 6 December 2026, trimmed for length.
 
 ```
 {
   "cve_id": "CVE-2024-3400",
   "exploits": [
     {
-      "id": "1425330168",
-      "cve_id": "CVE-2024-3400",
-      "name": "CVE-2024-3400-Vulnerability-Analysis",
-      "owner": "Onosetalease",
-      "full_name": "Onosetalease/CVE-2024-3400-Vulnerability-Analysis",
-      "html_url": "https://github.com/Onosetalease/CVE-2024-3400-Vulnerability-Analysis",
-      "description": "Cybersecurity assignment analysing CVE-2024-3400, its severity, patch, Cyber Kill Chain, and incident response.",
-      "stargazers_count": "0",
-      "vuln_description": "A command injection vulnerability in the GlobalProtect feature of Palo Alto Networks PAN-OS software for specific PAN-OS versions and distinct feature configurations may enable an unauthenticated attacker to execute arbitrary code with root privileges on the firewall.\n\nFixes f...",
-      "created_at": "2026-10-19 17:34:09",
-      "updated_at": "2026-10-19 17:50:12",
-      "pushed_at": "2026-10-19 17:50:08",
-      "inserted_at": "2026-10-20 04:37:39"
+      "html_url": "https://github.com/0x0d3ad/CVE-2024-3400",
+      "url": "https://github.com/0x0d3ad/CVE-2024-3400",
+      "source": "github",
+      "full_name": "0x0d3ad/CVE-2024-3400",
+      "name": "CVE-2024-3400",
+      "description": "CVE-2024-3400",
+      "stargazers_count": 26,
+      "stars": 26,
+      "created_at": "2024-04-13 23:00:31",
+      "published_at": "2024-04-13 23:00:31",
+      "updated_at": "2024-04-18 04:08:06",
+      "cve_id": "CVE-2024-3400"
     },
     {
-      "id": "1310714942",
-      "cve_id": "CVE-2024-3400",
-      "name": "cve-2024-3400-panos_rce_reproduction",
-      "owner": "razureink",
-      "full_name": "razureink/cve-2024-3400-panos_rce_reproduction",
-      "html_url": "https://github.com/razureink/cve-2024-3400-panos_rce_reproduction",
-      "description": "Reproduction of cve-2024-3400-panos_rce_reproduction",
-      "stargazers_count": "0",
-      "vuln_description": "A command injection vulnerability in the GlobalProtect feature of Palo Alto Networks PAN-OS software for specific PAN-OS versions and distinct feature configurations may enable an unauthenticated attacker to execute arbitrary code with root privileges on the firewall.\n\nFixes f...",
-      "created_at": "2026-07-24 15:36:40",
-      "updated_at": "2026-07-24 15:36:41",
-      "pushed_at": "2026-07-24 15:36:41",
-      "inserted_at": "2026-07-24 16:36:59"
+      "html_url": "https://github.com/h4x0r-dz/CVE-2024-3400",
+      "url": "https://github.com/h4x0r-dz/CVE-2024-3400",
+      "source": "github",
+      "full_name": "h4x0r-dz/CVE-2024-3400",
+      "name": "CVE-2024-3400",
+      "description": "CVE-2024-3400 Palo Alto OS Command Injection",
+      "stargazers_count": 14,
+      "stars": 14,
+      "created_at": "2024-04-16 23:18:08",
+      "published_at": "2024-04-16 23:18:08",
+      "updated_at": "2024-04-17 03:34:21",
+      "cve_id": "CVE-2024-3400"
     }
   ],
-  "exploit_count": 42,
+  "exploit_count": 20,
   "cached": true,
-  "source": "live"
+  "source": "db",
+  "updated_at": "2026-12-05T05:04:28.773589"
 }
 ```
 

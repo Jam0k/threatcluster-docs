@@ -4,7 +4,7 @@
 
 Send your asset list and keep two alert rules for the products on it. Starter and up.
 
-Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 1 December 2026 · [Report an error](https://threatcluster.io/corrections)
+Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 6 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
 [OpenAPI reference](https://threatcluster.io/api/public/v1/docs) · [API reference index](https://threatcluster.io/about/api-reference)
 
@@ -60,6 +60,53 @@ Up to 1,000 assets, sorted by name.
 | assets[].snapshot_at | string | ISO-8601, when the snapshot was stored |
 | mssp_customer_id | integer or null | Managed customer the call acted for; null for your own workspace |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "assets": [
+    {
+      "asset_ref": "api:vpn-gw-01",
+      "name": "vpn-gw-01",
+      "device_type": "network",
+      "role": "vpn_gateway",
+      "internet_facing": true,
+      "criticality": "high",
+      "os": {
+        "name": "PAN-OS",
+        "version": "10.2.9",
+        "cpe": null,
+        "entity_type": "platform",
+        "entity_value": "PAN-OS",
+        "confidence": "exact"
+      },
+      "hardware": {
+        "vendor": "Example Vendor",
+        "model": "EX-3200"
+      },
+      "software": [
+        {
+          "vendor": "Example Vendor",
+          "product": "GlobalProtect",
+          "version": "6.2.1",
+          "cpe": null,
+          "purl": null,
+          "entity_type": "platform",
+          "entity_value": "GlobalProtect",
+          "confidence": "exact"
+        }
+      ],
+      "source": "agent",
+      "source_product": "Example RMM",
+      "snapshot_at": "2026-12-05T10:00:00+00:00"
+    }
+  ],
+  "mssp_customer_id": null
+}
+```
+
 ## PUT · /assets
 
 Submit an asset snapshot (replaces the previous one)
@@ -110,6 +157,44 @@ Replaces the scope's previous snapshot.
 | rules | array | The asset alert rules that exist now: kind, uuid, products |
 | mssp_customer_id | integer or null | Managed customer the call acted for; null for your own workspace |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "assets": 1,
+  "entities": {
+    "resolved": 2,
+    "exact": 2,
+    "probable": 0,
+    "added": 2,
+    "kept": 0,
+    "removed": 0
+  },
+  "unmatched": [
+    "Example Internal Tool 3.1"
+  ],
+  "feed": {
+    "uuid": "00000000-0000-4000-8000-000000000301",
+    "entity_count": 2
+  },
+  "rules": [
+    {
+      "kind": "cves",
+      "uuid": "00000000-0000-4000-8000-000000000302",
+      "products": 2
+    },
+    {
+      "kind": "stories",
+      "uuid": "00000000-0000-4000-8000-000000000303",
+      "products": 2
+    }
+  ],
+  "mssp_customer_id": null
+}
+```
+
 ## DELETE · /assets
 
 Clear a scope's imported assets
@@ -140,6 +225,20 @@ curl -H "X-API-Key: $TC_KEY" -X DELETE \
 | keywords_removed | integer | Imported names removed |
 | assets_removed | integer | Assets removed |
 | rules_removed | integer | Asset alert rules removed |
+
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "ok": true,
+  "mssp_customer_id": null,
+  "keywords_removed": 2,
+  "assets_removed": 1,
+  "rules_removed": 2
+}
+```
 
 ## Errors
 

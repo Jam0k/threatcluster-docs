@@ -89,14 +89,13 @@ In the web platform
 | Full analyst platform (attack flows, threat graph, D3FEND, CWE, exploit tracking, link enrichment, X intelligence, Explore over 30 days) | — | ✓ | ✓ | ✓ |
 | Dark web |  |  |  |  |
 | Ransomware leak-site tracking (victims, groups, sectors, countries) | API: last 7 days, 10 rows | ✓ | ✓ | ✓ |
-| Company / domain monitoring | — | — | ✓ | ✓ |
-| Ransomware watch alerts (domains or company names; in-app, email, webhook) | — | 10 watched | 100 watched | 250 per customer |
+| Ransomware watch alerts (domains or company names; in-app, email, webhook) | — | — | 100 watched | 250 per customer |
 | Feeds & alerts |  |  |  |  |
 | Alerting keywords (push to digest, webhooks, alerts) | 5 | Unlimited | Unlimited | Unlimited |
 | Saved feeds (named views, RSS exports) | — | 5 | 25 | 100 |
 | Entities per saved feed | — | 75 | 100 | 100 |
 | Org-shared saved feeds | — | — | — | ✓ |
-| AI-assisted feed creation | — | — | — | ✓ |
+| AI-assisted feed creation | — | ✓ | ✓ | ✓ |
 | Alert rules | — | 5 (up to 50 conditions each) | 25 (up to 50 conditions each) | 50 (50 conditions each) |
 | Alert on a whole feed (one rule tracks every entity in the feed, no condition cap) | — | ✓ | ✓ | ✓ |
 | Org-shared alert rules | — | — | — | ✓ |

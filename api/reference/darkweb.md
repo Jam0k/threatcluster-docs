@@ -4,7 +4,7 @@
 
 Ransomware leak-site listings, groups and victim records from our own collection. A listing is a claim by the group, not a confirmed breach.
 
-Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 4 December 2026 · [Report an error](https://threatcluster.io/corrections)
+Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 6 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
 [OpenAPI reference](https://threatcluster.io/api/public/v1/docs) · [API reference index](https://threatcluster.io/about/api-reference)
 
@@ -60,6 +60,32 @@ curl -H "X-API-Key: $TC_KEY" \
 | hits.victims | array | Listings whose victim name, website, description or post URL contains a keyword, newest first; held to your plan's lookback. |
 | hits.groups | array | Groups whose name contains a keyword, with listing counts, most listings first. |
 | total | integer | Sum across all buckets |
+
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "keywords": [
+    "acme"
+  ],
+  "hits": {
+    "victims": [
+      {
+        "id": "0000000000000001",
+        "victim_name": "Acme Holdings",
+        "group_name": "qilin",
+        "country": "US",
+        "sector": "Manufacturing",
+        "discovered": "2026-11-28T14:02:11+00:00"
+      }
+    ],
+    "groups": []
+  },
+  "total": 1
+}
+```
 
 ## GET · /darkweb/stats
 
@@ -149,14 +175,14 @@ curl -H "X-API-Key: $TC_KEY" \
 
 ### Example response
 
-Real data as served on 4 December 2026, trimmed for length.
+Real data as served on 6 December 2026, trimmed for length.
 
 ```
 {
   "victims_weekly": [
     {
       "week": "2025-12-01",
-      "count": 83
+      "count": 1
     },
     {
       "week": "2025-12-08",
@@ -166,11 +192,11 @@ Real data as served on 4 December 2026, trimmed for length.
   "top_industries": [
     {
       "industry": "Manufacturing",
-      "count": 520
+      "count": 517
     },
     {
       "industry": "Professional Services",
-      "count": 411
+      "count": 418
     }
   ],
   "group_heatmap": {
@@ -192,7 +218,7 @@ Real data as served on 4 December 2026, trimmed for length.
         30
       ],
       "qilin": [
-        3,
+        0,
         31
       ],
       "incransom": [
@@ -208,7 +234,7 @@ Real data as served on 4 December 2026, trimmed for length.
         1
       ],
       "safepay": [
-        1,
+        0,
         9
       ],
       "booba project": [
@@ -216,16 +242,16 @@ Real data as served on 4 December 2026, trimmed for length.
         2
       ],
       "rhysida": [
-        1,
+        0,
         2
       ],
       "settra": [
         0,
         6
       ],
-      "play": [
+      "everest": [
         0,
-        3
+        0
       ],
       "vortex": [
         0,
@@ -350,6 +376,56 @@ curl -H "X-API-Key: $TC_KEY" \
 | victims[].post_url | string or null | Onion URL of the original leak post |
 | count | integer | Items returned in this response (not total) |
 
+### Example response
+
+Real data as served on 6 December 2026, trimmed for length.
+
+```
+{
+  "victims": [
+    {
+      "id": "0000000000000001",
+      "group": "obsoft",
+      "name": "Example Company 1",
+      "discovered": "2026-12-06 15:22:23.160199+00:00",
+      "country": "US",
+      "sector": "Not Found",
+      "description": "Description withheld in documentation examples.",
+      "first_party": false,
+      "delisted": false,
+      "fp_has_note": false,
+      "fp_cats": 0
+    },
+    {
+      "id": "0000000000000002",
+      "group": "spirals",
+      "name": "Example Company 2",
+      "discovered": "2026-12-06 15:03:44.130200+00:00",
+      "country": "JP",
+      "sector": "Technology",
+      "website": "https://example.com/victim-2",
+      "victim_tld": "jp",
+      "is_sea_hit": false,
+      "domains": [
+        "example2.com"
+      ],
+      "group_tags": [],
+      "publication_at": "2026-12-11",
+      "page_language": "en",
+      "extracted_at": "2026-12-06 15:55:16.012522+00:00",
+      "countries": [
+        "Japan"
+      ],
+      "first_party": false,
+      "delisted": false,
+      "fp_has_note": false,
+      "fp_cats": 0
+    }
+  ],
+  "count": 2
+}
+```
+
 ## GET · /darkweb/ransomware/group/{group_name}
 
 Ransomware group detail
@@ -405,7 +481,7 @@ curl -H "X-API-Key: $TC_KEY" \
 
 ### Example response
 
-Real data as served on 4 December 2026, trimmed for length.
+Real data as served on 6 December 2026, trimmed for length.
 
 ```
 {
@@ -473,16 +549,16 @@ Real data as served on 4 December 2026, trimmed for length.
     {
       "url": "http://rhysidafc6lm7qa2mkiukbezh7zuth3i4wof4mh2audkymscjm6yegad.onion",
       "alive": true,
-      "last_alive_at": "2026-12-04T16:14:35.904813+00:00",
-      "last_checked_at": "2026-12-04T16:14:35.904813+00:00",
+      "last_alive_at": "2026-12-06T16:16:10.8952+00:00",
+      "last_checked_at": "2026-12-06T16:16:10.8952+00:00",
       "consecutive_failures": 0,
       "text_bytes": 1499
     },
     {
       "url": "http://rhysidafohrhyy2aszi7bm32tnjat5xri65fopcxkdfxhi4tidsg7cad.onion",
       "alive": true,
-      "last_alive_at": "2026-12-04T16:14:35.904813+00:00",
-      "last_checked_at": "2026-12-04T16:14:35.904813+00:00",
+      "last_alive_at": "2026-12-06T16:16:10.8952+00:00",
+      "last_checked_at": "2026-12-06T16:16:10.8952+00:00",
       "consecutive_failures": 0,
       "text_bytes": 1499
     }
@@ -493,9 +569,9 @@ Real data as served on 4 December 2026, trimmed for length.
   "first_party_only": [],
   "first_party_count": 0,
   "crawl": {
-    "last_attempt_at": "2026-12-04 16:14:35.904813+00:00",
+    "last_attempt_at": "2026-12-06 16:16:10.895200+00:00",
     "last_attempt_ok": true,
-    "last_success_at": "2026-12-04 16:14:35.904813+00:00"
+    "last_success_at": "2026-12-06 16:16:10.895200+00:00"
   },
   "total_victims": 266,
   "recent_30d": 31,
@@ -611,6 +687,139 @@ curl -H "X-API-Key: $TC_KEY" \
 | timeline[].upcoming | boolean | True for a deadline (countdown_deadline, publication_date) still in the future at response time. |
 | last_scraped_at | string or null | ISO 8601 UTC: the latest time ThreatCluster fetched the leak post (successful or not). |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "id": "0000000000000001",
+  "victim_name": "Example Company 1",
+  "group_name": "qilin",
+  "discovered": "2026-11-28 14:02:11+00:00",
+  "country": "US",
+  "sector": "Manufacturing",
+  "description": "Example Company 1 is a manufacturer of industrial parts. Data will be published if contact is not made.",
+  "website": "example.com",
+  "post_url": "http://exampleonionaddress.onion/blog/0000000000000001",
+  "screenshot_url": "https://threatcluster.lon1.digitaloceanspaces.com/darkweb-victim-shots/0000000000000001.png",
+  "scraped_at": "2026-11-28 15:10:00+00:00",
+  "extracted_at": "2026-11-28 15:11:30+00:00",
+  "scrape_ok": true,
+  "legal_name": "Example Company 1 Inc.",
+  "legal_form": "Inc",
+  "headquarters": {
+    "city": "Springfield",
+    "region": "IL",
+    "country": "US",
+    "address_raw": "Springfield, IL"
+  },
+  "revenue": {
+    "value": 45,
+    "currency": "USD",
+    "scale": "million",
+    "raw": "$45M"
+  },
+  "employee_count": 220,
+  "founded_year": 1987,
+  "victim_description": "Industrial parts manufacturer listed by the group with a claimed data set and a publication countdown.",
+  "domains": [
+    "example.com"
+  ],
+  "platforms": [
+    "SAP"
+  ],
+  "data_size": {
+    "value": 120,
+    "unit": "GB",
+    "raw": "120 GB"
+  },
+  "data_size_bytes": 128849018880,
+  "file_count": 54000,
+  "data_categories": [
+    "Financial data",
+    "HR data"
+  ],
+  "group_tags": [
+    "countdown"
+  ],
+  "publication_status": "countdown",
+  "victim_status_raw": "Publication in 6 days",
+  "countdown": {
+    "days": 6,
+    "hours": 4,
+    "raw": "6d 4h"
+  },
+  "countdown_ends_at": "2026-12-04 18:00:00+00:00",
+  "posted_at": "2026-11-28",
+  "publication_at": "2026-12-04",
+  "sample_files": [
+    {
+      "name": "invoice_sample.pdf"
+    }
+  ],
+  "file_types": {
+    "pdf": 12,
+    "xlsx": 4
+  },
+  "page_language": "en",
+  "victim_tld": "com",
+  "is_sea_hit": false,
+  "image_count": 1,
+  "image_bytes": 84211,
+  "images": [
+    {
+      "url": "https://threatcluster.lon1.digitaloceanspaces.com/darkweb-images/0000000000000001/0.jpg",
+      "hash": "00000000000000000000000000000000",
+      "bytes": 84211,
+      "mime": "image/jpeg",
+      "source": "http://exampleonionaddress.onion/img/0000000000000001/1.jpg",
+      "caption": "Folder listing of the claimed data set, personal details redacted",
+      "blurred": true
+    }
+  ],
+  "site_screenshot_url": "https://threatcluster.lon1.digitaloceanspaces.com/darkweb-victim-shots/0000000000000001-full.png",
+  "site_screenshot_at": "2026-11-28 15:12:00+00:00",
+  "entities": {
+    "company": [
+      {
+        "value": "Example Company 1",
+        "confidence": 0.95
+      }
+    ],
+    "country": [
+      {
+        "value": "United States",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "at": "2026-11-28T14:02:11+00:00",
+      "event_type": "first_recorded",
+      "precision": "time",
+      "title": "Listing first recorded",
+      "detail": "",
+      "source": "leak-site monitoring",
+      "upcoming": false
+    }
+  ],
+  "last_scraped_at": "2026-12-05T06:00:00+00:00",
+  "first_party": true,
+  "delisted": false,
+  "related_group_victims": [
+    {
+      "id": "0000000000000002",
+      "victim_name": "Example Company 2",
+      "discovered": "2026-11-27 09:15:00+00:00",
+      "country": "DE",
+      "sector": "Healthcare"
+    }
+  ]
+}
+```
+
 ## GET · /darkweb/ransomware/victims/export
 
 Bulk export of ransomware victims (CSV or JSONL)
@@ -665,6 +874,45 @@ Growth and Business only. Streams a file, oldest first: format=csv (default, tex
 | data_size | string or null | Data volume the group claims |
 | url | string | ThreatCluster page for the listing |
 
+### Example response
+
+Real data as served on 6 December 2026, trimmed for length.
+
+```
+[
+  {
+    "id": "0000000000000001",
+    "name": "Example Company 1",
+    "group": "bianlian",
+    "discovered": "2024-01-01T09:46:25.808356+00:00",
+    "ingested_at": "2026-01-19T14:49:41.510545+00:00",
+    "country": "US",
+    "sector": "Transportation/Logistics",
+    "website": "https://example.com/victim-1",
+    "domains": [],
+    "victim_tld": null,
+    "publication_status": null,
+    "data_size": null,
+    "url": "https://example.com/victim-1"
+  },
+  {
+    "id": "0000000000000002",
+    "name": "Example Company 2",
+    "group": "rhysida",
+    "discovered": "2024-01-01T13:06:21.368593+00:00",
+    "ingested_at": "2026-01-19T14:49:41.510545+00:00",
+    "country": "GB",
+    "sector": "Education",
+    "website": "https://example.com/victim-2",
+    "domains": [],
+    "victim_tld": null,
+    "publication_status": null,
+    "data_size": null,
+    "url": "https://example.com/victim-2"
+  }
+]
+```
+
 ## GET · /darkweb/ransomware/victims/facets
 
 Victim filter facets (countries, sectors, groups)
@@ -701,6 +949,45 @@ curl -H "X-API-Key: $TC_KEY" \
 | groups | array | Ransomware groups with listings in the window, most frequent first. |
 | groups[].value | string | The country, sector or group as stored on the listings. |
 | groups[].count | integer | Listings with this value in the window. |
+
+### Example response
+
+Real data as served on 6 December 2026, trimmed for length.
+
+```
+{
+  "countries": [
+    {
+      "value": "US",
+      "count": 681
+    },
+    {
+      "value": "GB",
+      "count": 103
+    }
+  ],
+  "sectors": [
+    {
+      "value": "Not Found",
+      "count": 341
+    },
+    {
+      "value": "Manufacturing",
+      "count": 197
+    }
+  ],
+  "groups": [
+    {
+      "value": "n0n",
+      "count": 377
+    },
+    {
+      "value": "thegentlemen",
+      "count": 129
+    }
+  ]
+}
+```
 
 ## GET · /entities/company/{name}/darkweb-profile
 
@@ -757,11 +1044,101 @@ Leak-site rows are claims posted by ransomware groups, not confirmed breaches. O
 | timeline | array | Merged events, oldest first (newest 40): date, event, detail, source, source_url, kind |
 | tier | string | "free" on a free key; left out otherwise |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "name": "Example Company 1",
+  "normalised": "example company 1",
+  "authed": true,
+  "hero": {
+    "multi_claim_actors": [],
+    "multi_claim": false,
+    "total_articles": 1,
+    "total_clusters": 1,
+    "total_leak_sights": 1,
+    "first_seen": "2026-11-28T14:02:11+00:00",
+    "last_seen": "2026-12-02T08:00:00+00:00"
+  },
+  "leak_sites": [
+    {
+      "actor": "qilin",
+      "category": "ransomware_leak",
+      "published_at": "2026-11-28T14:02:11+00:00",
+      "first_seen_at": "2026-11-28T14:02:11+00:00",
+      "country": "US",
+      "industry": "Manufacturing",
+      "victim_id": "0000000000000001",
+      "victim_domain": "example.com",
+      "description": "Example Company 1 is a manufacturer of industrial parts. Data will be published if contact is not made.",
+      "screenshot_url": "https://threatcluster.lon1.digitaloceanspaces.com/darkweb-victim-shots/0000000000000001.png"
+    }
+  ],
+  "news_clusters": [
+    {
+      "cluster_id": "00000000-0000-4000-8000-000000000002",
+      "ai_title": "Example Company 1 confirms ransomware attack on production systems",
+      "article_count": 3,
+      "threat_score": 64,
+      "date_range_latest": "2026-12-02T08:00:00+00:00",
+      "og_image_url": "https://example.com/images/incident.jpg",
+      "mentions": 3
+    }
+  ],
+  "articles": [
+    {
+      "uuid": "00000000-0000-4000-8000-000000000003",
+      "title": "Example Company 1 discloses cyber incident",
+      "source": "Example Source",
+      "url": "https://example.com/news/example-company-1-incident",
+      "pub_date": "2026-12-01T12:00:00+00:00",
+      "og_image_url": "https://example.com/images/incident.jpg"
+    }
+  ],
+  "related": {
+    "actors": [
+      {
+        "value": "Qilin",
+        "count": 2
+      }
+    ],
+    "malware": [],
+    "cves": [],
+    "industries": [
+      {
+        "value": "Manufacturing",
+        "count": 1
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "date": "2026-11-28T14:02:11+00:00",
+      "event": "Leak-site listing by qilin",
+      "detail": "Example Company 1 is a manufacturer of industrial parts. Data will be published if contact is not made.",
+      "source": null,
+      "source_url": null,
+      "kind": "leak_site"
+    },
+    {
+      "date": "2026-12-02T08:00:00+00:00",
+      "event": "News cluster: Example Company 1 confirms ransomware attack on production systems",
+      "detail": "3 sources",
+      "source": "ThreatCluster",
+      "source_url": "/cluster/example-company-1-confirms-ransomware-attack-on-production-systems-00000002",
+      "kind": "cluster_active"
+    }
+  ]
+}
+```
+
 ## Ransomware watch alerts
 
 Watch domains and company names in [Settings, Ransomware monitoring](https://threatcluster.io/settings/ransomware). New leak-site listings are checked every 15 minutes, and a match alerts once per watch and listing.
 
-Delivery is an in-app alert, an email, a webhook call or any mix. Starter watches 10, Growth 100 and Business 250 per workspace (your own and each managed customer).
+Delivery is an in-app alert, an email, a webhook call or any mix. Watches are on Growth (100) and Business (250 per workspace: your own and each managed customer).
 
 ### How names match
 

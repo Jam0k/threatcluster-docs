@@ -4,7 +4,7 @@
 
 Alert rules for stories, CVEs and leak-site listings, and the webhooks they deliver to. Starter and up.
 
-Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 4 December 2026 · [Report an error](https://threatcluster.io/corrections)
+Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 6 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
 [OpenAPI reference](https://threatcluster.io/api/public/v1/docs) · [API reference index](https://threatcluster.io/about/api-reference)
 
@@ -115,6 +115,69 @@ Same fields as GET /rules/{rule_uuid}.
 
 Needs the alert_rules feature (Starter or above) and counts toward the plan's rule limit (403 otherwise).
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "rule": {
+    "uuid": "00000000-0000-4000-8000-000000000101",
+    "name": "Example Vendor: KEV or Qilin",
+    "source": "stories",
+    "rule": {
+      "source": "stories",
+      "match": {
+        "mode": "all",
+        "items": [
+          {
+            "field": "company",
+            "op": "is",
+            "value": [
+              "Example Vendor"
+            ]
+          },
+          {
+            "mode": "any",
+            "items": [
+              {
+                "field": "cve",
+                "op": "that is",
+                "value": "on KEV"
+              },
+              {
+                "field": "ransomware",
+                "op": "is",
+                "value": [
+                  "Qilin"
+                ]
+              }
+            ]
+          },
+          {
+            "field": "score",
+            "op": "at least",
+            "value": 50
+          }
+        ]
+      }
+    },
+    "is_active": true,
+    "notify_inapp": true,
+    "notify_webhook": true,
+    "notify_email": false,
+    "notify_email_address": null,
+    "webhook_id": 41,
+    "mssp_customer_id": null,
+    "source_feed_id": null,
+    "managed_by": null,
+    "created_at": "2026-12-05T10:00:00+00:00",
+    "updated_at": "2026-12-05T10:00:00+00:00",
+    "description": "company or vendor is Example Vendor and (mentions a CVE that is on KEV or ransomware group is Qilin) and threat score at least 50"
+  }
+}
+```
+
 ## GET · /rules
 
 List your rules
@@ -161,6 +224,104 @@ Business keys can pass `mssp_customer_id` for one managed customer's rules; ther
 | rules[].description | string | The rule in plain English; empty string if it cannot be described |
 | count | integer | Number of rules returned |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "rules": [
+    {
+      "uuid": "00000000-0000-4000-8000-000000000101",
+      "name": "Example Vendor: KEV or Qilin",
+      "source": "stories",
+      "rule": {
+        "source": "stories",
+        "match": {
+          "mode": "all",
+          "items": [
+            {
+              "field": "company",
+              "op": "is",
+              "value": [
+                "Example Vendor"
+              ]
+            },
+            {
+              "mode": "any",
+              "items": [
+                {
+                  "field": "cve",
+                  "op": "that is",
+                  "value": "on KEV"
+                },
+                {
+                  "field": "ransomware",
+                  "op": "is",
+                  "value": [
+                    "Qilin"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "score",
+              "op": "at least",
+              "value": 50
+            }
+          ]
+        }
+      },
+      "is_active": true,
+      "notify_inapp": true,
+      "notify_webhook": true,
+      "notify_email": false,
+      "notify_email_address": null,
+      "webhook_id": 41,
+      "mssp_customer_id": null,
+      "source_feed_id": null,
+      "managed_by": null,
+      "created_at": "2026-12-05T10:00:00+00:00",
+      "updated_at": "2026-12-05T10:00:00+00:00",
+      "description": "company or vendor is Example Vendor and (mentions a CVE that is on KEV or ransomware group is Qilin) and threat score at least 50"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000102",
+      "name": "Our domain on leak sites",
+      "source": "darkweb",
+      "rule": {
+        "source": "darkweb",
+        "match": {
+          "mode": "any",
+          "items": [
+            {
+              "field": "domain",
+              "op": "ends with",
+              "value": [
+                "example.com"
+              ]
+            }
+          ]
+        }
+      },
+      "is_active": true,
+      "notify_inapp": true,
+      "notify_webhook": false,
+      "notify_email": false,
+      "notify_email_address": null,
+      "webhook_id": null,
+      "mssp_customer_id": null,
+      "source_feed_id": null,
+      "managed_by": null,
+      "created_at": "2026-12-01T09:00:00+00:00",
+      "updated_at": "2026-12-01T09:00:00+00:00",
+      "description": "victim domain ends with example.com"
+    }
+  ],
+  "count": 2
+}
+```
+
 ## POST · /webhooks
 
 Create a webhook (HTTPS, port 443, public host)
@@ -204,6 +365,26 @@ Status 201. The created row has fewer columns than GET: no `last_triggered_at` o
 | webhook.has_secret | boolean | Whether a signing secret is set; the secret itself is never returned |
 | webhook.scope | string | mssp_customer when tied to a managed customer, otherwise personal |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "webhook": {
+    "id": 42,
+    "name": "SIEM intake",
+    "webhook_url": "https://siem.example.com/ingest/threatcluster",
+    "webhook_type": "json",
+    "is_active": true,
+    "mssp_customer_id": null,
+    "created_at": "2026-12-05T10:00:00+00:00",
+    "has_secret": false,
+    "scope": "personal"
+  }
+}
+```
+
 ## GET · /webhooks
 
 List your webhooks
@@ -245,6 +426,45 @@ Business keys can pass `mssp_customer_id` to list one managed customer's webhook
 | webhooks[].scope | string | mssp_customer when tied to a managed customer, otherwise personal |
 | count | integer | Number of webhooks returned |
 | mssp_customer_id | integer or null | The managed customer listed, or null |
+
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "webhooks": [
+    {
+      "id": 41,
+      "name": "SOC Slack",
+      "webhook_url": "https://hooks.example.com/services/T000/B000/XXXXXXXX",
+      "webhook_type": "slack",
+      "is_active": true,
+      "mssp_customer_id": null,
+      "created_at": "2026-12-01T09:00:00+00:00",
+      "last_triggered_at": "2026-12-05T08:12:00+00:00",
+      "failure_count": 0,
+      "has_secret": false,
+      "scope": "personal"
+    },
+    {
+      "id": 42,
+      "name": "SIEM intake",
+      "webhook_url": "https://siem.example.com/ingest/threatcluster",
+      "webhook_type": "json",
+      "is_active": true,
+      "mssp_customer_id": null,
+      "created_at": "2026-12-05T10:00:00+00:00",
+      "last_triggered_at": null,
+      "failure_count": 0,
+      "has_secret": true,
+      "scope": "personal"
+    }
+  ],
+  "count": 2,
+  "mssp_customer_id": null
+}
+```
 
 ## GET · /rules/{rule_uuid}
 
@@ -289,6 +509,69 @@ curl -H "X-API-Key: $TC_KEY" \
 | rule.updated_at | string or null | When the rule was last changed (ISO 8601) |
 | rule.description | string | The rule in plain English; empty string if it cannot be described |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "rule": {
+    "uuid": "00000000-0000-4000-8000-000000000101",
+    "name": "Example Vendor: KEV or Qilin",
+    "source": "stories",
+    "rule": {
+      "source": "stories",
+      "match": {
+        "mode": "all",
+        "items": [
+          {
+            "field": "company",
+            "op": "is",
+            "value": [
+              "Example Vendor"
+            ]
+          },
+          {
+            "mode": "any",
+            "items": [
+              {
+                "field": "cve",
+                "op": "that is",
+                "value": "on KEV"
+              },
+              {
+                "field": "ransomware",
+                "op": "is",
+                "value": [
+                  "Qilin"
+                ]
+              }
+            ]
+          },
+          {
+            "field": "score",
+            "op": "at least",
+            "value": 50
+          }
+        ]
+      }
+    },
+    "is_active": true,
+    "notify_inapp": true,
+    "notify_webhook": true,
+    "notify_email": false,
+    "notify_email_address": null,
+    "webhook_id": 41,
+    "mssp_customer_id": null,
+    "source_feed_id": null,
+    "managed_by": null,
+    "created_at": "2026-12-05T10:00:00+00:00",
+    "updated_at": "2026-12-05T10:00:00+00:00",
+    "description": "company or vendor is Example Vendor and (mentions a CVE that is on KEV or ransomware group is Qilin) and threat score at least 50"
+  }
+}
+```
+
 ## PATCH · /rules/{rule_uuid}
 
 Update a rule
@@ -317,6 +600,70 @@ Same fields as GET /rules/{rule_uuid}.
 
 Adds `updated` (boolean, always true) alongside `rule`.
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "rule": {
+    "uuid": "00000000-0000-4000-8000-000000000101",
+    "name": "Example Vendor: KEV or Qilin",
+    "source": "stories",
+    "rule": {
+      "source": "stories",
+      "match": {
+        "mode": "all",
+        "items": [
+          {
+            "field": "company",
+            "op": "is",
+            "value": [
+              "Example Vendor"
+            ]
+          },
+          {
+            "mode": "any",
+            "items": [
+              {
+                "field": "cve",
+                "op": "that is",
+                "value": "on KEV"
+              },
+              {
+                "field": "ransomware",
+                "op": "is",
+                "value": [
+                  "Qilin"
+                ]
+              }
+            ]
+          },
+          {
+            "field": "score",
+            "op": "at least",
+            "value": 50
+          }
+        ]
+      }
+    },
+    "is_active": false,
+    "notify_inapp": true,
+    "notify_webhook": true,
+    "notify_email": false,
+    "notify_email_address": null,
+    "webhook_id": 41,
+    "mssp_customer_id": null,
+    "source_feed_id": null,
+    "managed_by": null,
+    "created_at": "2026-12-05T10:00:00+00:00",
+    "updated_at": "2026-12-05T10:05:00+00:00",
+    "description": "company or vendor is Example Vendor and (mentions a CVE that is on KEV or ransomware group is Qilin) and threat score at least 50"
+  },
+  "updated": true
+}
+```
+
 ## DELETE · /rules/{rule_uuid}
 
 Delete a rule
@@ -344,6 +691,17 @@ curl -H "X-API-Key: $TC_KEY" -X DELETE \
 | --- | --- | --- |
 | rule_uuid | string | The deleted rule's id, as given in the path |
 | deleted | boolean | Always true |
+
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "rule_uuid": "00000000-0000-4000-8000-000000000101",
+  "deleted": true
+}
+```
 
 ## GET · /rules/fields
 
@@ -375,6 +733,90 @@ curl -H "X-API-Key: $TC_KEY" \
 | fields.<source>[].max | number | Highest value; only on number fields |
 | max_conditions | integer | Most conditions a rule may hold (50) |
 | max_depth | integer | Deepest group nesting allowed (3) |
+
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "sources": [
+    "stories",
+    "cves",
+    "darkweb"
+  ],
+  "fields": {
+    "stories": [
+      {
+        "key": "company",
+        "label": "Company or vendor",
+        "kind": "entity",
+        "ops": [
+          "is",
+          "is not",
+          "contains"
+        ]
+      },
+      {
+        "key": "product",
+        "label": "Product or platform",
+        "kind": "entity",
+        "ops": [
+          "is",
+          "is not",
+          "contains"
+        ]
+      }
+    ],
+    "cves": [
+      {
+        "key": "vendor",
+        "label": "Vendor",
+        "kind": "entity",
+        "ops": [
+          "is",
+          "is not",
+          "contains"
+        ]
+      },
+      {
+        "key": "product",
+        "label": "Product",
+        "kind": "entity",
+        "ops": [
+          "is",
+          "is not",
+          "contains"
+        ]
+      }
+    ],
+    "darkweb": [
+      {
+        "key": "group",
+        "label": "Ransomware group",
+        "kind": "entity",
+        "ops": [
+          "is",
+          "is not",
+          "contains"
+        ]
+      },
+      {
+        "key": "country",
+        "label": "Victim country",
+        "kind": "entity",
+        "ops": [
+          "is",
+          "is not",
+          "contains"
+        ]
+      }
+    ]
+  },
+  "max_conditions": 50,
+  "max_depth": 3
+}
+```
 
 ## POST · /rules/preview
 
@@ -492,6 +934,29 @@ Returns the webhook as re-read after the change, with the same fields as an item
 | webhook.scope | string | mssp_customer when tied to a managed customer, otherwise personal |
 | updated | boolean | Always true |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "webhook": {
+    "id": 41,
+    "name": "SOC Slack",
+    "webhook_url": "https://hooks.example.com/services/T000/B000/XXXXXXXX",
+    "webhook_type": "slack",
+    "is_active": false,
+    "mssp_customer_id": null,
+    "created_at": "2026-12-01T09:00:00+00:00",
+    "last_triggered_at": "2026-12-05T08:12:00+00:00",
+    "failure_count": 0,
+    "has_secret": false,
+    "scope": "personal"
+  },
+  "updated": true
+}
+```
+
 ## DELETE · /webhooks/{webhook_id}
 
 Delete a webhook
@@ -520,6 +985,17 @@ curl -H "X-API-Key: $TC_KEY" -X DELETE \
 | --- | --- | --- |
 | webhook_id | integer | The deleted webhook's id |
 | deleted | boolean | Always true |
+
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "webhook_id": 41,
+  "deleted": true
+}
+```
 
 ## POST · /webhooks/{webhook_id}/test
 
@@ -554,6 +1030,19 @@ Sends a fixed test payload (`event`: test) to the webhook. When the request coul
 | status_code | integer | HTTP status the receiver returned |
 | upstream_response | string | First 300 characters of the receiver's response body |
 | error | string | Only on failure to send: blocked_by_policy (URL refused by the outbound-request guard) or the exception class name, e.g. a timeout |
+
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "webhook_id": 41,
+  "success": true,
+  "status_code": 200,
+  "upstream_response": "ok"
+}
+```
 
 ## Older endpoints
 
@@ -615,6 +1104,70 @@ Same fields as GET /alert-rules/{rule_uuid}.
 
 Adds `success` (boolean, always true). Needs Starter or above and counts toward the plan's rule limit.
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "success": true,
+  "rule": {
+    "uuid": "00000000-0000-4000-8000-000000000201",
+    "name": "Example Vendor news",
+    "source": "stories",
+    "rule": {
+      "source": "stories",
+      "match": {
+        "mode": "any",
+        "items": [
+          {
+            "field": "company",
+            "op": "is",
+            "value": [
+              "Example Vendor"
+            ]
+          },
+          {
+            "field": "ransomware",
+            "op": "is",
+            "value": [
+              "Qilin"
+            ]
+          }
+        ]
+      }
+    },
+    "is_active": true,
+    "notify_inapp": true,
+    "notify_webhook": false,
+    "notify_email": false,
+    "notify_email_address": null,
+    "webhook_id": null,
+    "mssp_customer_id": null,
+    "source_feed_id": null,
+    "managed_by": null,
+    "created_at": "2026-12-05T10:00:00+00:00",
+    "updated_at": "2026-12-05T10:00:00+00:00",
+    "description": "company or vendor is Example Vendor or ransomware group is Qilin",
+    "rule_uuid": "00000000-0000-4000-8000-000000000201",
+    "kind": "entity",
+    "logic_operator": "OR",
+    "conditions": [
+      {
+        "entity_type": "company",
+        "entity_value": "Example Vendor",
+        "match_type": "exact"
+      },
+      {
+        "entity_type": "ransomware_group",
+        "entity_value": "Qilin",
+        "match_type": "exact"
+      }
+    ]
+  }
+}
+```
+
 ## GET · /alert-rules
 
 List your alert rules
@@ -668,6 +1221,73 @@ Rules are stored as rule-builder rules (see GET /rules), so each carries the ful
 | count | integer | Number of rules returned |
 | mssp_customer_id | integer or null | The managed customer listed, or null |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "rules": [
+    {
+      "uuid": "00000000-0000-4000-8000-000000000201",
+      "name": "Example Vendor news",
+      "source": "stories",
+      "rule": {
+        "source": "stories",
+        "match": {
+          "mode": "any",
+          "items": [
+            {
+              "field": "company",
+              "op": "is",
+              "value": [
+                "Example Vendor"
+              ]
+            },
+            {
+              "field": "ransomware",
+              "op": "is",
+              "value": [
+                "Qilin"
+              ]
+            }
+          ]
+        }
+      },
+      "is_active": true,
+      "notify_inapp": true,
+      "notify_webhook": false,
+      "notify_email": false,
+      "notify_email_address": null,
+      "webhook_id": null,
+      "mssp_customer_id": null,
+      "source_feed_id": null,
+      "managed_by": null,
+      "created_at": "2026-12-05T10:00:00+00:00",
+      "updated_at": "2026-12-05T10:00:00+00:00",
+      "description": "company or vendor is Example Vendor or ransomware group is Qilin",
+      "rule_uuid": "00000000-0000-4000-8000-000000000201",
+      "kind": "entity",
+      "logic_operator": "OR",
+      "conditions": [
+        {
+          "entity_type": "company",
+          "entity_value": "Example Vendor",
+          "match_type": "exact"
+        },
+        {
+          "entity_type": "ransomware_group",
+          "entity_value": "Qilin",
+          "match_type": "exact"
+        }
+      ]
+    }
+  ],
+  "count": 1,
+  "mssp_customer_id": null
+}
+```
+
 ## POST · /cve-alerts
 
 Create a CVE alert rule (personal or managed-customer scoped)
@@ -716,6 +1336,69 @@ curl -H "X-API-Key: $TC_KEY" -X POST \
 Same fields as GET /cve-alerts/{rule_uuid}.
 
 Adds `success` (boolean, always true). Needs Starter or above and counts toward the plan's rule limit.
+
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "success": true,
+  "rule": {
+    "uuid": "00000000-0000-4000-8000-000000000202",
+    "name": "Example Vendor KEV",
+    "source": "cves",
+    "rule": {
+      "source": "cves",
+      "match": {
+        "mode": "all",
+        "items": [
+          {
+            "field": "vendor",
+            "op": "is",
+            "value": [
+              "Example Vendor"
+            ]
+          },
+          {
+            "field": "severity",
+            "op": "is at least",
+            "value": "High"
+          },
+          {
+            "field": "kev",
+            "op": "yes",
+            "value": null
+          }
+        ]
+      }
+    },
+    "is_active": true,
+    "notify_inapp": true,
+    "notify_webhook": false,
+    "notify_email": false,
+    "notify_email_address": null,
+    "webhook_id": null,
+    "mssp_customer_id": null,
+    "source_feed_id": null,
+    "managed_by": null,
+    "created_at": "2026-12-05T10:00:00+00:00",
+    "updated_at": "2026-12-05T10:00:00+00:00",
+    "description": "vendor is Example Vendor and severity is at least High and on CISA KEV: yes",
+    "rule_uuid": "00000000-0000-4000-8000-000000000202",
+    "kind": "cve",
+    "match_logic": "AND",
+    "vendors": [
+      "Example Vendor"
+    ],
+    "severity": [
+      "HIGH",
+      "CRITICAL"
+    ],
+    "require_kev": true
+  }
+}
+```
 
 ## GET · /cve-alerts
 
@@ -866,6 +1549,69 @@ Rules are stored as rule-builder rules (see GET /rules), so each carries the ful
 | rule.logic_operator | string | AND or OR; present only when the rule can be expressed in the older body |
 | rule.conditions | array | Older-style conditions, each entity_type, entity_value, match_type (exact or contains); present only when expressible |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "rule": {
+    "uuid": "00000000-0000-4000-8000-000000000201",
+    "name": "Example Vendor news",
+    "source": "stories",
+    "rule": {
+      "source": "stories",
+      "match": {
+        "mode": "any",
+        "items": [
+          {
+            "field": "company",
+            "op": "is",
+            "value": [
+              "Example Vendor"
+            ]
+          },
+          {
+            "field": "ransomware",
+            "op": "is",
+            "value": [
+              "Qilin"
+            ]
+          }
+        ]
+      }
+    },
+    "is_active": true,
+    "notify_inapp": true,
+    "notify_webhook": false,
+    "notify_email": false,
+    "notify_email_address": null,
+    "webhook_id": null,
+    "mssp_customer_id": null,
+    "source_feed_id": null,
+    "managed_by": null,
+    "created_at": "2026-12-05T10:00:00+00:00",
+    "updated_at": "2026-12-05T10:00:00+00:00",
+    "description": "company or vendor is Example Vendor or ransomware group is Qilin",
+    "rule_uuid": "00000000-0000-4000-8000-000000000201",
+    "kind": "entity",
+    "logic_operator": "OR",
+    "conditions": [
+      {
+        "entity_type": "company",
+        "entity_value": "Example Vendor",
+        "match_type": "exact"
+      },
+      {
+        "entity_type": "ransomware_group",
+        "entity_value": "Qilin",
+        "match_type": "exact"
+      }
+    ]
+  }
+}
+```
+
 ## PATCH · /alert-rules/{rule_uuid}
 
 Update an alert rule
@@ -911,6 +1657,70 @@ Same fields as GET /alert-rules/{rule_uuid}.
 
 Adds `updated` (boolean, always true).
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "rule": {
+    "uuid": "00000000-0000-4000-8000-000000000201",
+    "name": "Example Vendor news",
+    "source": "stories",
+    "rule": {
+      "source": "stories",
+      "match": {
+        "mode": "any",
+        "items": [
+          {
+            "field": "company",
+            "op": "is",
+            "value": [
+              "Example Vendor"
+            ]
+          },
+          {
+            "field": "ransomware",
+            "op": "is",
+            "value": [
+              "Qilin"
+            ]
+          }
+        ]
+      }
+    },
+    "is_active": true,
+    "notify_inapp": true,
+    "notify_webhook": true,
+    "notify_email": false,
+    "notify_email_address": null,
+    "webhook_id": 41,
+    "mssp_customer_id": null,
+    "source_feed_id": null,
+    "managed_by": null,
+    "created_at": "2026-12-05T10:00:00+00:00",
+    "updated_at": "2026-12-05T10:05:00+00:00",
+    "description": "company or vendor is Example Vendor or ransomware group is Qilin",
+    "rule_uuid": "00000000-0000-4000-8000-000000000201",
+    "kind": "entity",
+    "logic_operator": "OR",
+    "conditions": [
+      {
+        "entity_type": "company",
+        "entity_value": "Example Vendor",
+        "match_type": "exact"
+      },
+      {
+        "entity_type": "ransomware_group",
+        "entity_value": "Qilin",
+        "match_type": "exact"
+      }
+    ]
+  },
+  "updated": true
+}
+```
+
 ## DELETE · /alert-rules/{rule_uuid}
 
 Delete an alert rule
@@ -940,6 +1750,17 @@ curl -H "X-API-Key: $TC_KEY" -X DELETE \
 | --- | --- | --- |
 | rule_uuid | string | The uuid as given in the path (may be an older uuid) |
 | deleted | boolean | Always true |
+
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "rule_uuid": "00000000-0000-4000-8000-000000000201",
+  "deleted": true
+}
+```
 
 ## GET · /cve-alerts/{rule_uuid}
 
@@ -1347,6 +2168,26 @@ Delivers a test `alert_rule_match` payload to the rule's webhook (or every activ
 | results[].error | string | Only when sending failed: blocked_by_policy or the exception class name |
 | email | string | Always not sent by this endpoint |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "rule_uuid": "00000000-0000-4000-8000-000000000201",
+  "sent": 1,
+  "results": [
+    {
+      "webhook_id": 41,
+      "success": true,
+      "status_code": 200,
+      "upstream_response": "ok"
+    }
+  ],
+  "email": "not sent by this endpoint"
+}
+```
+
 ## POST · /alert-rules/{rule_uuid}/test
 
 Dry-run a rule against the last 7 days (sends nothing)
@@ -1386,6 +2227,28 @@ Runs the rule over the last 7 days of stories; nothing is sent.
 | matching_clusters[].threat_score | number or null | Threat score |
 | matching_clusters[].created_at | string or null | Cluster created time (ISO 8601) |
 | total_matches | integer | Total matches in the window |
+
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "rule_uuid": "00000000-0000-4000-8000-000000000201",
+  "rule_name": "Example Vendor news",
+  "window_days": 7,
+  "description": "company or vendor is Example Vendor or ransomware group is Qilin",
+  "matching_clusters": [
+    {
+      "cluster_id": "00000000-0000-4000-8000-000000000001",
+      "title": "Example Vendor patches actively exploited VPN flaw",
+      "threat_score": 81.5,
+      "created_at": "2026-12-03T09:00:00+00:00"
+    }
+  ],
+  "total_matches": 1
+}
+```
 
 ## POST · /cve-alerts/{rule_uuid}/test
 

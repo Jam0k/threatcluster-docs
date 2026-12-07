@@ -51,7 +51,7 @@ On Growth and above, `PUT /monitoring/company` and then `GET /monitoring/company
 | --- | --- | --- | --- |
 | No account | The victim tracker on the website, last year by default | None | No |
 | Free key | Last 7 days | None | No |
-| Starter, $19 a month | 90 days | 10 | No |
+| Starter, $19 a month | 90 days | None | No |
 | Growth, $59 a month | Whole archive | 100 | Yes |
 | Business, from $199 a month | Whole archive | 250, plus 250 per managed customer | Yes |
 
@@ -75,7 +75,7 @@ Does a leak-site listing mean the supplier was breached?
 Not on its own: a listing is the ransomware group's claim. Some are exaggerated or name a different company with a similar name, so confirm with the supplier through a contact you already trust.
 
 Can I monitor suppliers automatically?
-Yes. Ransomware watches (from the Starter plan) check new listings against your domains and company names every 15 minutes, and Growth adds company and domain monitoring over the API.
+Yes. Ransomware watches (from the Growth plan) check new listings against your domains and company names every 15 minutes, and Growth adds company and domain monitoring over the API.
 
 ---
 Canonical: https://threatcluster.io/guides/check-supplier-ransomware-leak-site  |  API reference: https://threatcluster.io/about/api-reference  |  OpenAPI: https://threatcluster.io/api/public/v1/openapi.json  |  Index for agents: https://threatcluster.io/llms.txt

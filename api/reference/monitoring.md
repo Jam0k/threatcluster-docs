@@ -4,7 +4,7 @@
 
 Your company name and domains, and the leak-site postings that name them. Growth and up.
 
-Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 4 December 2026 · [Report an error](https://threatcluster.io/corrections)
+Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 6 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
 [OpenAPI reference](https://threatcluster.io/api/public/v1/docs) · [API reference index](https://threatcluster.io/about/api-reference)
 
@@ -45,6 +45,22 @@ Growth and up. An organisation's settings take precedence over the account's own
 | domains | array | Domains being watched (lower-case strings) |
 | max_domains | integer | Most domains allowed (1 for an account) |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "source": "account",
+  "org_id": null,
+  "company_name": "Acme Holdings",
+  "domains": [
+    "example.com"
+  ],
+  "max_domains": 1
+}
+```
+
 ## PUT · /monitoring/company
 
 Set the company name and domains to watch on leak sites
@@ -80,6 +96,23 @@ Growth and up. A personal account can watch one domain; sending more returns 400
 | domains | array | Domains now watched |
 | max_domains | integer | Most domains allowed |
 | updated | boolean | Always true |
+
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "source": "account",
+  "org_id": null,
+  "company_name": "Acme Holdings",
+  "domains": [
+    "example.com"
+  ],
+  "max_domains": 1,
+  "updated": true
+}
+```
 
 ## GET · /monitoring/company/threats
 
@@ -117,6 +150,35 @@ Growth and up. Each row is a ransomware group's leak-site claim that matches you
 | victims[].website | string or null | Website on the listing |
 | victims[].screenshot_url | string or null | Our screenshot of the post, if we host one |
 | count | integer | Number of rows in victims |
+
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "source": "account",
+  "org_id": null,
+  "company_name": "Acme Holdings",
+  "domains": [
+    "example.com"
+  ],
+  "max_domains": 1,
+  "victims": [
+    {
+      "id": "0000000000000001",
+      "name": "Acme Holdings",
+      "group": "qilin",
+      "discovered": "2026-11-28T14:02:11+00:00",
+      "country": "US",
+      "sector": "Manufacturing",
+      "website": "example.com",
+      "screenshot_url": "https://threatcluster.lon1.digitaloceanspaces.com/darkweb-victim-shots/0000000000000001.png"
+    }
+  ],
+  "count": 1
+}
+```
 
 ## Errors
 

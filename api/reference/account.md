@@ -4,7 +4,7 @@
 
 Credits left, tier and scopes for the calling key. Free to call.
 
-Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 4 December 2026 · [Report an error](https://threatcluster.io/corrections)
+Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 6 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
 [OpenAPI reference](https://threatcluster.io/api/public/v1/docs) · [API reference index](https://threatcluster.io/about/api-reference)
 
@@ -54,6 +54,48 @@ curl -H "X-API-Key: $TC_KEY" \
 | request_costs | object | Credits per request by endpoint family; everything else costs default |
 | docs | string | Link to the API documentation. |
 
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "tier": "starter",
+  "rate_limit": "60/minute",
+  "credits": {
+    "daily_limit": 1000,
+    "used_today": 12,
+    "remaining_today": 988,
+    "resets_at": "2026-12-07T00:00:00Z",
+    "pack_balance": 0
+  },
+  "key": {
+    "source": "api_key",
+    "key_class": "live",
+    "key_id": "key_0000000000000001",
+    "scopes": [
+      "alerts:read",
+      "alerts:write",
+      "darkweb:read",
+      "feeds:read",
+      "feeds:write",
+      "threats:read",
+      "vulns:read",
+      "watches:write"
+    ]
+  },
+  "request_costs": {
+    "default": 1,
+    "me": 0,
+    "search": 5,
+    "darkweb_keyword_hits": 3,
+    "darkweb_trends": 3,
+    "iocs_feed_export": 3
+  },
+  "docs": "https://threatcluster.io/api"
+}
+```
+
 ## GET · /me/for-you
 
 What you watch, as this week's numbers
@@ -98,6 +140,91 @@ curl -H "X-API-Key: $TC_KEY" \
 | rules[].this_week | integer | Matches in the last 7 days |
 | rules[].last_week | integer | Matches in the 7 days before |
 | watch_count | integer | How many names you watch and have on your asset list |
+
+### Example response
+
+An example of the shape; ids, names and values are illustrative.
+
+```
+{
+  "days": [
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06"
+  ],
+  "watches": [
+    {
+      "value": "Example Vendor",
+      "type": "company",
+      "source": "watch",
+      "this_week": 3,
+      "last_week": 1,
+      "newest": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "title": "Example Vendor patches actively exploited VPN flaw",
+        "slug": "example-vendor-patches-actively-exploited-vpn-flaw-00000001",
+        "at": "2026-12-03T09:00:00+00:00"
+      },
+      "daily": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "stories": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "title": "Example Vendor patches actively exploited VPN flaw",
+          "slug": "example-vendor-patches-actively-exploited-vpn-flaw-00000001",
+          "at": "2026-12-03T09:00:00+00:00",
+          "score": 81.5
+        }
+      ],
+      "seen_with": [
+        {
+          "value": "CVE-2024-3400",
+          "type": "cve",
+          "stories": 2
+        }
+      ]
+    }
+  ],
+  "quiet": [
+    "Example Supplier"
+  ],
+  "rules": [
+    {
+      "uuid": "00000000-0000-4000-8000-000000000101",
+      "name": "Example Vendor: KEV or Qilin",
+      "source": "stories",
+      "this_week": 2,
+      "last_week": 0
+    }
+  ],
+  "watch_count": 2
+}
+```
 
 ## Errors
 

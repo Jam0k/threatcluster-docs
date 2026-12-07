@@ -4,7 +4,7 @@
 
 Cited answers about one incident or across the corpus. Starter and up.
 
-Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 1 December 2026 · [Report an error](https://threatcluster.io/corrections)
+Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 6 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
 [OpenAPI reference](https://threatcluster.io/api/public/v1/docs) · [API reference index](https://threatcluster.io/about/api-reference)
 
@@ -53,6 +53,73 @@ curl -H "X-API-Key: $TC_KEY" -X POST \
 | cost | integer | Credits charged for this call |
 | cached | boolean | True when the answer came from the one-hour cache of an identical threat ask; always false for /ask. |
 
+### Example response
+
+Real data as served on 6 December 2026, trimmed for length.
+
+```
+{
+  "answer": "Searched the last 30 days. Lazarus Group activity in the corpus:\n\n- **PHP server campaign (14–15 Nov):** Lazarus reportedly targeted 30 South Korean servers. This was part of a larger operation covering 581 servers in 10 countries. It exploited two PHP remote code execution fl...",
+  "sources": [
+    {
+      "tag": "E1",
+      "kind": "entity",
+      "label": "Lazarus Group (apt_group)",
+      "url": "https://threatcluster.io/entities/apt-group/Lazarus%20Group"
+    },
+    {
+      "tag": "L1",
+      "kind": "cluster",
+      "label": "Lazarus Group Targets 30 South Korean Servers Using PHP Vulnerabilities",
+      "url": "https://threatcluster.io/cluster/e4e2245c",
+      "date": "2026-11-14"
+    }
+  ],
+  "references": {
+    "clusters": [],
+    "articles": []
+  },
+  "context_used": {
+    "engine": "agent",
+    "model": "claude-sonnet-5-5",
+    "rounds": 2,
+    "tool_calls": [
+      {
+        "tool": "lookup_entity",
+        "args": {
+          "name": "Lazarus Group",
+          "entity_type": "apt_group"
+        }
+      },
+      {
+        "tool": "search_clusters",
+        "args": {
+          "query": "Lazarus Group",
+          "days": 30,
+          "limit": 8
+        }
+      }
+    ],
+    "clusters_matched": 8,
+    "clusters_used": [
+      {
+        "cluster_id": "b3ef5e56-175b-45da-b302-97d3e4e2245c",
+        "title": "Lazarus Group Targets 30 South Korean Servers Using PHP Vulnerabilities",
+        "date": "2026-11-14"
+      },
+      {
+        "cluster_id": "ad06fea0-7c10-4ecd-8246-45645cd31f80",
+        "title": "North Korean Cyberattacks Exploit Job Platforms and Supply Chains in 2026",
+        "date": "2026-11-20"
+      }
+    ],
+    "victims_listed": 0
+  },
+  "cost": 50,
+  "cached": false
+}
+```
+
 ## POST · /threats/{identifier}/ask
 
 Ask AI about one incident
@@ -87,6 +154,62 @@ curl -H "X-API-Key: $TC_KEY" -X POST \
 ### Response fields
 
 Same fields as POST /ask.
+
+### Example response
+
+Real data as served on 6 December 2026, trimmed for length.
+
+```
+{
+  "answer": "# What a defender should do first\n\nGreedyRat is a botnet on cheap Android TV boxes, so the first steps are about **finding the devices and cutting their network access**. The domain takeover did not clean the boxes [A4, A5].\n\n## 1. Find affected devices (first)\n\n- **Inventory ...",
+  "sources": [
+    {
+      "tag": "A1",
+      "kind": "article",
+      "label": "GreedyRat botnet hijacks Android TV boxes to sell home internet bandwidth",
+      "url": "https://cyberinsider.com/greedyrat-android-tv-box-botnet/",
+      "meta": {
+        "source": "Cyberinsider",
+        "pub_date": "2026-11-30",
+        "uuid": "d5dee80b-d2cb-011d-4ed1-0f747be47239"
+      }
+    },
+    {
+      "tag": "A2",
+      "kind": "article",
+      "label": "GreedyRat Botnet Turns Hijacked Android TV Boxes Into Cash via Legitimate Bandwidth ...",
+      "url": "https://thehackernews.com/2026/11/greedyrat-botnet-turns-hijacked-android.html",
+      "meta": {
+        "source": "Thehackernews",
+        "pub_date": "2026-11-30",
+        "uuid": "24ad1203-c1ce-41b2-3d0b-ec77918474df"
+      }
+    }
+  ],
+  "references": {
+    "clusters": [
+      {
+        "id": "4a0ddf13-152b-4c5e-82f7-0b604cb63a79",
+        "title": "GreedyRat botnet hijacks Android TV boxes to resell their bandwidth",
+        "threat_score": 62.784965
+      }
+    ],
+    "entities": []
+  },
+  "context_used": {
+    "cluster_id": "4a0ddf13-152b-4c5e-82f7-0b604cb63a79",
+    "cluster_title": "GreedyRat botnet hijacks Android TV boxes to resell their bandwidth",
+    "primary_articles_used": 7,
+    "sub_articles_used": 3,
+    "cves_enriched": 0,
+    "actors_enriched": 0,
+    "related_clusters": 3,
+    "sources_count": 13
+  },
+  "cost": 25,
+  "cached": true
+}
+```
 
 ## Errors
 
