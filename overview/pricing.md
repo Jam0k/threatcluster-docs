@@ -40,7 +40,7 @@ Internal business use.
 - **Unlimited keywords**, 5 saved feeds, 5 alert rules, 3 webhooks
 - **IOC exports** (TXT, CSV, JSON, STIX 2.1), 5 collections
 
-[Start the 7-day trial](https://threatcluster.io/auth/login?signup=1&returnTo=%2Fonboarding%3Fdoor%3Dapi%26trial%3D1)
+[Start the 7-day trial](https://threatcluster.io/auth/login?signup=1&returnTo=%2Ftrial%2Fstarter%3Fsrc%3Dpricing)
 
 ### Growth
 
@@ -73,7 +73,7 @@ Teams, service providers, redistribution.
 
 [Talk to us](https://threatcluster.io/contact?plan=business)
 
-The Starter trial needs no card. After 7 days you drop back to Free.
+The Starter trial is free for 7 days, then $19 a month. Cancel before then and you pay nothing.
 
 ## Every feature, by plan
 
@@ -172,7 +172,7 @@ Is the web platform priced separately?
 No. One plan sets your limits in the web platform and the API.
 
 Can I try Starter first?
-Yes, for 7 days with no card. If you add no payment method you drop back to Free and nothing is charged.
+Yes, free for 7 days. You add a card to start, and it becomes $19 a month on day 7. Cancel before then and you pay nothing.
 
 How is Business metered?
 600 requests a minute and a shared daily budget of 10,000 credits, plus 10,000 per managed customer. Credit packs cover overage.

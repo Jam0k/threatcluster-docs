@@ -6971,6 +6971,10 @@
       "type": "string",
       "title": "Interval",
       "default": "month"
+     },
+     "source": {
+      "type": "string",
+      "title": "Source"
      }
     },
     "type": "object",
