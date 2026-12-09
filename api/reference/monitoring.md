@@ -35,12 +35,12 @@ curl -H "X-API-Key: $TC_KEY" \
 
 ### Response fields
 
-Growth and up. An organisation's settings take precedence over the account's own.
+Growth and up. An organization's settings take precedence over the account's own.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
 | source | string | organization or account: where the settings come from |
-| org_id | integer or null | Organisation id; null for account settings |
+| org_id | integer or null | Organization id; null for account settings |
 | company_name | string or null | Company name being watched |
 | domains | array | Domains being watched (lower-case strings) |
 | max_domains | integer | Most domains allowed (1 for an account) |
@@ -73,8 +73,8 @@ Set the company name and domains to watch on ransomware leak sites. Replaces the
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
-| company_name | string or null | no | Your organisation's name as it would appear in a leak-site listing. |
-| domains | array or null | no | Domains to watch on ransomware leak sites. Organisation accounts may list several (up to their cap); personal accounts one. |
+| company_name | string or null | no | Your organization's name as it would appear in a leak-site listing. |
+| domains | array or null | no | Domains to watch on ransomware leak sites. Organization accounts may list several (up to their cap); personal accounts one. |
 
 ### Request
 
@@ -91,7 +91,7 @@ Growth and up. A personal account can watch one domain; sending more returns 400
 | Field | Type | Meaning |
 | --- | --- | --- |
 | source | string | organization or account: where the settings are stored |
-| org_id | integer or null | Organisation id; null for account settings |
+| org_id | integer or null | Organization id; null for account settings |
 | company_name | string or null | Company name now watched |
 | domains | array | Domains now watched |
 | max_domains | integer | Most domains allowed |
@@ -136,7 +136,7 @@ Growth and up. Each row is a ransomware group's leak-site claim that matches you
 | Field | Type | Meaning |
 | --- | --- | --- |
 | source | string | organization or account: where the settings come from |
-| org_id | integer or null | Organisation id; null for account settings |
+| org_id | integer or null | Organization id; null for account settings |
 | company_name | string or null | Company name being watched |
 | domains | array | Domains being watched |
 | max_domains | integer | Most domains allowed |

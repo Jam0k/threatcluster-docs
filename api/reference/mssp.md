@@ -106,7 +106,7 @@ curl -H "X-API-Key: $TC_KEY" \
 
 ### Response fields
 
-An account with no managed-customer organisation gets an empty list rather than a 404.
+An account with no managed-customer organization gets an empty list rather than a 404.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -119,7 +119,7 @@ An account with no managed-customer organisation gets an empty list rather than 
 | customers[].country | string or null | Customer country |
 | customers[].is_active | boolean | False once deactivated |
 | customers[].created_at | string or null | ISO-8601, when the customer was created |
-| total | integer | All customers in the organisation |
+| total | integer | All customers in the organization |
 | limit | integer | Page size applied (100 at most) |
 | offset | integer | Rows skipped |
 
@@ -462,7 +462,7 @@ How do I act for one customer?
 Pass mssp_customer_id (the id from GET /mssp/customers) on the feeds, alerts, assets and alerts-fired endpoints. Leave it out to act for your own workspace.
 
 How are credits counted?
-Business is a pooled budget: 10,000 credits a day for your own organisation plus 10,000 per managed customer.
+Business is a pooled budget: 10,000 credits a day for your own organization plus 10,000 per managed customer.
 
 ## Related
 

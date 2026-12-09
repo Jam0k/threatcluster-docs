@@ -587,7 +587,7 @@ curl -H "X-API-Key: $TC_KEY" \
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| query | string | The query as searched, after whitespace normalisation and trimming to 200 characters. |
+| query | string | The query as searched, after whitespace normalization and trimming to 200 characters. |
 | clusters | array | Clusters in the same shape as GET /threats |
 | entities | array | Entities whose name contains a searched term, exact and prefix matches ranked first. |
 | entities[].entity_type | string | Entity type, such as malware, apt_group or cve. |
@@ -692,7 +692,7 @@ curl -H "X-API-Key: $TC_KEY" \
 | threats[].image_url | string or null | Lead image from the primary article, when it has one. |
 | threats[].timeline | string or array or null | Dated events in the story, each {date, event, detail, source, source_url}, written from the cluster's articles. |
 | threats[].article_count | integer or null | Articles in the cluster. |
-| threats[].threat_score | number or null | 0 to 100. Weighted blend of four 0-100 assessments made from the cluster's reporting: severity 60%, sentiment 15%, geopolitical 10%, actionability 15%. Until the cluster is summarised it holds a provisional keyword-based score. |
+| threats[].threat_score | number or null | 0 to 100. Weighted blend of four 0-100 assessments made from the cluster's reporting: severity 60%, sentiment 15%, geopolitical 10%, actionability 15%. Until the cluster is summarized it holds a provisional keyword-based score. |
 | threats[].recency_score | number or null | Legacy field, no longer computed (0 on clusters scored since it was retired). Use date_range_latest for recency. |
 | threats[].coverage_score | number or null | 0 to 100. How widely the story is covered: article count on a log scale (60%) and source diversity (40%). |
 | threats[].severity_score | number or null | 0 to 100. How severe the threat is, assessed from the reporting. Carries 60% of threat_score. |
@@ -860,8 +860,8 @@ curl -H "X-API-Key: $TC_KEY" \
 | parent_id | string or null | Parent technique id |
 | parent_label | string or null | Parent technique name |
 | url | string | Technique page on d3fend.mitre.org |
-| artifacts | array | Digital artefacts the technique acts on |
-| artifacts[].label | string | Artefact name |
+| artifacts | array | Digital artifacts the technique acts on |
+| artifacts[].label | string | Artifact name |
 | artifacts[].relation | string | How the technique relates to it |
 | synonyms | array | Other names |
 | kb_article | string | MITRE knowledge-base text; empty if none |
@@ -925,7 +925,7 @@ curl -H "X-API-Key: $TC_KEY" \
 | image_url | string or null | Lead image from the primary article, when it has one. |
 | timeline | string or array or null | Dated events in the story, each {date, event, detail, source, source_url}, written from the cluster's articles. |
 | article_count | integer or null | Articles in the cluster. |
-| threat_score | number or null | 0 to 100. Weighted blend of four 0-100 assessments made from the cluster's reporting: severity 60%, sentiment 15%, geopolitical 10%, actionability 15%. Until the cluster is summarised it holds a provisional keyword-based score. |
+| threat_score | number or null | 0 to 100. Weighted blend of four 0-100 assessments made from the cluster's reporting: severity 60%, sentiment 15%, geopolitical 10%, actionability 15%. Until the cluster is summarized it holds a provisional keyword-based score. |
 | recency_score | number or null | Legacy field, no longer computed (0 on clusters scored since it was retired). Use date_range_latest for recency. |
 | coverage_score | number or null | 0 to 100. How widely the story is covered: article count on a log scale (60%) and source diversity (40%). |
 | severity_score | number or null | 0 to 100. How severe the threat is, assessed from the reporting. Carries 60% of threat_score. |

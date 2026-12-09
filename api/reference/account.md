@@ -41,7 +41,7 @@ curl -H "X-API-Key: $TC_KEY" \
 | tier | string | Plan this key is on, e.g. free, starter, growth or business. |
 | rate_limit | string | Per-minute burst limit for this key, e.g. 120/minute |
 | credits | object | Daily credit budget and what is left of it. |
-| credits.daily_limit | integer or null | Credits per UTC day on this plan: Free 100, Starter 1,000, Growth 5,000. Omitted on Business, whose budget is pooled across the organisation (10,000 a day plus 10,000 per managed customer, enforced); read that from X-RateLimit-Limit on any charged response. |
+| credits.daily_limit | integer or null | Credits per UTC day on this plan: Free 100, Starter 1,000, Growth 5,000. Omitted on Business, whose budget is pooled across the organization (10,000 a day plus 10,000 per managed customer, enforced); read that from X-RateLimit-Limit on any charged response. |
 | credits.used_today | integer or null | Credits charged to this key's bucket since 00:00 UTC; null = counter unavailable |
 | credits.remaining_today | integer or null | daily_limit minus used_today, never below 0; null when either is null. |
 | credits.resets_at | string or null | ISO-8601 UTC, when the daily allowance refills |

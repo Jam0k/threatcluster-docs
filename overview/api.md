@@ -10,7 +10,7 @@ Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founde
 
 ## Quick start
 
-### 1. Create a key
+### Create a key
 
 [Settings → API → Generate API key](https://threatcluster.io/settings/api). It is shown once.
 
@@ -18,14 +18,14 @@ Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founde
 export TC_KEY=tc_live_...
 ```
 
-### 2. Send it in the X-API-Key header
+### Send it in the X-API-Key header
 
 ```
 curl -H "X-API-Key: $TC_KEY" \
   "https://threatcluster.io/api/public/v1/search?q=lockbit"
 ```
 
-### 3. Read the response
+### Read the response
 
 Every response says what it cost and what is left today.
 
@@ -42,7 +42,7 @@ X-RateLimit-Remaining: 95
 }
 ```
 
- New to it? [Get started](https://threatcluster.io/get-started) walks you through the first call in your own stack.
+ [Get started](https://threatcluster.io/get-started) walks you through the first call in your own stack.
 
 ## Try it
 
@@ -119,7 +119,7 @@ Is there an OpenAPI spec?
 Yes, at /api/public/v1/openapi.json, with Swagger UI at /api/public/v1/docs and a Postman collection.
 
 Can I redistribute the data?
-Use it in your own tools and for non-commercial defence with attribution. Reselling it or passing it to your customers needs a licence.
+Use it in your own tools and for non-commercial defense with attribution. Reselling it or passing it to your customers needs a license.
 
 ---
 Canonical: https://threatcluster.io/api  |  API reference: https://threatcluster.io/about/api-reference  |  OpenAPI: https://threatcluster.io/api/public/v1/openapi.json  |  Index for agents: https://threatcluster.io/llms.txt

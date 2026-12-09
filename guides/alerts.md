@@ -36,11 +36,11 @@ Names match however they are written: "Palo Alto Networks" is the same as paloal
 
 Saved rules are listed with their description and where they deliver. Pause a rule to stop it without losing it.
 
-The two rules labelled from your asset list are kept up to date by your asset import.
+The two rules labeled from your asset list are kept up to date by your asset import.
 
 ### Feed alerts
 
-The bell on a feed (the default feed, a custom feed or an organisation feed) turns it into a rule that follows the feed. Feed alerts are managed from the bell, below the rules.
+The bell on a feed (the default feed, a custom feed or an organization feed) turns it into a rule that follows the feed. Feed alerts are managed from the bell, below the rules.
 
 ## Alerts from your asset list
 

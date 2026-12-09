@@ -12,7 +12,7 @@ By [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCl
 
 | Key needed | Any plan, including Free |
 | --- | --- |
-| Package | n8n-nodes-threatcluster, MIT licence |
+| Package | n8n-nodes-threatcluster, MIT license |
 | Cost | Most calls 1 credit, Search 5, STIX and the IOC feed 3; the credential test is free |
 | Tested on | n8n 2.41.3, five workflows run on 29 September 2026 |
 
@@ -149,7 +149,7 @@ Posted {{ $json.discovered_at }}
 {{ $json.url }}
 ```
 
- Word it as a listing or a claim. A group naming an organisation is not a confirmed breach.
+ Word it as a listing or a claim. A group naming an organization is not a confirmed breach.
 
 ## What does it cost?
 
@@ -194,7 +194,7 @@ Can I build the same flows in Tines?
 Yes, with HTTP Request, Event Transform and Trigger actions against the same endpoints.
 
 Is a leak-site listing a confirmed breach?
-No. A listing means a ransomware group says it attacked the organisation. It is a claim, not a confirmed breach, so word alerts as a listing or a claim.
+No. A listing means a ransomware group says it attacked the organization. It is a claim, not a confirmed breach, so word alerts as a listing or a claim.
 
 ## Related
 

@@ -366,7 +366,7 @@ curl -H "X-API-Key: $TC_KEY" \
 | victims | array | Leak-site listings matching the filters, newest first. Free keys get the listing fields only, at least 24 hours old. |
 | victims[].id | string | 16-char victim id; stable primary key |
 | victims[].group | string or null | Ransomware group short name (e.g. 'qilin') |
-| victims[].name | string or null | Victim organisation name as posted on the leak site |
+| victims[].name | string or null | Victim organization name as posted on the leak site |
 | victims[].discovered | string or null | ISO-8601 timestamp we first saw this victim |
 | victims[].country | string or null | ISO-2 country code or full name |
 | victims[].sector | string or null | Victim sector, as classified from the listing. |
@@ -619,7 +619,7 @@ curl -H "X-API-Key: $TC_KEY" \
 | Field | Type | Meaning |
 | --- | --- | --- |
 | id | string | 16-char listing id; stable primary key. |
-| victim_name | string or null | Victim organisation name as the group posted it. |
+| victim_name | string or null | Victim organization name as the group posted it. |
 | group_name | string or null | Ransomware group that posted the listing. |
 | discovered | string or null | ISO 8601 time the listing was first recorded. |
 | country | string or null | Victim country on the listing; our own crawl's reading wins when we have one. |
@@ -646,7 +646,7 @@ curl -H "X-API-Key: $TC_KEY" \
 | data_size_bytes | integer or null | The extracted data_size converted to bytes (1 GB = 1024^3). |
 | file_count | integer or null | Number of files the group claims to hold. |
 | view_count | integer or null | View counter shown on the leak post, when the site displays one. |
-| data_categories | array or null | Kinds of data the group claims to hold, normalised, e.g. HR data, Financial data. |
+| data_categories | array or null | Kinds of data the group claims to hold, normalized, e.g. HR data, Financial data. |
 | group_tags | array or null | Tags the leak site puts on the post, verbatim. |
 | publication_status | string or null | listed \| countdown \| partial_leak \| fully_leaked \| removed |
 | victim_status_raw | string or null | Status text exactly as the leak post displays it. |

@@ -109,18 +109,18 @@ The confidence= filter on feeds and exports.
 | pending | Not yet validated and never exported. The count is in the X-IOC-Pending-Count header on every response. |
 | false_positive | Rejected (legitimate domains, security-vendor IPs). Left out of every default response. |
 
-## Limits and licence
+## Limits and license
 
 Public endpoints allow 60 requests a minute per IP. Keyed endpoints follow the plan: free 30 a minute, Starter 120, Growth 240, Business 600 ([API limits](https://threatcluster.io/api#limits)).
 
-The public feed is free inside your own environment and for non-commercial defence work, with attribution to ThreatCluster.
+The public feed is free inside your own environment and for non-commercial defense work, with attribution to ThreatCluster.
 
-A commercial product or paid service needs a licence, so [talk to us](https://threatcluster.io/contact) first. Keyed exports follow your plan's terms.
+A commercial product or paid service needs a license, so [talk to us](https://threatcluster.io/contact) first. Keyed exports follow your plan's terms.
 
 ## FAQ
 
 Can I use the IOC feeds commercially?
-Free inside your own environment and for non-commercial defence work, with attribution. Putting them in a commercial product or paid service needs a licence; ask at threatcluster.io/contact.
+Free inside your own environment and for non-commercial defense work, with attribution. Putting them in a commercial product or paid service needs a license; ask at threatcluster.io/contact.
 
 How often are the feeds refreshed?
 The public blocklist and MISP mirror refresh hourly, and /api/iocs/feed is cached for 15 minutes. Indicators leave the blocklist after 30 days.

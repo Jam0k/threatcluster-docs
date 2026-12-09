@@ -35,7 +35,7 @@ Four picks: a product, a sector, a country and a ransomware group.
 
 ### Start watching
 
-My Feed shows the matching stories and the daily digest emails them each morning. Free keeps five watches active; extras are saved, paused, until you upgrade.
+My Feed shows the matching stories and the daily digest emails them each morning. Free keeps three watches active; extras are saved, paused, until you upgrade.
 
 Change watches under [Settings → My Feeds](https://threatcluster.io/settings/feeds).
 
@@ -91,7 +91,7 @@ The case for Starter, from your account's own numbers.
 | History | Last 7 days | 90 days |
 | Rows per request | 10 | 50 |
 | Records | Trimmed: short summary, 3 timeline events | Full records and analysis |
-| Watches in your feed | 5 active | Unlimited |
+| Watches in your feed | 3 active | Unlimited |
 | Alert rules | — | 5 |
 
 Growth and Business are on the pricing page.
@@ -102,7 +102,7 @@ Growth and Business are on the pricing page.
 | --- | --- |
 | No suggestions | Your email is on a free provider, or your website cannot be read. Pick watches from the picker or search. |
 | Lost key | Make a new one under Settings → API and delete the old one. |
-| More than five watches on Free | The extras are saved and paused, and come back if you upgrade. |
+| More than three watches on Free | The extras are saved and paused, and come back if you upgrade. |
 | Out of credits | The free 100 reset daily. Empty results are refunded. |
 
 ## Afterwards
@@ -115,7 +115,7 @@ Growth and Business are on the pricing page.
 ## FAQ
 
 Is ThreatCluster free to start?
-Yes. The free plan gives 100 API credits a day and 7 days of history, with no card, and keeps five watches active.
+Yes. The free plan gives 100 API credits a day and 7 days of history, with no card, and keeps three watches active.
 
 Can I take the other path later?
 Yes. Come back to onboarding at any time to take the other path, or to start your watches again from scratch.

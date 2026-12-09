@@ -76,7 +76,7 @@ month,2026-10,2026-10,1190
 
 ## The open dataset
 
-20,000+ historical listings on [Hugging Face](https://huggingface.co/datasets/threatcluster/ransomware-leak-site-victims), free for research and non-commercial use with attribution. Commercial use needs a [licence](https://threatcluster.io/terms#data-licensing).
+20,000+ historical listings on [Hugging Face](https://huggingface.co/datasets/threatcluster/ransomware-leak-site-victims), free for research and non-commercial use with attribution. Commercial use needs a [license](https://threatcluster.io/terms#data-licensing).
 
 ```
 from datasets import load_dataset
@@ -85,7 +85,7 @@ ds = load_dataset("threatcluster/ransomware-leak-site-victims")
 
  Hugging Face's dataset viewer counted 20,627 rows on 1 December 2026. Fields include group, sector, country, timing and per-group victim sequence numbers.
 
-About 0.5% of rows are post headlines, not organisation names. Filter on `is_headline_style` before publishing anything.
+About 0.5% of rows are post headlines, not organization names. Filter on `is_headline_style` before publishing anything.
 
 ## For AI agents
 
@@ -93,7 +93,7 @@ The same data is in the MCP tools `leak_site_victims`, `ransomware_group`, `rans
 
 ## Ethics
 
-Leak-site data names real victim organisations. ThreatCluster collects the listings only, never negotiation chats or stolen data.
+Leak-site data names real victim organizations. ThreatCluster collects the listings only, never negotiation chats or stolen data.
 
 The dataset leaves out victim descriptions (extortion copy), post URLs and screenshots. Keep that line in anything you build on it.
 

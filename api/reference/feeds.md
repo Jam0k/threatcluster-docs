@@ -73,7 +73,7 @@ curl -H "X-API-Key: $TC_KEY" \
 | items[].image_url | string or null | Lead image from the primary article, when it has one. |
 | items[].timeline | string or array or null | Dated events in the story, each {date, event, detail, source, source_url}, written from the cluster's articles. |
 | items[].article_count | integer or null | Articles in the cluster. |
-| items[].threat_score | number or null | 0 to 100. Weighted blend of four 0-100 assessments made from the cluster's reporting: severity 60%, sentiment 15%, geopolitical 10%, actionability 15%. Until the cluster is summarised it holds a provisional keyword-based score. |
+| items[].threat_score | number or null | 0 to 100. Weighted blend of four 0-100 assessments made from the cluster's reporting: severity 60%, sentiment 15%, geopolitical 10%, actionability 15%. Until the cluster is summarized it holds a provisional keyword-based score. |
 | items[].recency_score | number or null | Legacy field, no longer computed (0 on clusters scored since it was retired). Use date_range_latest for recency. |
 | items[].coverage_score | number or null | 0 to 100. How widely the story is covered: article count on a log scale (60%) and source diversity (40%). |
 | items[].severity_score | number or null | 0 to 100. How severe the threat is, assessed from the reporting. Carries 60% of threat_score. |

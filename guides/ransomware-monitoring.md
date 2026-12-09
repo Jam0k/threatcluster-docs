@@ -43,7 +43,7 @@ Every match is scored from 1 to 10, and only 6 or more alerts. The score shows u
 | 8 | The company name is the same once legal forms (Ltd, Inc, GmbH) and punctuation are removed |
 | 6 | One name contains the other as a whole phrase of at least two words |
 | Below 6 | Similar names only. Recorded, never alerted |
-| 0 | Anonymised postings ("Paid Victim …"), which never match anything |
+| 0 | Anonymized postings ("Paid Victim …"), which never match anything |
 
 Domains win because most listings carry one. Of 2,852 listings from the 90 days to 13 September 2026, 86% had a website and 20% gave a domain as the victim's name.
 

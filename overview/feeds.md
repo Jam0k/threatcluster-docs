@@ -190,7 +190,7 @@ Is a leak-site listing in the dark web feed a confirmed breach?
 No. A listing is a claim published by a ransomware group, not confirmation that a breach happened or that the claim is accurate.
 
 Can I use the feeds commercially?
-Free in your own environment and for non-commercial defence, with attribution. Redistributing them in a product you sell needs a Business agreement; see the data licensing section of the terms.
+Free in your own environment and for non-commercial defense, with attribution. Redistributing them in a product you sell needs a Business agreement; see the data licensing section of the terms.
 
 ---
 Canonical: https://threatcluster.io/feeds  |  API reference: https://threatcluster.io/about/api-reference  |  OpenAPI: https://threatcluster.io/api/public/v1/openapi.json  |  Index for agents: https://threatcluster.io/llms.txt

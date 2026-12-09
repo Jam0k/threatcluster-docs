@@ -2,7 +2,7 @@
 
 > Make your first call to the ThreatCluster threat intelligence API from curl, Python, Node, MCP clients or a SIEM, then run it in the browser. Free key.
 
-A free key, one request, JSON back. 100 credits a day, no card.
+Get a free key and make one request. 100 credits a day, no card.
 
 [Get a free key](https://threatcluster.io/auth/login?signup=1&returnTo=%2Fsettings%23api) · [What the API returns](https://threatcluster.io/api)
 
@@ -14,7 +14,7 @@ First
 
 ### Claude, Cursor or any MCP client
 
-One line. Ask "what are the newest threats?" and the model calls the API for you.
+Add it with one command, then ask for the newest threats and the model calls the API for you.
 
 ```
 claude mcp add --transport http threatcluster https://threatcluster.io/mcp --header "X-API-Key: tc_live_your_key_here"
@@ -24,7 +24,7 @@ claude mcp add --transport http threatcluster https://threatcluster.io/mcp --hea
 
 ### Python
 
-Six lines, requests only. Prints today's stories with their threat scores.
+Six lines that use only requests. It prints today's stories with their threat scores.
 
 ```
 import requests
@@ -39,7 +39,7 @@ print("cost", r.headers["X-Request-Cost"], "left today", r.headers.get("X-RateLi
 
 ### curl
 
-The plain HTTP contract: one header, one URL.
+One URL with your key in one header.
 
 ```
 curl -s "https://threatcluster.io/api/public/v1/threats?limit=5" -H "X-API-Key: tc_live_your_key_here" | jq '.threats[] | {threat_score, title}'

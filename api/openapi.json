@@ -6034,7 +6034,7 @@
        }
       ],
       "title": "Daily Limit",
-      "description": "Credits per UTC day on this plan: Free 100, Starter 1,000, Growth 5,000. Omitted on Business, whose budget is pooled across the organisation (10,000 a day plus 10,000 per managed customer, enforced); read that from `X-RateLimit-Limit` on any charged response."
+      "description": "Credits per UTC day on this plan: Free 100, Starter 1,000, Growth 5,000. Omitted on Business, whose budget is pooled across the organization (10,000 a day plus 10,000 per managed customer, enforced); read that from `X-RateLimit-Limit` on any charged response."
      },
      "used_today": {
       "anyOf": [
@@ -6757,7 +6757,7 @@
        }
       ],
       "title": "Internet Facing",
-      "description": "The single biggest prioritisation driver."
+      "description": "The single biggest prioritization driver."
      },
      "criticality": {
       "anyOf": [
@@ -6855,7 +6855,7 @@
        }
       ],
       "title": "Vendor",
-      "description": "Vendor as the source reports it, e.g. \"Fortinet Inc\" \u2014 normalised server-side."
+      "description": "Vendor as the source reports it, e.g. \"Fortinet Inc\" \u2014 normalized server-side."
      },
      "product": {
       "anyOf": [
@@ -7438,7 +7438,7 @@
        }
       ],
       "title": "Company Name",
-      "description": "Your organisation's name as it would appear in a leak-site listing."
+      "description": "Your organization's name as it would appear in a leak-site listing."
      },
      "domains": {
       "anyOf": [
@@ -7453,7 +7453,7 @@
        }
       ],
       "title": "Domains",
-      "description": "Domains to watch on ransomware leak sites. Organisation accounts may list several (up to their cap); personal accounts one."
+      "description": "Domains to watch on ransomware leak sites. Organization accounts may list several (up to their cap); personal accounts one."
      }
     },
     "type": "object",
@@ -9630,7 +9630,7 @@
        }
       ],
       "title": "Query",
-      "description": "The search text as used, after normalisation."
+      "description": "The search text as used, after normalization."
      },
      "entity_type": {
       "anyOf": [
@@ -12533,7 +12533,7 @@
      "query": {
       "type": "string",
       "title": "Query",
-      "description": "The query as searched, after whitespace normalisation and trimming to 200 characters."
+      "description": "The query as searched, after whitespace normalization and trimming to 200 characters."
      },
      "clusters": {
       "items": {
@@ -12839,7 +12839,7 @@
        }
       ],
       "title": "Threat Score",
-      "description": "0 to 100. Weighted blend of four 0-100 assessments made from the cluster's reporting: severity 60%, sentiment 15%, geopolitical 10%, actionability 15%. Until the cluster is summarised it holds a provisional keyword-based score."
+      "description": "0 to 100. Weighted blend of four 0-100 assessments made from the cluster's reporting: severity 60%, sentiment 15%, geopolitical 10%, actionability 15%. Until the cluster is summarized it holds a provisional keyword-based score."
      },
      "recency_score": {
       "anyOf": [
@@ -13254,7 +13254,7 @@
        }
       ],
       "title": "Threat Score",
-      "description": "0 to 100. Weighted blend of four 0-100 assessments made from the cluster's reporting: severity 60%, sentiment 15%, geopolitical 10%, actionability 15%. Until the cluster is summarised it holds a provisional keyword-based score."
+      "description": "0 to 100. Weighted blend of four 0-100 assessments made from the cluster's reporting: severity 60%, sentiment 15%, geopolitical 10%, actionability 15%. Until the cluster is summarized it holds a provisional keyword-based score."
      },
      "recency_score": {
       "anyOf": [
@@ -13755,7 +13755,7 @@
        }
       ],
       "title": "Victim Name",
-      "description": "Victim organisation name as the group posted it."
+      "description": "Victim organization name as the group posted it."
      },
      "group_name": {
       "anyOf": [
@@ -14095,7 +14095,7 @@
        }
       ],
       "title": "Data Categories",
-      "description": "Kinds of data the group claims to hold, normalised, e.g. HR data, Financial data."
+      "description": "Kinds of data the group claims to hold, normalized, e.g. HR data, Financial data."
      },
      "group_tags": {
       "anyOf": [
@@ -14581,7 +14581,7 @@
        }
       ],
       "title": "Name",
-      "description": "Victim organisation name as posted on the leak site"
+      "description": "Victim organization name as posted on the leak site"
      },
      "discovered": {
       "anyOf": [

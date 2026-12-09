@@ -14,7 +14,7 @@ Open [Settings → My Feeds](https://threatcluster.io/settings/feeds#myAssetsSec
 
 The card before anything has been imported.
 
-Columns named like `hostname`, `publisher` (or vendor), `application` (or product) and `version` are recognised. Other columns are ignored, so most exports work as they are.
+Columns named like `hostname`, `publisher` (or vendor), `application` (or product) and `version` are recognized. Other columns are ignored, so most exports work as they are.
 
 ```
 Hostname,Publisher,Application,Version
@@ -67,7 +67,7 @@ For scale, CISA added 44 CVEs to KEV in November 2026, across every vendor (coun
 
 The first group is your list. Everything after it is yours to change.
 
-Both rules alert in the app to begin with. Add email or a webhook, raise the score, add a filter or pause one; neither counts towards your plan's rule limit.
+Both rules alert in the app to begin with. Add email or a webhook, raise the score, add a filter or pause one; neither counts toward your plan's rule limit.
 
 ## How do I keep it current?
 
@@ -90,12 +90,12 @@ Add `customer_id` to work on a managed customer. See the [assets API reference](
 ## FAQ
 
 What file does My Assets need?
-A CSV of up to 2 MB and 500 assets. Columns named like hostname, publisher, application and version are recognised, so most RMM, scanner and SIEM exports work as they are.
+A CSV of up to 2 MB and 500 assets. Columns named like hostname, publisher, application and version are recognized, so most RMM, scanner and SIEM exports work as they are.
 
 What triggers an alert?
 The vulnerabilities rule fires on new or rescored CVEs in your products that are on CISA KEV, have a public exploit, or are in the top 5% by EPSS. The news rule fires on stories scoring 60 or more about one of your products.
 
-Do the asset rules count towards my plan's rule limit?
+Do the asset rules count toward my plan's rule limit?
 No. Both alert in the app to begin with, and in the rule builder you can add email or a webhook, raise the score, add a filter or pause either one.
 
 Are alerts matched to the versions in my list?

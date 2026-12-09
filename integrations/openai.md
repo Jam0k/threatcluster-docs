@@ -26,7 +26,7 @@ In ChatGPT, open **Settings → Security and login** and turn on **Developer mod
 
 ### 2. Create the app
 
-Open **Plugins**, select **+**, then **Create app** and **Create MCP App**. Enter a name and `https://threatcluster.io/mcp`, leave authentication on **OAuth**, tick the acknowledgement and select **Create**.
+Open **Plugins**, select **+**, then **Create app** and **Create MCP App**. Enter a name and `https://threatcluster.io/mcp`, leave authentication on **OAuth**, tick the acknowledgment and select **Create**.
 
 ChatGPT discovers the OAuth settings from the server, so leave Advanced OAuth settings empty.
 

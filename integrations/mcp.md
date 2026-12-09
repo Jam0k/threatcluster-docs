@@ -165,7 +165,7 @@ Every result carries `cost`, `budget` and a `url` on every cluster, entity, vict
 
 ### Prompts
 
-`threatcluster_analyst` tells the model to call tools first, state the period searched, cite every fact with its URL and treat leak-site listings as claims. Five more run a whole workflow: `daily_brief`, `investigate_indicator`, `exposure_check`, `actor_brief` and `cve_triage`.
+`threatcluster_analyst` tells the model to call tools first, state the period searched, cite every fact with its URL and treat leak-site listings as claims. Five more run a whole workflow: `daily_brief`, `investigate_indicator`, `exposure_check`, `actor_brief` and `cve_triage`. `set_up_my_feed` sets up your watches: the vendors, suppliers, sector, country and threat groups you want to hear about.
 
 ### Errors
 

@@ -66,7 +66,7 @@ curl -H "X-API-Key: $TC_KEY" \
 | total | integer or null | Matches before paging. |
 | limit | integer or null | Page size applied, after plan limits. |
 | offset | integer or null | Rows skipped. |
-| query | string or null | The search text as used, after normalisation. |
+| query | string or null | The search text as used, after normalization. |
 | entity_type | string or null | Echo of the entity_type filter; null when none was given. |
 | entity_type_relaxed | boolean or null | True when nothing matched the requested type and the hits are of other types. |
 | note | string or null | Says when a fallback produced the results, e.g. matches of every type or leak-site groups. |

@@ -103,9 +103,9 @@ Allow the domain locally, then report it at [/corrections](https://threatcluster
 
 The free files carry values only. The reason each domain was kept, its sources and categories come with an [API key](https://threatcluster.io/api) on Starter.
 
-## Licence
+## License
 
-Free to use in your own environment and in non-commercial community defence, with attribution. Redistributing in a commercial product needs a [licence](https://threatcluster.io/terms#data-licensing).
+Free to use in your own environment and in non-commercial community defense, with attribution. Redistributing in a commercial product needs a [license](https://threatcluster.io/terms#data-licensing).
 
 ## FAQ
 

@@ -85,7 +85,7 @@ One free stack for triaging an alert, in order. Each fits in a SOAR playbook's H
 
 ### Blocking with no key
 
-ThreatCluster's public lists are plain text, such as `https://threatcluster.io/api/iocs/public/domains.txt` (663 domains on 1 December 2026). Use them free in your own environment; commercial redistribution needs a licence.
+ThreatCluster's public lists are plain text, such as `https://threatcluster.io/api/iocs/public/domains.txt` (663 domains on 1 December 2026). Use them free in your own environment; commercial redistribution needs a license.
 
 ## ThreatCluster plans
 
@@ -103,7 +103,7 @@ Which free threat intelligence API has the biggest free quota?
 As of December 2026, AbuseIPDB (1,000 IP checks a day) and VirusTotal's Public API (500 requests a day, 4 a minute). AlienVault OTX publishes no quota in its API docs.
 
 Can I use free threat intelligence APIs commercially?
-Not always: OTX is free for non-commercial use, and VirusTotal's Public API bars commercial products and services. ThreatCluster's public feeds are free in your own environment; commercial redistribution needs a licence.
+Not always: OTX is free for non-commercial use, and VirusTotal's Public API bars commercial products and services. ThreatCluster's public feeds are free in your own environment; commercial redistribution needs a license.
 
 Which free API should I use to check if an IP is malicious?
 AbuseIPDB for crowd-sourced abuse reports, GreyNoise to see if the IP is mass-scanning the internet, and ThreatCluster for the incidents it appeared in. Many teams use two or three.
