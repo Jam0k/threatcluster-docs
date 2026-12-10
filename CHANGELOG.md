@@ -2,6 +2,10 @@
 
 What changed in these docs on each sync from threatcluster.io.
 
+## 2026-12-10
+
+Changed: `scripts-and-examples/exploited-this-week.md`
+
 ## 2026-12-09
 
 Changed: `api/openapi.json`, `api/reference/account.md`, `api/reference/darkweb.md`, `api/reference/entities.md`, `api/reference/feeds.md`, `api/reference/monitoring.md`, `api/reference/mssp.md`, `api/reference/threats.md`, `guides/alerts.md`, `guides/free-malicious-domain-blocklist-dns.md`, `guides/free-threat-intelligence-apis-compared.md`, `guides/getting-started.md`, `guides/is-this-cve-exploited.md`, `guides/my-assets.md`, `guides/ransomware-monitoring.md`, `guides/track-ransomware-leak-sites.md`, `integrations/mcp.md`, `integrations/n8n.md`, `integrations/openai.md`, `overview/api.md`, `overview/feeds.md`, `overview/formats.md`, `overview/get-started.md`, `overview/guides.md`, `overview/pricing.md`, `scripts-and-examples/exploited-this-week.md`
