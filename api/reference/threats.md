@@ -1,10 +1,10 @@
 # Threats endpoints
 
-> Deduplicated, scored threat incidents with articles, entities, IOCs and STIX 2.1 export. 9 endpoints with parameters, response fields and credit costs.
+> Deduplicated, scored threat incidents with articles, entities, IOCs and STIX 2.1 export. 11 endpoints with parameters, response fields and credit costs.
 
 Incident clusters: one deduplicated, scored record per story, with its articles, entities, IOCs and STIX export.
 
-Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 6 December 2026 · [Report an error](https://threatcluster.io/corrections)
+Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 12 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
 [OpenAPI reference](https://threatcluster.io/api/public/v1/docs) · [API reference index](https://threatcluster.io/about/api-reference)
 
@@ -21,6 +21,8 @@ Paths are under https://threatcluster.io/api/public/v1. Cost is credits per call
 | GET | /d3fend/{d3fend_id} | 1 | threats:read |
 | GET | /threats/{identifier} | 1 | threats:read |
 | GET | /threats/{identifier}/attack-flow | 3 | threats:read |
+| GET | /threats/{identifier}/graph | 1 | threats:read |
+| GET | /threats/{identifier}/hunt-queries | 5 | threats:read |
 | GET | /threats/{identifier}/iocs | 1 | iocs:read |
 | GET | /threats/{identifier}/stix | 3 | threats:read |
 
@@ -338,11 +340,11 @@ Real data as served on 6 December 2026, trimmed for length.
 
 ## GET · /early-warning
 
-Early warning: single-source disclosures before the press covers them
+Early warning: stories likely to reach the security press, flagged hours before
 
 1 credit per call · scope `threats:read`
 
-Early-warning clusters: stories that currently rest on ONE trusted source (a researcher disclosure, a vendor advisory, a CERT notice, a Hacker News warning) and would otherwise wait for a second publisher before getting a page. `early_signal` is true while that is still the case; the cluster stays in this list after corroboration, since it started here.
+Early warnings: stories our model expects the security press to cover soon. Each new story is scored about an hour after it reaches ThreatCluster; about three a day are flagged, and `early_signal` is true on them. In testing a flag came a median 13 hours before the first security outlet, and a bit under 40% of flags were covered within three days.
 
 Same shape and parameters as /threats, newest first. Costs the same as a /threats call.
 
@@ -671,7 +673,7 @@ Incident clusters in a time window, trending or newest first, each with its thre
 | keyword | query | string | no |  | Only clusters that mention this keyword. |
 | ingested_since | query | string | no |  | ISO-8601 timestamp. Only rows that arrived or changed in our store after it, whatever their story date. Use it as a cursor set to your last poll time. |
 | since | query | string | no |  | ISO-8601 timestamp. Only clusters with reporting newer than this. For pollers: pass the newest timestamp you saw last run, so one call covers the gap instead of re-reading the window. |
-| early_signal | query | integer | no | 0 | 1 to return only early-signal clusters: stories that still rest on one trusted source. Same as GET /early-warning without the corroborated ones. |
+| early_signal | query | integer | no | 0 | 1 to return only early warnings: stories our model expects the security press to cover soon, flagged about an hour after they reach ThreatCluster. Same as GET /early-warning. |
 
 ### Request
 
@@ -700,7 +702,7 @@ curl -H "X-API-Key: $TC_KEY" \
 | threats[].geopolitical_score | number or null | 0 to 100. Geopolitical relevance (state actors, conflicts, sanctions). Carries 10% of threat_score. |
 | threats[].actionability_score | number or null | 0 to 100. How much a defender can act on it now (patches, IOCs, detections). Carries 15% of threat_score. |
 | threats[].severity_reason | string or null | One-line reason for the severity assessment. |
-| threats[].early_signal | boolean or null | True while the story rests on one trusted source. Cleared when a second independent publisher covers it. |
+| threats[].early_signal | boolean or null | True when the story is an early warning: our model expects the security press to cover it soon. Set about an hour after the story reaches ThreatCluster. |
 | threats[].breaking_at | string or null | When the cluster met the breaking bar (5 independent sources within 3 hours of the first report, or 10 within 6). Null if it never did. |
 | threats[].breaking_reason | string or null | Why the cluster was marked breaking, in words. |
 | threats[].keywords | array or null | Keywords extracted from the cluster's articles. |
@@ -713,7 +715,7 @@ curl -H "X-API-Key: $TC_KEY" \
 | threats[].recent_article_count_12h | integer or null | Articles added in the last 12 hours. |
 | threats[].recent_article_count_6h | integer or null | Articles added in the last 6 hours. |
 | threats[].insights_count | integer or null | Analyst insights posted on the cluster. Paid keys only. |
-| threats[].articles | array or null | Articles in the cluster, each {title, source, pub_date, url, is_primary, kind}. |
+| threats[].articles | array or null | Articles in the cluster, each {title, source, pub_date, url, is_primary, kind}. Sort by pub_date for the article timeline (who reported what, when). |
 | threats[].entities | object or null | Entities named in the cluster, keyed by type (cve, malware, apt_group, company, country, industry and so on), each a list of values. |
 | count | integer or null | Rows in this response. |
 | total | integer or null | Rows matching the filters before paging, when known. |
@@ -860,8 +862,8 @@ curl -H "X-API-Key: $TC_KEY" \
 | parent_id | string or null | Parent technique id |
 | parent_label | string or null | Parent technique name |
 | url | string | Technique page on d3fend.mitre.org |
-| artifacts | array | Digital artifacts the technique acts on |
-| artifacts[].label | string | Artifact name |
+| artifacts | array | Digital artefacts the technique acts on |
+| artifacts[].label | string | Artefact name |
 | artifacts[].relation | string | How the technique relates to it |
 | synonyms | array | Other names |
 | kb_article | string | MITRE knowledge-base text; empty if none |
@@ -933,7 +935,7 @@ curl -H "X-API-Key: $TC_KEY" \
 | geopolitical_score | number or null | 0 to 100. Geopolitical relevance (state actors, conflicts, sanctions). Carries 10% of threat_score. |
 | actionability_score | number or null | 0 to 100. How much a defender can act on it now (patches, IOCs, detections). Carries 15% of threat_score. |
 | severity_reason | string or null | One-line reason for the severity assessment. |
-| early_signal | boolean or null | True while the story rests on one trusted source. Cleared when a second independent publisher covers it. |
+| early_signal | boolean or null | True when the story is an early warning: our model expects the security press to cover it soon. Set about an hour after the story reaches ThreatCluster. |
 | breaking_at | string or null | When the cluster met the breaking bar (5 independent sources within 3 hours of the first report, or 10 within 6). Null if it never did. |
 | breaking_reason | string or null | Why the cluster was marked breaking, in words. |
 | keywords | array or null | Keywords extracted from the cluster's articles. |
@@ -946,7 +948,7 @@ curl -H "X-API-Key: $TC_KEY" \
 | recent_article_count_12h | integer or null | Articles added in the last 12 hours. |
 | recent_article_count_6h | integer or null | Articles added in the last 6 hours. |
 | insights_count | integer or null | Analyst insights posted on the cluster. Paid keys only. |
-| articles | array or null | Articles in the cluster, each {title, source, pub_date, url, is_primary, kind}. |
+| articles | array or null | Articles in the cluster, each {title, source, pub_date, url, is_primary, kind}. Sort by pub_date for the article timeline (who reported what, when). |
 | entities | object or null | Entities named in the cluster, keyed by type (cve, malware, apt_group, company, country, industry and so on), each a list of values. |
 
 ### Example response
@@ -1164,7 +1166,7 @@ Stored attack flow (CTID Attack Flow) for a cluster
 
 3 credits per call · scope `threats:read`
 
-The stored attack flow for an incident, in the CTID Attack Flow format: the attacker's steps in order, mapped to MITRE ATT&CK. Returns 404 when none has been built.
+The stored attack flow for an incident, in the CTID Attack Flow format: the attacker's steps in order, mapped to MITRE ATT&CK, each with the articles that report it and matching MITRE D3FEND countermeasures. Returns 404 when none has been built.
 
 ### Parameters
 
@@ -1286,6 +1288,50 @@ Real data as served on 6 December 2026, trimmed for length.
   "model": "claude-haiku-5-5",
   "generated_at": "2026-12-04T12:41:32.004052+00:00"
 }
+```
+
+## GET · /threats/{identifier}/graph
+
+Threat graph for a cluster
+
+1 credit per call · scope `threats:read`
+
+The cluster's entities as a graph: nodes (actors, malware, tools, CVEs, techniques, indicators, targets) and the edges between them (uses, exploits, targets, indicates, related-to), the same graph the cluster page draws.
+
+### Parameters
+
+| Name | In | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- | --- |
+| identifier | path | string | yes |  | Cluster id: the full UUID or the 8-character short id. |
+
+### Request
+
+```
+curl -H "X-API-Key: $TC_KEY" \
+  "https://threatcluster.io/api/public/v1/threats/{identifier}/graph"
+```
+
+## GET · /threats/{identifier}/hunt-queries
+
+Threat hunting queries (KQL, Splunk, Sigma) for a cluster
+
+5 credits per call · scope `threats:read`
+
+Hunting queries built from this story's own indicators and the behavior its articles describe.
+
+Each query is written once as a Sigma rule, converted to Microsoft KQL and Splunk SPL with pySigma (unknown fields are rejected), then reviewed against the story. Generated on the first request and kept for 30 days. Test before deploying. Starter plan and above.
+
+### Parameters
+
+| Name | In | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- | --- |
+| identifier | path | string | yes |  | Cluster id: the full UUID or the 8-character short id. |
+
+### Request
+
+```
+curl -H "X-API-Key: $TC_KEY" \
+  "https://threatcluster.io/api/public/v1/threats/{identifier}/hunt-queries"
 ```
 
 ## GET · /threats/{identifier}/iocs
@@ -1477,7 +1523,7 @@ How do I poll only new stories?
 Pass since (or ingested_since, where the endpoint has it) set to the newest timestamp you stored last run. You pay for one call, not for re-reading the whole window, and ingested_since also catches rows that changed after you first saw them.
 
 Which endpoint should I use: /threats, /breaking or /early-warning?
-/threats lists everything in a window; /breaking only stories that five or more independent sources picked up within three hours (ten within six); /early-warning stories that started on one trusted source, before others covered them. All three return the same shape and cost 1 credit.
+/threats lists everything in a window; /breaking only stories that five or more independent sources picked up within three hours (ten within six); /early-warning stories our model expects the security press to cover soon, flagged about an hour after they reach ThreatCluster. All three return the same shape and cost 1 credit.
 
 What does a free key get?
 Free keys cover the last 7 days, with at most 10 rows a list and trimmed records; an older record returns 403 lookback_exceeded. Starter has 90 days of history, Growth and Business the full archive.

@@ -32,7 +32,7 @@ https://threatcluster.io/feed.xml
 
 ### Early warning
 
-Every 15 minutes: stories with one trusted source so far, as on [/early-warning](https://threatcluster.io/early-warning).
+Every 15 minutes: early warnings, stories our model expects the security press to cover soon, as on [/early-warning](https://threatcluster.io/early-warning).
 
 Titled `[Early signal, one source]` until a second publisher covers them, then `[Corroborated]`.
 

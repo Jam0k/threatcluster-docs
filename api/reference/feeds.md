@@ -4,7 +4,7 @@
 
 Saved feeds built from typed entities or keywords (Starter and up), and the watched keywords behind feed_type=my_feed (every plan).
 
-Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 6 December 2026 · [Report an error](https://threatcluster.io/corrections)
+Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 12 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
 [OpenAPI reference](https://threatcluster.io/api/public/v1/docs) · [API reference index](https://threatcluster.io/about/api-reference)
 
@@ -81,7 +81,7 @@ curl -H "X-API-Key: $TC_KEY" \
 | items[].geopolitical_score | number or null | 0 to 100. Geopolitical relevance (state actors, conflicts, sanctions). Carries 10% of threat_score. |
 | items[].actionability_score | number or null | 0 to 100. How much a defender can act on it now (patches, IOCs, detections). Carries 15% of threat_score. |
 | items[].severity_reason | string or null | One-line reason for the severity assessment. |
-| items[].early_signal | boolean or null | True while the story rests on one trusted source. Cleared when a second independent publisher covers it. |
+| items[].early_signal | boolean or null | True when the story is an early warning: our model expects the security press to cover it soon. Set about an hour after the story reaches ThreatCluster. |
 | items[].breaking_at | string or null | When the cluster met the breaking bar (5 independent sources within 3 hours of the first report, or 10 within 6). Null if it never did. |
 | items[].breaking_reason | string or null | Why the cluster was marked breaking, in words. |
 | items[].keywords | array or null | Keywords extracted from the cluster's articles. |
@@ -94,7 +94,7 @@ curl -H "X-API-Key: $TC_KEY" \
 | items[].recent_article_count_12h | integer or null | Articles added in the last 12 hours. |
 | items[].recent_article_count_6h | integer or null | Articles added in the last 6 hours. |
 | items[].insights_count | integer or null | Analyst insights posted on the cluster. Paid keys only. |
-| items[].articles | array or null | Articles in the cluster, each {title, source, pub_date, url, is_primary, kind}. |
+| items[].articles | array or null | Articles in the cluster, each {title, source, pub_date, url, is_primary, kind}. Sort by pub_date for the article timeline (who reported what, when). |
 | items[].entities | object or null | Entities named in the cluster, keyed by type (cve, malware, apt_group, company, country, industry and so on), each a list of values. |
 | count | integer or null | Items in this response. |
 | total | integer or null | Matching items before paging, as counted by the feed query (before since filtering). |

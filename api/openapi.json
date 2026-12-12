@@ -183,11 +183,11 @@
       "required": false,
       "schema": {
        "type": "integer",
-       "description": "1 to return only early-signal clusters: stories that still rest on one trusted source. Same as GET /early-warning without the corroborated ones.",
+       "description": "1 to return only early warnings: stories our model expects the security press to cover soon, flagged about an hour after they reach ThreatCluster. Same as GET /early-warning.",
        "default": 0,
        "title": "Early Signal"
       },
-      "description": "1 to return only early-signal clusters: stories that still rest on one trusted source. Same as GET /early-warning without the corroborated ones."
+      "description": "1 to return only early warnings: stories our model expects the security press to cover soon, flagged about an hour after they reach ThreatCluster. Same as GET /early-warning."
      }
     ],
     "responses": {
@@ -318,8 +318,8 @@
     "tags": [
      "threats"
     ],
-    "summary": "Early warning: single-source disclosures before the press covers them",
-    "description": "Early-warning clusters: stories that currently rest on ONE trusted source\n(a researcher disclosure, a vendor advisory, a CERT notice, a Hacker News\nwarning) and would otherwise wait for a second publisher before getting a\npage. `early_signal` is true while that is still the case; the cluster\nstays in this list after corroboration, since it started here.\n\nSame shape and parameters as /threats, newest first. Costs the same as a\n/threats call.",
+    "summary": "Early warning: stories likely to reach the security press, flagged hours before",
+    "description": "Early warnings: stories our model expects the security press to cover\nsoon. Each new story is scored about an hour after it reaches\nThreatCluster; about three a day are flagged, and `early_signal` is true on\nthem. In testing a flag came a median 13 hours before the first security\noutlet, and a bit under 40% of flags were covered within three days.\n\nSame shape and parameters as /threats, newest first. Costs the same as a\n/threats call.",
     "operationId": "public_get_early_warning_api_public_v1_early_warning_get",
     "parameters": [
      {
@@ -5106,7 +5106,93 @@
       }
      }
     },
-    "description": "The stored attack flow for an incident, in the CTID Attack Flow format: the attacker's steps in order, mapped to MITRE ATT&CK. Returns 404 when none has been built."
+    "description": "The stored attack flow for an incident, in the CTID Attack Flow format: the attacker's steps in order, mapped to MITRE ATT&CK, each with the articles that report it and matching MITRE D3FEND countermeasures. Returns 404 when none has been built."
+   }
+  },
+  "/api/public/v1/threats/{identifier}/hunt-queries": {
+   "get": {
+    "tags": [
+     "threats"
+    ],
+    "summary": "Threat hunting queries (KQL, Splunk, Sigma) for a cluster",
+    "description": "Hunting queries built from this story's own indicators and the behavior its articles describe.\n\nEach query is written once as a Sigma rule, converted to Microsoft KQL and Splunk SPL with\npySigma (unknown fields are rejected), then reviewed against the story. Generated on the first\nrequest and kept for 30 days. Test before deploying. Starter plan and above.",
+    "operationId": "public_cluster_hunt_queries_api_public_v1_threats__identifier__hunt_queries_get",
+    "parameters": [
+     {
+      "name": "identifier",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "Cluster id: the full UUID or the 8-character short id.",
+       "title": "Identifier"
+      },
+      "description": "Cluster id: the full UUID or the 8-character short id."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/public/v1/threats/{identifier}/graph": {
+   "get": {
+    "tags": [
+     "threats"
+    ],
+    "summary": "Threat graph for a cluster",
+    "description": "The cluster's entities as a graph: nodes (actors, malware, tools, CVEs, techniques,\nindicators, targets) and the edges between them (uses, exploits, targets, indicates,\nrelated-to), the same graph the cluster page draws.",
+    "operationId": "public_cluster_graph_api_public_v1_threats__identifier__graph_get",
+    "parameters": [
+     {
+      "name": "identifier",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "Cluster id: the full UUID or the 8-character short id.",
+       "title": "Identifier"
+      },
+      "description": "Cluster id: the full UUID or the 8-character short id."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
    }
   },
   "/api/public/v1/vulnerabilities/{cve_id}/attack-flow": {
@@ -12935,7 +13021,7 @@
        }
       ],
       "title": "Early Signal",
-      "description": "True while the story rests on one trusted source. Cleared when a second independent publisher covers it."
+      "description": "True when the story is an early warning: our model expects the security press to cover it soon. Set about an hour after the story reaches ThreatCluster."
      },
      "breaking_at": {
       "anyOf": [
@@ -13103,7 +13189,7 @@
        }
       ],
       "title": "Articles",
-      "description": "Articles in the cluster, each {title, source, pub_date, url, is_primary, kind}."
+      "description": "Articles in the cluster, each {title, source, pub_date, url, is_primary, kind}. Sort by pub_date for the article timeline (who reported what, when)."
      },
      "entities": {
       "anyOf": [
@@ -13350,7 +13436,7 @@
        }
       ],
       "title": "Early Signal",
-      "description": "True while the story rests on one trusted source. Cleared when a second independent publisher covers it."
+      "description": "True when the story is an early warning: our model expects the security press to cover it soon. Set about an hour after the story reaches ThreatCluster."
      },
      "breaking_at": {
       "anyOf": [
@@ -13518,7 +13604,7 @@
        }
       ],
       "title": "Articles",
-      "description": "Articles in the cluster, each {title, source, pub_date, url, is_primary, kind}."
+      "description": "Articles in the cluster, each {title, source, pub_date, url, is_primary, kind}. Sort by pub_date for the article timeline (who reported what, when)."
      },
      "entities": {
       "anyOf": [

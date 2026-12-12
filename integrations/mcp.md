@@ -135,7 +135,7 @@ Costs are API credits. An empty result or an error is refunded.
 | search_everything | clusters, entity profiles and dark-web hits in one call | GET /search | 5 a search (a miss retries word by word) |
 | newest_threats | what is new in 1h / 24h / 7d / 30d, by first report or by momentum | GET /threats | 1 |
 | daily_brief | a morning or weekly brief in one call: top stories, early warnings, KEV adds, ransomware activity, your watch feed | six reads | about 6 |
-| early_signals | single-source early warnings before wider coverage, or stories that broke across several sources within hours | GET /early-warning, GET /breaking | 1 |
+| early_signals | early warnings (stories our model expects the security press to cover soon), or stories that broke across several sources within hours | GET /early-warning, GET /breaking | 1 |
 | get_threat | one cluster in full: summary, timeline, articles, entities; include_iocs adds validated indicators | GET /threats/{identifier}, GET /threats/{identifier}/iocs | 1 (+1 with include_iocs) |
 | lookup_ioc | up to 25 IPs, domains, URLs or hashes: the reports that name each one, its categories and confidence | GET /iocs/lookup | 1 each |
 | recent_iocs | newly reported validated indicators with the reason each was judged malicious | GET /iocs/feed | up to 3 |
