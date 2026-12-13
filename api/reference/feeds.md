@@ -81,7 +81,7 @@ curl -H "X-API-Key: $TC_KEY" \
 | items[].geopolitical_score | number or null | 0 to 100. Geopolitical relevance (state actors, conflicts, sanctions). Carries 10% of threat_score. |
 | items[].actionability_score | number or null | 0 to 100. How much a defender can act on it now (patches, IOCs, detections). Carries 15% of threat_score. |
 | items[].severity_reason | string or null | One-line reason for the severity assessment. |
-| items[].early_signal | boolean or null | True when the story is an early warning: our model expects the security press to cover it soon. Set about an hour after the story reaches ThreatCluster. |
+| items[].early_signal | boolean or null | True when the story is an early warning: we expect the security press to cover it soon. Set about an hour after the story reaches ThreatCluster. |
 | items[].breaking_at | string or null | When the cluster met the breaking bar (5 independent sources within 3 hours of the first report, or 10 within 6). Null if it never did. |
 | items[].breaking_reason | string or null | Why the cluster was marked breaking, in words. |
 | items[].keywords | array or null | Keywords extracted from the cluster's articles. |

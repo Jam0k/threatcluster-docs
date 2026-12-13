@@ -183,11 +183,11 @@
       "required": false,
       "schema": {
        "type": "integer",
-       "description": "1 to return only early warnings: stories our model expects the security press to cover soon, flagged about an hour after they reach ThreatCluster. Same as GET /early-warning.",
+       "description": "1 to return only early warnings: stories we expect the security press to cover soon, flagged about an hour after they reach ThreatCluster. Same as GET /early-warning.",
        "default": 0,
        "title": "Early Signal"
       },
-      "description": "1 to return only early warnings: stories our model expects the security press to cover soon, flagged about an hour after they reach ThreatCluster. Same as GET /early-warning."
+      "description": "1 to return only early warnings: stories we expect the security press to cover soon, flagged about an hour after they reach ThreatCluster. Same as GET /early-warning."
      }
     ],
     "responses": {
@@ -319,7 +319,7 @@
      "threats"
     ],
     "summary": "Early warning: stories likely to reach the security press, flagged hours before",
-    "description": "Early warnings: stories our model expects the security press to cover\nsoon. Each new story is scored about an hour after it reaches\nThreatCluster; about three a day are flagged, and `early_signal` is true on\nthem. In testing a flag came a median 13 hours before the first security\noutlet, and a bit under 40% of flags were covered within three days.\n\nSame shape and parameters as /threats, newest first. Costs the same as a\n/threats call.",
+    "description": "Early warnings: stories we expect the security press to cover\nsoon. Each new story is scored about an hour after it reaches\nThreatCluster; about three a day are flagged, and `early_signal` is true on\nthem. In testing a flag came a median 13 hours before the first security\noutlet, and a bit under 40% of flags were covered within three days.\n\nSame shape and parameters as /threats, newest first. Costs the same as a\n/threats call.",
     "operationId": "public_get_early_warning_api_public_v1_early_warning_get",
     "parameters": [
      {
@@ -13021,7 +13021,7 @@
        }
       ],
       "title": "Early Signal",
-      "description": "True when the story is an early warning: our model expects the security press to cover it soon. Set about an hour after the story reaches ThreatCluster."
+      "description": "True when the story is an early warning: we expect the security press to cover it soon. Set about an hour after the story reaches ThreatCluster."
      },
      "breaking_at": {
       "anyOf": [
@@ -13436,7 +13436,7 @@
        }
       ],
       "title": "Early Signal",
-      "description": "True when the story is an early warning: our model expects the security press to cover it soon. Set about an hour after the story reaches ThreatCluster."
+      "description": "True when the story is an early warning: we expect the security press to cover it soon. Set about an hour after the story reaches ThreatCluster."
      },
      "breaking_at": {
       "anyOf": [

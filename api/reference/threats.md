@@ -344,7 +344,7 @@ Early warning: stories likely to reach the security press, flagged hours before
 
 1 credit per call · scope `threats:read`
 
-Early warnings: stories our model expects the security press to cover soon. Each new story is scored about an hour after it reaches ThreatCluster; about three a day are flagged, and `early_signal` is true on them. In testing a flag came a median 13 hours before the first security outlet, and a bit under 40% of flags were covered within three days.
+Early warnings: stories we expect the security press to cover soon. Each new story is scored about an hour after it reaches ThreatCluster; about three a day are flagged, and `early_signal` is true on them. In testing a flag came a median 13 hours before the first security outlet, and a bit under 40% of flags were covered within three days.
 
 Same shape and parameters as /threats, newest first. Costs the same as a /threats call.
 
@@ -673,7 +673,7 @@ Incident clusters in a time window, trending or newest first, each with its thre
 | keyword | query | string | no |  | Only clusters that mention this keyword. |
 | ingested_since | query | string | no |  | ISO-8601 timestamp. Only rows that arrived or changed in our store after it, whatever their story date. Use it as a cursor set to your last poll time. |
 | since | query | string | no |  | ISO-8601 timestamp. Only clusters with reporting newer than this. For pollers: pass the newest timestamp you saw last run, so one call covers the gap instead of re-reading the window. |
-| early_signal | query | integer | no | 0 | 1 to return only early warnings: stories our model expects the security press to cover soon, flagged about an hour after they reach ThreatCluster. Same as GET /early-warning. |
+| early_signal | query | integer | no | 0 | 1 to return only early warnings: stories we expect the security press to cover soon, flagged about an hour after they reach ThreatCluster. Same as GET /early-warning. |
 
 ### Request
 
@@ -702,7 +702,7 @@ curl -H "X-API-Key: $TC_KEY" \
 | threats[].geopolitical_score | number or null | 0 to 100. Geopolitical relevance (state actors, conflicts, sanctions). Carries 10% of threat_score. |
 | threats[].actionability_score | number or null | 0 to 100. How much a defender can act on it now (patches, IOCs, detections). Carries 15% of threat_score. |
 | threats[].severity_reason | string or null | One-line reason for the severity assessment. |
-| threats[].early_signal | boolean or null | True when the story is an early warning: our model expects the security press to cover it soon. Set about an hour after the story reaches ThreatCluster. |
+| threats[].early_signal | boolean or null | True when the story is an early warning: we expect the security press to cover it soon. Set about an hour after the story reaches ThreatCluster. |
 | threats[].breaking_at | string or null | When the cluster met the breaking bar (5 independent sources within 3 hours of the first report, or 10 within 6). Null if it never did. |
 | threats[].breaking_reason | string or null | Why the cluster was marked breaking, in words. |
 | threats[].keywords | array or null | Keywords extracted from the cluster's articles. |
@@ -935,7 +935,7 @@ curl -H "X-API-Key: $TC_KEY" \
 | geopolitical_score | number or null | 0 to 100. Geopolitical relevance (state actors, conflicts, sanctions). Carries 10% of threat_score. |
 | actionability_score | number or null | 0 to 100. How much a defender can act on it now (patches, IOCs, detections). Carries 15% of threat_score. |
 | severity_reason | string or null | One-line reason for the severity assessment. |
-| early_signal | boolean or null | True when the story is an early warning: our model expects the security press to cover it soon. Set about an hour after the story reaches ThreatCluster. |
+| early_signal | boolean or null | True when the story is an early warning: we expect the security press to cover it soon. Set about an hour after the story reaches ThreatCluster. |
 | breaking_at | string or null | When the cluster met the breaking bar (5 independent sources within 3 hours of the first report, or 10 within 6). Null if it never did. |
 | breaking_reason | string or null | Why the cluster was marked breaking, in words. |
 | keywords | array or null | Keywords extracted from the cluster's articles. |
@@ -1523,7 +1523,7 @@ How do I poll only new stories?
 Pass since (or ingested_since, where the endpoint has it) set to the newest timestamp you stored last run. You pay for one call, not for re-reading the whole window, and ingested_since also catches rows that changed after you first saw them.
 
 Which endpoint should I use: /threats, /breaking or /early-warning?
-/threats lists everything in a window; /breaking only stories that five or more independent sources picked up within three hours (ten within six); /early-warning stories our model expects the security press to cover soon, flagged about an hour after they reach ThreatCluster. All three return the same shape and cost 1 credit.
+/threats lists everything in a window; /breaking only stories that five or more independent sources picked up within three hours (ten within six); /early-warning stories we expect the security press to cover soon, flagged about an hour after they reach ThreatCluster. All three return the same shape and cost 1 credit.
 
 What does a free key get?
 Free keys cover the last 7 days, with at most 10 rows a list and trimmed records; an older record returns 403 lookback_exceeded. Starter has 90 days of history, Growth and Business the full archive.

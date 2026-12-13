@@ -2,6 +2,10 @@
 
 What changed in these docs on each sync from threatcluster.io.
 
+## 2026-12-13
+
+Changed: `api/openapi.json`, `api/reference/feeds.md`, `api/reference/threats.md`, `integrations/mcp.md`, `overview/feeds.md`, `scripts-and-examples/exploited-this-week.md`
+
 ## 2026-12-12
 
 Changed: `api/openapi.json`, `api/reference/feeds.md`, `api/reference/index.md`, `api/reference/threats.md`, `integrations/mcp.md`, `overview/feeds.md`, `scripts-and-examples/exploited-this-week.md`
