@@ -86,7 +86,7 @@ In the web platform
 | Intelligence |  |  |  |  |
 | Smart analysis and timeline | Short summary, 3 events | ✓ | ✓ | ✓ |
 | Threat scoring (0 to 100, with four sub-scores) | ✓ | ✓ | ✓ | ✓ |
-| Full analyst platform (attack flows, threat graph, D3FEND, CWE, exploit tracking, link enrichment, X intelligence, Explore over 30 days) | Not included | ✓ | ✓ | ✓ |
+| Full analyst platform (attack flows, threat graph, D3FEND, CWE, exploit tracking, link enrichment, Explore over 30 days) | Not included | ✓ | ✓ | ✓ |
 | Dark web |  |  |  |  |
 | Ransomware leak-site tracking (victims, groups, sectors, countries) | API: last 7 days, 10 rows | ✓ | ✓ | ✓ |
 | Ransomware watch alerts (domains or company names; in-app, email, webhook) | Not included | Not included | 100 watched | 250 per customer |
