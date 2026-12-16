@@ -22,7 +22,7 @@ Open [Settings → Alerts & notifications → Rules](https://threatcluster.io/se
 
 ### Conditions and the preview
 
-Conditions combine with all of, any of or none of, and groups can sit inside groups. As you edit, the rule is read back in plain English and run against the last 30 days.
+Conditions combine with all of, any of or none of, and groups can sit inside groups. Switch the **and** between two conditions to **or** to accept either one, such as a product that is on CISA KEV or has a public exploit. As you edit, the rule is read back in plain English and run against the last 30 days.
 
 The preview counts each match once: stories by when first seen, CVEs by publication date and listings by when they were discovered. Delisted listings are left out.
 
