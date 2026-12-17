@@ -2,6 +2,10 @@
 
 What changed in these docs on each sync from threatcluster.io.
 
+## 2026-12-17
+
+Changed: `api/openapi.json`, `overview/pricing.md`, `scripts-and-examples/exploited-this-week.md`
+
 ## 2026-12-16
 
 Changed: `guides/alerts.md`, `scripts-and-examples/exploited-this-week.md`

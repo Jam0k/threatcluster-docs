@@ -55,7 +55,7 @@ The full archive and higher limits.
 - **Bulk export of ransomware victims**: CSV or JSONL, the full archive
 - **25 alert rules**, 10 webhooks
 
-[Choose Growth](https://threatcluster.io/auth/login?signup=1)
+[Choose Growth](https://threatcluster.io/auth/login?signup=1&returnTo=%2Fupgrade%2Fgrowth)
 
 ### Business
 
