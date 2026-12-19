@@ -130,7 +130,7 @@ Import it: [`trigger-alert.json`](https://github.com/Jam0k/n8n-nodes-threatclust
 | New Leak-Site Victim | Sector |
 | New Exploited CVE | Severity |
 
-On a free key, leak-site data is 24 hours behind; Starter is real time.
+On a free key, leak-site data is 72 hours behind; Starter is real time.
 
 The trigger polls with `since` and keeps a set of seen ids. It primes itself on the first run and treats a `429` as "try again next interval".
 

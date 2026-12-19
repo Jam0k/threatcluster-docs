@@ -54,7 +54,7 @@ curl -s "https://threatcluster.io/api/public/v1/darkweb/ransomware/victims?group
 
 | Plan | Window | Delay |
 | --- | --- | --- |
-| Free | Last 7 days, 10 rows per request | 24 hours |
+| Free | Last 7 days, 10 rows per request | 72 hours |
 | Starter | 90 days | Real time |
 | Growth and Business | Whole archive | Real time |
 
@@ -113,7 +113,7 @@ What does it mean when a listing is delisted?
 The post was taken down from the leak site. That can follow a payment, a negotiation, a mistaken listing or the site going offline.
 
 What does a free key see?
-Free keys get the last 7 days of listings, 10 rows per request, 24 hours behind. Starter goes back 90 days in real time, and Growth and Business reach the whole archive.
+Free keys get the last 7 days of listings, 10 rows per request, 72 hours behind. Starter goes back 90 days in real time, and Growth and Business reach the whole archive.
 
 How far back do the listings go?
 ThreatCluster has shown leak-site listings since January 2026, and its records go back to January 2024: 23,992 listings in all on 1 December 2026.

@@ -96,7 +96,7 @@ Onion rows carry the page title, claimed operator, status, language, login or ca
 
 ### Access
 
-| No key | Free keys get the last 7 days, 10 rows per request and listing fields only, 24 hours behind. |
+| No key | Free keys get the last 7 days, 10 rows per request and listing fields only, 72 hours behind. |
 | --- | --- |
 | Free key | The same through /darkweb/ransomware/victims. Get a free API key. |
 | Starter | 90 days in real time, with legal name, headquarters and data size where the post had them. |

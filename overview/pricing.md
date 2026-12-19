@@ -9,53 +9,55 @@ Prices in US dollars, as of 1 December 2026.
 
 ## Plans
 
-Show what each plan includes in [Platform](?#plans) · [API](?view=api#plans)
-
-What you get in the web app. Switch to API for the API limits.
+Every plan works in the web app, in Claude or ChatGPT and over the API.
 
 ### Free
 
 $0
 
-Reading, evaluation and personal use.
+For trying it out.
 
 - **Every story and entity page**, open to read
 - **3 watched keywords** and a personalized daily digest
-- **Threat scoring**, first 3 timeline events
-- **1 collection** of 10 items
+- **Claude, ChatGPT and the API**: every read endpoint
+- **10 rows per request**, headline fields only
+- **Leak-site listings 72 hours late**, no watch on your company
+- **100 API credits a day**, last 7 days of history
 
 [Start free](https://threatcluster.io/auth/login?signup=1)
 
-### Starter 7-day free trial
+### Starter
 
 $19 / month
 
 or $190 a year, two months free
 
-Internal business use.
+For one analyst watching their own company.
 
+- **Leak-site watch for your own company**: its name and its domain
+- **Alerts** in-app, by email or webhook
 - **Full analyst platform**: smart analysis, full timelines, attack flows, threat graph
-- **Ransomware leak-site tracking**: groups, victims and history
-- **10 ransomware watches**, alerts in-app, by email or webhook
 - **Unlimited keywords**, 5 saved feeds, 5 alert rules, 3 webhooks
-- **IOC exports** (TXT, CSV, JSON, STIX 2.1), 5 collections
+- **IOC exports** (TXT, CSV, JSON, STIX 2.1) and TAXII 2.1
+- **1,000 API credits a day**, 90 days of history
 
 [Start the 7-day trial](https://threatcluster.io/auth/login?signup=1&returnTo=%2Ftrial%2Fstarter%3Fsrc%3Dpricing)
 
-### Growth
+### Growth Recommended
 
 $59 / month
 
 or $590 a year, two months free
 
-The full archive and higher limits.
+For teams watching their suppliers and their stack.
 
 - **Everything in Starter**, plus:
-- **100 ransomware watches**
+- **Leak-site watch for 100 companies** or domains: your suppliers and clients
 - **Bulk export of ransomware victims**: CSV or JSONL, the full archive
 - **25 alert rules**, 10 webhooks
+- **5,000 API credits a day**, full history
 
-[Choose Growth](https://threatcluster.io/auth/login?signup=1&returnTo=%2Fupgrade%2Fgrowth)
+[Start the 7-day trial](https://threatcluster.io/auth/login?signup=1&returnTo=%2Ftrial%2Fgrowth%3Fsrc%3Dpricing)
 
 ### Business
 
@@ -63,17 +65,18 @@ $199 / month
 
 platform access, + $59 / month per [managed customer](https://threatcluster.io/mssp)
 
-Teams, service providers, redistribution.
+For providers serving many clients.
 
 - **Everything in Growth**, plus:
-- **Team seats**: shared feeds, alert rules, webhooks and collections with roles
 - **Managed customers**: each a tenant with its own feeds, alerts and branded digest
-- **250 ransomware watches** for your org and 250 per customer, plus company and domain monitoring
-- **50 alert rules**, 25 webhooks
+- **Leak-site watch for 250 companies**, plus 250 per customer
+- **Team seats** with roles, org-level API keys
+- **Redistribution** by agreement
+- **10,000 API credits a day**, plus 10,000 per customer
 
 [Talk to us](https://threatcluster.io/contact?plan=business)
 
-The Starter trial is free for 7 days, then $19 a month. Cancel before then and you pay nothing.
+Starter and Growth are free for 7 days. After that Starter is $19 a month and Growth is $59 a month. Cancel before then and you pay nothing.
 
 ## Every feature, by plan
 
@@ -89,7 +92,7 @@ In the web platform
 | Full analyst platform (attack flows, threat graph, D3FEND, CWE, exploit tracking, link enrichment, Explore over 30 days) | Not included | ✓ | ✓ | ✓ |
 | Dark web |  |  |  |  |
 | Ransomware leak-site tracking (victims, groups, sectors, countries) | API: last 7 days, 10 rows | ✓ | ✓ | ✓ |
-| Ransomware watch alerts (domains or company names; in-app, email, webhook) | Not included | Not included | 100 watched | 250 per customer |
+| Ransomware watch alerts (domains or company names; in-app, email, webhook) | Not included | Your own company | 100 watched | 250 per customer |
 | Feeds and alerts |  |  |  |  |
 | Alerting keywords (push to digest, webhooks, alerts) | 3 | Unlimited | Unlimited | Unlimited |
 | Saved feeds (named views, RSS exports) | Not included | 5 | 25 | 100 |
@@ -143,16 +146,9 @@ A lookup costs 1 credit and a search 5. Enter a normal day.
 Lookups a day Searches a day
 **100 credits a day** fits **Free**. Searches that find nothing are free.
 
-## Credit packs
+## What a request costs
 
-For days you go past your allowance. They never expire.
-
-| Pack | Price | Credits | Roughly |
-| --- | --- | --- | --- |
-| Starter | $10 | 2,000 | 2,000 record lookups, 400 searches or 200 dark-web enrichments |
-| Bulk | $50 | 12,000 | 12,000 record lookups, 2,400 searches or 1,200 dark-web enrichments |
-
-### What a request costs
+Each plan has a daily allowance. It refills at 00:00 UTC.
 
 | Credits | Request |
 | --- | --- |
@@ -171,11 +167,11 @@ Universities, registered non-profits, CERTs, ISACs and [journalists](https://thr
 Is the web platform priced separately?
 No. One plan sets your limits in the web platform and the API.
 
-Can I try Starter first?
-Yes, free for 7 days. You add a card to start, and it becomes $19 a month on day 7. Cancel before then and you pay nothing.
+Is there a free trial?
+Yes, on Starter and Growth. It is free for 7 days and needs a card. On day 7 Starter becomes $19 a month and Growth becomes $59 a month. Cancel before then and you pay nothing.
 
 How is Business metered?
-600 requests a minute and a shared daily budget of 10,000 credits, plus 10,000 per managed customer. Credit packs cover overage.
+600 requests a minute and a shared daily budget of 10,000 credits, plus 10,000 per managed customer.
 
 Is there annual billing?
 Yes. Starter is $190 a year and Growth $590, two months free. Business is an annual contract.

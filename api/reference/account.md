@@ -261,10 +261,10 @@ Headers and credits are covered in [conventions](https://threatcluster.io/about/
 ## FAQ
 
 Does GET /me cost a credit?
-No. Call it before a batch job to see credits used today, the daily limit, when it resets (00:00 UTC) and any prepaid pack balance.
+No. Call it before a batch job to see credits used today, the daily limit, when it resets (00:00 UTC) and any prepaid credit balance.
 
 What happens when I run out?
-Calls return 429 daily_budget_exceeded with Retry-After until the allowance refills at 00:00 UTC. Prepaid credit packs are spent after the daily allowance and never expire.
+Calls return 429 daily_budget_exceeded with Retry-After until the allowance refills at 00:00 UTC. A larger plan raises the daily allowance.
 
 Which scopes does my key have?
 GET /me lists them. Your personal tc_live_ key always holds the scopes your current plan allows; agent keys hold the scopes chosen when they were made.

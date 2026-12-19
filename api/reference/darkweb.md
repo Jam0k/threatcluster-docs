@@ -35,7 +35,7 @@ Match one or more keywords against ransomware victim names and group names. Case
 
 Returns: { keywords, hits: {victims, groups}, total }
 
-Starter and up (2026-09-20): brand / supply-chain monitoring across leak sites is the paid feature; a free key's FIRST call here starts its 7-day Starter trial and is served, later free calls get 403 upgrade_required.
+Starter and up (2026-09-20): brand / supply-chain monitoring across leak sites is the paid feature; a free key gets 403 upgrade_required with a link to the 7-day trial.
 
 ### Parameters
 
@@ -344,7 +344,7 @@ Returns list of ransomware victims with group, date, and country info.
 
 | Name | In | Type | Required | Default | Meaning |
 | --- | --- | --- | --- | --- | --- |
-| days | query | integer | no | 30 | Listings from the last N days. Capped by plan: Free 7, Starter 90, Growth and Business the full archive. Free keys see listings at least 24 hours old. |
+| days | query | integer | no | 30 | Listings from the last N days. Capped by plan: Free 7, Starter 90, Growth and Business the full archive. Free keys see listings at least 72 hours old. |
 | group | query | string | no |  | Only this ransomware group. |
 | country | query | string | no |  | Only this country code. |
 | sector | query | string | no |  | Only this victim sector. Use the values from GET /darkweb/ransomware/victims/facets. |
@@ -363,7 +363,7 @@ curl -H "X-API-Key: $TC_KEY" \
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| victims | array | Leak-site listings matching the filters, newest first. Free keys get the listing fields only, at least 24 hours old. |
+| victims | array | Leak-site listings matching the filters, newest first. Free keys get the listing fields only, at least 72 hours old. |
 | victims[].id | string | 16-char victim id; stable primary key |
 | victims[].group | string or null | Ransomware group short name (e.g. 'qilin') |
 | victims[].name | string or null | Victim organization name as posted on the leak site |
@@ -1206,7 +1206,7 @@ Headers and credits are covered in [conventions](https://threatcluster.io/about/
 
 ## Things to know
 
-Free keys see listings at least 24 hours old; a listing posted this morning will not appear yet.
+Free keys see listings at least 72 hours old; a listing posted this morning will not appear yet.
 
 ### What the data can miss
 

@@ -120,7 +120,7 @@ Export all IOCs across clusters, with confidence filtering.
 
 Returns IOCs in requested format.
 
-Starter and up, like /iocs/feed (22 Nov 2026): a free key's first refused call can start its 7-day Starter trial (and is then served). `hours` is capped by the plan's archive depth (Starter 90 days; it was only ever capped for free).
+Starter and up, like /iocs/feed (22 Nov 2026): a free key gets 403 upgrade_required with a link to the 7-day trial. `hours` is capped by the plan's archive depth (Starter 90 days; it was only ever capped for free).
 
 ### Parameters
 

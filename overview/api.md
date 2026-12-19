@@ -82,7 +82,7 @@ All 90+ endpoints are in the [API reference](https://threatcluster.io/about/api-
 | Growth, $59 | 5,000 | 240 | All |
 | Business, from $199 | 10,000 + 10,000 per customer | 600 | All |
 
-Credit packs cost $10 for 2,000 credits or $50 for 12,000, and never expire. [Pricing](https://threatcluster.io/pricing).
+Plans with a larger daily allowance are on the [pricing page](https://threatcluster.io/pricing).
 
 ## Errors
 
@@ -90,7 +90,7 @@ Credit packs cost $10 for 2,000 credits or $50 for 12,000, and never expire. [Pr
 | --- | --- | --- |
 | 401 | Missing or wrong key | Check the X-API-Key header |
 | 403 | Missing scope, or older than your plan allows | Generate a new key after upgrading |
-| 429 | Out of credits or too fast | Wait for Retry-After, or buy a pack |
+| 429 | Out of credits or too fast | Wait for Retry-After, or move to a larger plan |
 
 ## Formats and clients
 

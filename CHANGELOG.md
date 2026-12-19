@@ -2,6 +2,10 @@
 
 What changed in these docs on each sync from threatcluster.io.
 
+## 2026-12-19
+
+Changed: `api/openapi.json`, `api/reference/account.md`, `api/reference/darkweb.md`, `api/reference/iocs.md`, `guides/track-ransomware-leak-sites.md`, `integrations/n8n.md`, `overview/api.md`, `overview/feeds.md`, `overview/pricing.md`, `scripts-and-examples/exploited-this-week.md`
+
 ## 2026-12-18
 
 Changed: `api/openapi.json`, `scripts-and-examples/exploited-this-week.md`
