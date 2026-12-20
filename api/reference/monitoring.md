@@ -1,8 +1,8 @@
 # Monitoring endpoints
 
-> Watch your company name and domains for leak-site postings that name them. Growth and up. 3 endpoints with parameters, response fields and credit costs.
+> Watch your company name and domains for leak-site postings that name them. Starter and up. 3 endpoints with parameters, response fields and credit costs.
 
-Your company name and domains, and the leak-site postings that name them. Growth and up.
+Your company name and domains, and the leak-site postings that name them. Starter and up.
 
 Maintained by [James Mockford](https://threatcluster.io/about#founder) · Founder, ThreatCluster · Generated from the live OpenAPI spec on 6 December 2026 · [Report an error](https://threatcluster.io/corrections)
 
@@ -35,7 +35,7 @@ curl -H "X-API-Key: $TC_KEY" \
 
 ### Response fields
 
-Growth and up. An organization's settings take precedence over the account's own.
+Starter and up. An organization's settings take precedence over the account's own.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -86,7 +86,7 @@ curl -H "X-API-Key: $TC_KEY" -X PUT \
 
 ### Response fields
 
-Growth and up. A personal account can watch one domain; sending more returns 400 `limit_exceeded`.
+Starter and up. A personal account can watch one domain; sending more returns 400 `limit_exceeded`.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -131,7 +131,7 @@ curl -H "X-API-Key: $TC_KEY" \
 
 ### Response fields
 
-Growth and up. Each row is a ransomware group's leak-site claim that matches your company name or domains, not a confirmed breach; matching is loose (substring). With no name or domains set, returns an empty `victims` list, `count` 0 and a `message`. Up to 50 rows, newest first.
+Starter and up. Each row is a ransomware group's leak-site claim that matches your company name or domains, not a confirmed breach; matching is loose (substring). With no name or domains set, returns an empty `victims` list, `count` 0 and a `message`. Up to 50 rows, newest first.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -215,7 +215,7 @@ Headers and credits are covered in [conventions](https://threatcluster.io/about/
 ## FAQ
 
 Which plan do I need?
-Company monitoring is on Growth and up.
+Starter and up. Starter watches 1 domain. Growth and Business watch more.
 
 Does a match mean we were breached?
 No. A leak-site posting is a claim made by a ransomware group, not a confirmed breach. Treat it as a lead to check.

@@ -14,17 +14,17 @@ Base URL https://threatcluster.io/api/public/v1. Every group page is generated f
 
 | Group | Endpoints | Plan | Scope | What it returns |
 | --- | --- | --- | --- | --- |
+| Dark web | 10 | Every plan | darkweb:read | Ransomware leak-site listings, groups and victim records from our own collection. A listing is a claim by the group, not a confirmed breach. |
 | Threats | 11 | Every plan | threats:read | Incident clusters: the deduplicated, scored record per story, with its articles, entities, IOCs and STIX export. |
 | Entities | 6 | Every plan | entities:read | Threat actors, malware, tools, companies, products, CVEs, countries and industries, with profiles and the incidents they appear in. |
 | IOCs | 4 | Every plan | iocs:read | Validated indicators as a rolling feed, export or reverse lookup, in JSON, text, CSV and STIX. |
-| Dark web | 10 | Every plan | darkweb:read | Ransomware leak-site listings, groups and victim records from our own collection. A listing is a claim by the group, not a confirmed breach. |
 | Vulnerabilities | 6 | Every plan | vulns:read | CVEs joined with CISA KEV, FIRST EPSS and exploitation reporting. |
 | Ask AI | 2 | Starter and up | ai:read | Cited answers about one incident or across the corpus. |
 | Feeds | 11 | Starter and up; watched keywords on every plan | feeds:read, feeds:write, watches:write | Saved feeds built from typed entities or keywords, and the personal keywords behind feed_type=my_feed. |
 | Alerts | 28 | Starter and up | alerts:read, alerts:write | Alert rules for stories, CVEs and leak-site listings, and the webhooks they deliver to. |
 | Compliance log | 1 | Starter and up | alerts:read | What your alert rules fired and how each alert was handled. |
 | Assets | 3 | Starter and up | feeds:read, feeds:write | Send an asset list; each import keeps two alert rules for the products on it. |
-| Monitoring | 3 | Growth and up | darkweb:read, feeds:write | Your company name and domains, and the leak-site postings that name them. |
+| Monitoring | 3 | Starter and up | darkweb:read, feeds:write | Your company name and domains, and the leak-site postings that name them. |
 | Managed customers | 7 | Business | mssp:read, mssp:write | Per-customer scoping for teams that manage several client estates. |
 | Stats | 2 | Every plan | threats:read | Corpus counts and status. |
 | Account | 2 | Every plan | none | Credits left, tier and scopes for the calling key. Free to call. |
