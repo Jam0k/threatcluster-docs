@@ -2,6 +2,10 @@
 
 What changed in these docs on each sync from threatcluster.io.
 
+## 2026-12-22
+
+Changed: `scripts-and-examples/exploited-this-week.md`
+
 ## 2026-12-21
 
 Changed: `scripts-and-examples/exploited-this-week.md`
