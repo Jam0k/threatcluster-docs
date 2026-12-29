@@ -118,7 +118,7 @@ Real data as served on 6 December 2026, trimmed for length.
         {
           "uuid": "b84738ca-ea88-5718-97f2-a76419deb625",
           "title": "What is ARTEX and why is the AI-powered hacking tool such a threat?",
-          "content": "<p>For most people, artificial intelligence is part of their daily lives. Some use it directly, while others see it when they or use a device. But some AI tools are more than the AI model that powers them. They use something called a harness that enhances the AI's ability to a...",
+          "content": "For most people, artificial intelligence is part of their daily lives. Some use it directly, while others see it when they or use a device. But some AI tools are more than the AI model that powers them. They use something called a harness that enhances the AI's ability to a...",
           "source": "Abcnews",
           "pub_date": "2026-12-04T10:12:31+00:00",
           "url": "https://abcnews.com/US/artex-ai-powered-hacking-tool-threat/story?id=138653403",
@@ -134,7 +134,7 @@ Real data as served on 6 December 2026, trimmed for length.
         {
           "uuid": "9b0f88d7-079d-2eaa-a870-9fc0df00a654",
           "title": "AI Agent Attacks Are Now Open Source",
-          "content": "<p>Open source is changing the economics of cybercrime. Telcos are facing an adversary that can scale its operations much faster than traditional security organizations can respond.</p>\n<p>On November 13, 2026, the FBI issued a security warning ARTEX , an open-source platform ...",
+          "content": "Open source is changing the economics of cybercrime. Telcos are facing an adversary that can scale its operations much faster than traditional security organizations can respond. On November 13, 2026, the FBI issued a security warning ARTEX, an open-source platform...",
           "source": "Sebastianbarros.Substack",
           "pub_date": "2026-12-04T18:14:24+00:00",
           "url": "https://sebastianbarros.substack.com/p/ai-agent-attacks-are-now-open-source",
@@ -250,7 +250,7 @@ Real data as served on 6 December 2026, trimmed for length.
         {
           "uuid": "8ffede5d-e6f4-1b92-4e13-ea51a12500d8",
           "title": "Hackers appear to have stolen sensitive data from Roche and are threatening to release it",
-          "content": "<p>Highly Sensitive Patient Data Targeted by Hackers: Pharmaceutical giant Roche appears to have fallen victim to a cyberattack. The perpetrators are threatening to publish the stolen data on the dark web as early as Friday. Roche has launched an investigation.</p>\n<p>Here's w...",
+          "content": "Highly Sensitive Patient Data Targeted by Hackers: Pharmaceutical giant Roche appears to have fallen victim to a cyberattack. The perpetrators are threatening to publish the stolen data on the dark web as early as Friday. Roche has launched an investigation. Here's w...",
           "source": "Bluewin.Ch",
           "pub_date": "2026-12-03T21:10:43+00:00",
           "url": "https://www.bluewin.ch/en/news/hackers-appear-to-have-stolen-sensitive-data-from-roche-and-are-threatening-to-release-it-li.3697802",
@@ -266,7 +266,7 @@ Real data as served on 6 December 2026, trimmed for length.
         {
           "uuid": "6603d67b-1dd4-b17f-ff4f-ca34c518f552",
           "title": "Roche activates cyber incident response after hack claims",
-          "content": "<p>Investing.com -- Roche (SIX:ROPC) said on Friday that it has activated its incident response procedures following reports of a possible cyberattack on the Swiss pharmaceutical company.</p>\n<p>\"Roche is aware of reports concerning a potential cybersecurity incident,\" the com...",
+          "content": "Investing.com -- Roche (SIX:ROPC) said on Friday that it has activated its incident response procedures following reports of a possible cyberattack on the Swiss pharmaceutical company. \"Roche is aware of reports concerning a potential cybersecurity incident,\" the com...",
           "source": "Finance.Yahoo",
           "pub_date": "2026-12-04T07:46:35+00:00",
           "url": "https://finance.yahoo.com/healthcare/articles/roche-activates-cyber-incident-response-072331362.html",
@@ -429,7 +429,7 @@ Real data as served on 6 December 2026, trimmed for length.
         {
           "uuid": "dbc2d8e7-b2b4-3a72-0cdd-0356cd7c0d67",
           "title": "CVE-2026-136535 - LiteLLM MCP Command Injection Remote Code Execution Vulnerability",
-          "content": "<p>CVE-2026-136535 is a high-severity Remote Code Execution vulnerability in the LiteLLM MCP (CVSS score of 7.2). The flaw comes from missing validation on a user-supplied string used in a system call when handling Model Context Protocol (MCP) stdio configurations. If successf...",
+          "content": "CVE-2026-136535 is a high-severity Remote Code Execution vulnerability in the LiteLLM MCP (CVSS score of 7.2). The flaw comes from missing validation on a user-supplied string used in a system call when handling Model Context Protocol (MCP) stdio configurations. If successf...",
           "source": "Broadcom",
           "pub_date": "2026-12-04T05:13:56+00:00",
           "url": "https://www.broadcom.com/support/security-center/protection-bulletin/cve-2026-136535-litellm-mcp-command-injection-remote-code-execution-vulnerability",
@@ -514,7 +514,7 @@ Real data as served on 6 December 2026, trimmed for length.
         {
           "uuid": "f701f5fe-10de-bd10-a9ad-091a94345e99",
           "title": "InvoiceShelf through 2.4.8 contains a remote code execution vulnerability that allows ...",
-          "content": "<p>InvoiceShelf through 2.4.8 contains a remote code execution vulnerability that allows network-positioned attackers to install malicious updates because SiteApi::getRemote() disables TLS certificate verification. Attackers can intercept update traffic, present any certificat...",
+          "content": "InvoiceShelf through 2.4.8 contains a remote code execution vulnerability that allows network-positioned attackers to install malicious updates because SiteApi::getRemote() disables TLS certificate verification. Attackers can intercept update traffic, present any certificat...",
           "source": "Rapid7",
           "pub_date": "2026-12-02T19:36:11+00:00",
           "url": "https://www.rapid7.com/db/vulnerabilities/cve-2026-142253/",
@@ -715,7 +715,7 @@ curl -H "X-API-Key: $TC_KEY" \
 | threats[].recent_article_count_12h | integer or null | Articles added in the last 12 hours. |
 | threats[].recent_article_count_6h | integer or null | Articles added in the last 6 hours. |
 | threats[].insights_count | integer or null | Analyst insights posted on the cluster. Paid keys only. |
-| threats[].articles | array or null | Articles in the cluster, each {title, source, pub_date, url, is_primary, kind}. Sort by pub_date for the article timeline (who reported what, when). |
+| threats[].articles | array or null | Articles in the cluster, each {title, source, pub_date, url, is_primary, kind}. Paid keys also get content: an excerpt of up to 300 characters. Sort by pub_date for the article timeline (who reported what, when). |
 | threats[].entities | object or null | Entities named in the cluster, keyed by type (cve, malware, apt_group, company, country, industry and so on), each a list of values. |
 | count | integer or null | Rows in this response. |
 | total | integer or null | Rows matching the filters before paging, when known. |
@@ -948,7 +948,7 @@ curl -H "X-API-Key: $TC_KEY" \
 | recent_article_count_12h | integer or null | Articles added in the last 12 hours. |
 | recent_article_count_6h | integer or null | Articles added in the last 6 hours. |
 | insights_count | integer or null | Analyst insights posted on the cluster. Paid keys only. |
-| articles | array or null | Articles in the cluster, each {title, source, pub_date, url, is_primary, kind}. Sort by pub_date for the article timeline (who reported what, when). |
+| articles | array or null | Articles in the cluster, each {title, source, pub_date, url, is_primary, kind}. Paid keys also get content: an excerpt of up to 300 characters. Sort by pub_date for the article timeline (who reported what, when). |
 | entities | object or null | Entities named in the cluster, keyed by type (cve, malware, apt_group, company, country, industry and so on), each a list of values. |
 
 ### Example response
@@ -1007,7 +1007,7 @@ Real data as served on 6 December 2026, trimmed for length.
     {
       "uuid": "d5dee80b-d2cb-011d-4ed1-0f747be47239",
       "title": "GreedyRat botnet hijacks Android TV boxes to sell home internet bandwidth",
-      "content": "<p>A botnet called GreedyRat hijacks Android TV boxes and sells access to their owners’ internet connections without consent.</p>\n<p>Researchers counted more than 450,000 active nodes in a single bandwidth-sharing account on September 28, with 97.9% using residential IP addres...",
+      "content": "A botnet called GreedyRat hijacks Android TV boxes and sells access to their owners’ internet connections without consent. Researchers counted more than 450,000 active nodes in a single bandwidth-sharing account on September 28, with 97.9% using residential IP addres...",
       "source": "Cyberinsider",
       "pub_date": "2026-11-30T15:39:17+00:00",
       "url": "https://cyberinsider.com/greedyrat-android-tv-box-botnet/",
@@ -1024,7 +1024,7 @@ Real data as served on 6 December 2026, trimmed for length.
     {
       "uuid": "24ad1203-c1ce-41b2-3d0b-ec77918474df",
       "title": "GreedyRat Botnet Turns Hijacked Android TV Boxes Into Cash via Legitimate Bandwidth ...",
-      "content": "<p>A botnet called GreedyRat has spent years hijacking cheap Android TV boxes and selling their owners' internet bandwidth, XLab , the threat research team of Chinese cybersecurity company QiAnXin, said today.</p>\n<p>A typical infected box quietly runs 6 to 8 bandwidth-sharing...",
+      "content": "A botnet called GreedyRat has spent years hijacking cheap Android TV boxes and selling their owners' internet bandwidth, XLab, the threat research team of Chinese cybersecurity company QiAnXin, said today. A typical infected box quietly runs 6 to 8 bandwidth-sharing...",
       "source": "Thehackernews",
       "pub_date": "2026-11-30T16:47:14+00:00",
       "url": "https://thehackernews.com/2026/11/greedyrat-botnet-turns-hijacked-android.html",

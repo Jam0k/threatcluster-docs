@@ -133,7 +133,7 @@ Is the API free?
 Yes. Every account gets a read-only key with 100 credits a day and the last 7 days of data. No card.
 
 What does a free key leave out?
-Anything older than 7 days, the full summaries and article text on a cluster, and the feeds and alerts. Lists stop at 10 rows.
+Anything older than 7 days, the full summaries and article excerpts on a cluster, and the feeds and alerts. Lists stop at 10 rows.
 
 Is there an OpenAPI spec?
 Yes, at /api/public/v1/openapi.json, with Swagger UI at /api/public/v1/docs and a Postman collection.
