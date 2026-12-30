@@ -7407,6 +7407,23 @@
     ],
     "title": "Body_create_checkout_session_api_subscription_checkout_post"
    },
+   "Body_save_heard_from_api_subscription_heard_from_post": {
+    "properties": {
+     "source": {
+      "type": "string",
+      "title": "Source"
+     },
+     "note": {
+      "type": "string",
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "source"
+    ],
+    "title": "Body_save_heard_from_api_subscription_heard_from_post"
+   },
    "Body_upload_mssp_customer_logo_api_mssp_customers__customer_uuid__logo_post": {
     "properties": {
      "file": {
