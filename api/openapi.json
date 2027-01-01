@@ -1686,6 +1686,18 @@
       "description": "Only this victim sector. Use the values from GET /darkweb/ransomware/victims/facets."
      },
      {
+      "name": "victim",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "maxLength": 100,
+       "description": "Only victims whose name or website contains this text.",
+       "title": "Victim"
+      },
+      "description": "Only victims whose name or website contains this text."
+     },
+     {
       "name": "limit",
       "in": "query",
       "required": false,
